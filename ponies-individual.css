@@ -1,0 +1,173 @@
+/* Each page is assembled from stable, pony-specific drawing coordinates.
+   Decorative bands reserve actual layout space; artwork never covers text
+   or a photo, even when the paper becomes narrow. */
+#unsere-ponys .individual-scrapbook .pony-profile-media {
+  align-self: var(--photo-align,center);
+}
+#unsere-ponys .individual-scrapbook .pony-profile-copy {
+  align-self: var(--copy-align,start);
+}
+#unsere-ponys .pony-profile.individual-scrapbook .pony-polaroid {
+  transform: rotate(var(--frame-tilt,-3deg));
+  padding-bottom: 9px;
+}
+#unsere-ponys .pony-profile.individual-scrapbook .pony-polaroid::before {
+  left: var(--tape-x,50%);
+  width: var(--tape-width,53%);
+  height: var(--tape-height,40px);
+  top: calc(0px - var(--tape-height,40px) * .45);
+  transform: translateX(-50%) rotate(var(--tape-angle,-5deg));
+  background-color: var(--tape-color,#f7b4bf);
+  opacity: .92;
+}
+#unsere-ponys .individual-scrapbook[data-tape="dots"] .pony-polaroid::before {
+  background-image:
+    radial-gradient(circle, rgba(255,250,238,.73) 0 2.7px, transparent 3.5px),
+    radial-gradient(circle, rgba(255,250,238,.69) 0 2.7px, transparent 3.5px);
+  background-size: 23px 20px,23px 20px;
+  background-position: 0 0,11.5px 10px;
+}
+#unsere-ponys .individual-scrapbook[data-tape="diagonal"] .pony-polaroid::before {
+  background-image: repeating-linear-gradient(135deg,rgba(255,250,238,.34) 0 5px,transparent 5px 14px);
+  background-size: auto;
+}
+#unsere-ponys .individual-scrapbook[data-tape="stripe"] .pony-polaroid::before {
+  background-image: repeating-linear-gradient(90deg,rgba(255,246,231,.38) 0 6px,transparent 6px 16px);
+  background-size: auto;
+}
+#unsere-ponys .individual-scrapbook[data-tape="grid"] .pony-polaroid::before {
+  background-image: repeating-linear-gradient(0deg,rgba(255,249,234,.39) 0 3px,transparent 3px 13px),
+                    repeating-linear-gradient(90deg,rgba(255,249,234,.31) 0 3px,transparent 3px 14px);
+  background-size: auto;
+}
+#unsere-ponys .individual-scrapbook[data-tape="plain"] .pony-polaroid::before {
+  background-image: repeating-linear-gradient(0deg,rgba(255,255,240,.045) 0 1px,transparent 1px 4px),
+                    linear-gradient(105deg,rgba(255,253,244,.22),rgba(152,123,91,.06));
+  background-size: auto;
+}
+#unsere-ponys .individual-scrapbook[data-tape="split"] .pony-polaroid::before {
+  background-image: repeating-linear-gradient(130deg,rgba(255,251,239,.25) 0 4px,transparent 4px 14px),
+                    linear-gradient(90deg,var(--tape-color) 0 49%,var(--tape-color-two,#d8c3ed) 51% 100%);
+  background-size: auto;
+}
+#unsere-ponys .individual-scrapbook .pony-profile-title {
+  justify-content: var(--title-align,center);
+  gap: clamp(11px,1.4vw,20px);
+}
+#unsere-ponys .individual-scrapbook .pony-profile-title h2 {
+  flex: 0 1 auto;
+}
+#unsere-ponys .individual-scrapbook .pony-profile h2::after,
+#unsere-ponys .individual-scrapbook h2::after {
+  width: var(--name-mark-width,100%);
+  left: calc((100% - var(--name-mark-width,100%)) / 2);
+  background-image: var(--name-mark,url("scrapbook-mark-pink.svg"));
+  transform: rotate(var(--mark-angle,-2deg));
+}
+#unsere-ponys .individual-scrapbook .pony-profile-greeting::after {
+  background-image: var(--greeting-mark,url("scrapbook-mark-green.svg"));
+}
+#unsere-ponys .individual-scrapbook .pony-story-end {
+  background-image: var(--end-mark,url("scrapbook-mark-purple.svg"));
+  width: var(--end-mark-width,59%);
+  transform: rotate(calc(var(--mark-angle,-2deg) * -.7));
+}
+#unsere-ponys .pony-sticker {
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  width: var(--sticker-size,60px);
+  max-width: 100%;
+  height: auto;
+}
+#unsere-ponys .pony-sticker-inline {
+  flex: 0 1 var(--sticker-size,60px);
+  max-width: 23%;
+  min-width: 24px;
+  align-self: center;
+  transform: translateY(var(--sticker-offset,0px)) rotate(var(--sticker-angle,0deg));
+}
+#unsere-ponys .pony-sticker-band {
+  position: relative;
+  height: var(--band-height,82px);
+  min-height: 25px;
+  width: 100%;
+  flex-shrink: 0;
+}
+#unsere-ponys .pony-sticker-band .pony-sticker {
+  position: absolute;
+  left: var(--sticker-x,50%);
+  top: var(--sticker-y,50%);
+  transform: translate(-50%,-50%) rotate(var(--sticker-angle,0deg));
+  max-width: min(45%,var(--sticker-size,60px));
+  max-height: calc(100% - 10px);
+}
+#unsere-ponys .pony-sticker-band[data-zone="frame"] {
+  margin-top: 7px;
+  min-height: 30px;
+}
+#unsere-ponys .pony-sticker-band[data-zone="photo-top"] {
+  margin-bottom: 24px;
+}
+#unsere-ponys .pony-sticker-band[data-zone="photo-bottom"] {
+  margin-top: 12px;
+}
+#unsere-ponys .pony-sticker-band[data-zone="end"] {
+  margin-top: 0;
+}
+#unsere-ponys .pony-greeting-row {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: clamp(13px,1.6vw,20px);
+  margin-bottom: 17px;
+}
+#unsere-ponys .pony-greeting-row .pony-profile-greeting {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block;
+  margin: 0;
+}
+#unsere-ponys .pony-greeting-row .pony-profile-greeting::after {
+  width: min(96%,420px);
+}
+#unsere-ponys .pony-greeting-row .pony-sticker-inline {
+  max-width: 20%;
+  align-self: center;
+}
+#unsere-ponys .pony-profile-text + .pony-greeting-row {
+  margin-top: 25px;
+}
+@media (max-width: 1000px) {
+  #unsere-ponys .pony-sticker-inline { max-width: 21%; }
+  #unsere-ponys .pony-sticker-band { height: min(var(--band-height,82px),120px); }
+}
+@media (max-width: 760px) {
+  #unsere-ponys .pony-profile.individual-scrapbook .pony-polaroid {
+    transform: rotate(var(--frame-tilt,-3deg));
+  }
+  #unsere-ponys .pony-profile.individual-scrapbook .pony-polaroid::before {
+    height: min(var(--tape-height,40px),34px);
+    top: -14px;
+  }
+  #unsere-ponys .individual-scrapbook .pony-profile-title {
+    justify-content: center;
+    gap: 14px;
+  }
+  #unsere-ponys .pony-sticker-inline {
+    width: min(var(--sticker-size,60px),17vw);
+    flex-basis: min(var(--sticker-size,60px),17vw);
+    max-width: 23%;
+  }
+  #unsere-ponys .pony-sticker-band {
+    height: min(var(--band-height,82px),106px);
+  }
+  #unsere-ponys .pony-sticker-band .pony-sticker {
+    max-width: min(43%,var(--sticker-size,60px));
+    max-height: calc(100% - 14px);
+  }
+  #unsere-ponys .pony-sticker-band[data-zone="photo-bottom"] { margin-top: 14px; }
+  #unsere-ponys .pony-sticker-band[data-zone="photo-top"] { margin-bottom: 19px; }
+  #unsere-ponys .pony-greeting-row { gap: 15px; margin-bottom: 13px; }
+}

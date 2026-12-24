@@ -1,0 +1,1948 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Willkommen bei Theas Ponyerlebnis – finde unseren Standort und spiel eine kleine Pony-Auszeit.">
+  <title>Theas Ponyerlebnis</title>
+  <style>
+    :root{--ink:#26352d;--muted:#68736b;--green:#496451;--sage:#e5ebe2;--cream:#f7f5ef;--line:#e5e4dc;--white:#fff;--orange:#c27b4c}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+    a{color:inherit} .topbar{height:82px;border-bottom:1px solid rgba(38,53,45,.09);display:flex;align-items:center;background:rgba(247,245,239,.94)}
+    .nav-wrap{width:min(1160px,calc(100% - 48px));margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:600;letter-spacing:-.35px}
+    .brand-mark{width:39px;height:39px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-size:19px}
+    nav{display:flex;align-items:center;gap:30px} nav a{text-decoration:none;color:#667168;font-size:14px;font-weight:600;padding:9px 0;position:relative} nav a.active{color:var(--ink)} nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--orange)}
+    .page-view[hidden]{display:none!important}
+    main{width:min(1160px,calc(100% - 48px));margin:0 auto;padding:64px 0 76px}
+    .intro{max-width:690px;margin-bottom:35px}.eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:1.8px;font-size:11px;color:var(--green);font-weight:750}.eyebrow:before{content:"";width:24px;height:1px;background:var(--orange)}
+    h1{font:500 clamp(42px,6vw,66px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-1.8px;margin:17px 0 14px}.intro p{font-size:17px;color:var(--muted);margin:0;max-width:570px}
+    .location-card{display:grid;grid-template-columns:minmax(290px,.78fr) minmax(0,1.45fr);background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 44px rgba(40,52,43,.055);min-height:450px}
+    .ponies-list{display:grid;gap:28px}.pony-profile{background:var(--white);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 44px rgba(40,52,43,.055)}.pony-profile h2{font:500 clamp(26px,3vw,34px)/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.4px;margin:0;padding:0 0 12px}.pony-profile-body{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:32px;padding:32px}.pony-profile-image{width:100%;height:auto;border-radius:12px;background:var(--sage);display:block}.pony-profile-tagline{margin:-6px 0 12px;color:var(--muted);font-size:15px}.pony-profile-text{margin:0;color:var(--muted);font-size:16px;white-space:pre-line}.pony-profile:nth-child(even) .pony-profile-media{grid-column:2;grid-row:1}.ponies-empty{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:38px 36px;box-shadow:0 14px 44px rgba(40,52,43,.055);color:var(--muted)}.ponies-empty[hidden]{display:none}.ponies-empty p{margin:0}
+    .details{padding:39px 36px;display:flex;flex-direction:column;align-items:flex-start}.pin{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#f4e9df;color:#9b603d;font-size:19px;margin-bottom:24px}
+    .details h2{font:500 31px/1.2 Georgia,"Times New Roman",serif;margin:0 0 13px;letter-spacing:-.4px}.address{font-size:15px;color:#667168;margin:0 0 25px;line-height:1.75}.divider{height:1px;background:var(--line);width:100%;margin:1px 0 21px}
+    .small-label{font-size:11px;text-transform:uppercase;letter-spacing:1.45px;color:#8a938b;font-weight:700;margin-bottom:7px}.locality{font-size:15px;margin-bottom:28px}
+    .button{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border-radius:7px;background:var(--green);color:white;padding:13px 18px;font-size:14px;font-weight:650;transition:background .18s,transform .18s}.button:hover{background:#354c3c;transform:translateY(-1px)}.button span{font-size:17px}
+    .map{min-height:450px;background:#e8ece6}.map iframe{display:block;width:100%;height:100%;min-height:450px;border:0;filter:saturate(.83)}
+    .footnote{font-size:12px;color:#8a938b;margin:14px 3px 0}
+    .games{margin-top:0;scroll-margin-top:30px}.games .intro{margin-bottom:27px}.game-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 44px rgba(40,52,43,.055)}
+    .game-top{padding:24px 28px 18px;display:flex;align-items:center;justify-content:space-between;gap:18px}.game-top h2{font:500 27px/1.2 Georgia,"Times New Roman",serif;margin:0 0 4px}.game-top p{margin:0;color:var(--muted);font-size:13px}.score-box{display:flex;gap:18px;align-items:center;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);white-space:nowrap}.score-box strong{color:var(--ink);font-size:17px;margin-left:5px}
+    .game-stage{position:relative;margin:0 18px;background:#eaf1e8;border-radius:12px;overflow:hidden}.game-stage canvas{display:block;width:100%;height:auto;aspect-ratio:900/320;touch-action:manipulation;cursor:pointer}.game-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(247,249,244,.77);backdrop-filter:blur(3px)}.game-overlay[hidden]{display:none}.game-overlay h3{font:500 clamp(22px,4vw,32px)/1.15 Georgia,serif;margin:0 0 8px}.game-overlay p{margin:0 0 16px;color:#59675c;font-size:14px}.game-button{border:0;border-radius:7px;background:var(--green);color:white;padding:12px 20px;font:650 14px ui-sans-serif,system-ui;cursor:pointer}.game-button:hover{background:#354c3c}.game-hint{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 28px 19px;color:#788279;font-size:12px}.game-hint kbd{font:600 11px ui-sans-serif,system-ui;border:1px solid #dcded6;border-bottom-width:2px;border-radius:4px;padding:3px 6px;background:#fafaf8;color:#4b584e}
+    .pony-picker{padding:0 28px 19px}.pony-picker-label{display:block;margin:0 0 9px;color:#7a847c;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}.pony-options{display:flex;flex-wrap:wrap;gap:9px}.pony-option{display:flex;align-items:center;gap:8px;border:1px solid #e5e4dc;border-radius:999px;padding:7px 12px;background:#fff;color:#526056;font:600 12px ui-sans-serif,system-ui;cursor:pointer;transition:.15s}.pony-option:hover,.pony-option[aria-pressed="true"]{border-color:#839985;background:#f2f6ef;color:#26352d}.coat-swatch{width:18px;height:18px;border-radius:50%;border:2px solid rgba(38,53,45,.28);box-shadow:inset -3px -3px 0 rgba(0,0,0,.1)}.coat-swatch.white{background:#f6f2e8}.coat-swatch.brown{background:#bd8059}.coat-swatch.black{background:#303438}.coat-swatch.spotted{background:radial-gradient(circle at 35% 38%,#382f2c 0 18%,transparent 20%),radial-gradient(circle at 72% 68%,#382f2c 0 17%,transparent 19%),#f4eee2}
+    .biome-badge{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:5px 9px;border-radius:999px;background:#eaf2e7;color:#496451;font-size:10px;font-weight:750;letter-spacing:1px}
+    footer{border-top:1px solid var(--line);padding:22px 24px;color:#818a82;font-size:12px;text-align:center}
+    @media(max-width:720px){.topbar{height:72px}.nav-wrap,main{width:calc(100% - 36px)}.brand{font-size:18px}.brand-mark{width:35px;height:35px}nav{gap:18px}main{padding:46px 0 54px}.intro{margin-bottom:27px}.intro p{font-size:16px}.location-card{grid-template-columns:1fr}.details{padding:29px 25px 31px}.pin{margin-bottom:17px}.details h2{font-size:28px}.map,.map iframe{min-height:350px}.game-top{padding:20px 19px 15px;align-items:flex-start}.game-top h2{font-size:24px}.score-box{gap:10px;font-size:11px}.game-stage{margin:0 10px}.game-hint{padding:13px 18px 16px;align-items:flex-start;flex-direction:column;gap:7px}.pony-picker{padding:0 19px 17px}.pony-options{gap:7px}.pony-option{padding:7px 10px}}
+    @media(max-width:390px){.nav-wrap,main{width:calc(100% - 28px)}.brand{font-size:16px;gap:8px}nav{gap:12px}nav a{font-size:13px}}
+    @media(max-width:640px){.topbar{height:auto;padding:13px 0 9px}.nav-wrap{flex-wrap:wrap;gap:5px}nav{width:100%;gap:20px;flex-wrap:wrap}nav a{white-space:nowrap}.pony-profile h2{padding:0 0 10px}.pony-profile-body{grid-template-columns:1fr;gap:17px;padding:22px}.pony-profile:nth-child(even) .pony-profile-media{grid-column:auto;grid-row:auto}.ponies-empty{padding:28px 24px}}
+    .welcome-panel{display:flex;flex-direction:column;align-items:center}.welcome-art{width:min(230px,48vw);height:132px;margin:0 0 7px}.character-panel[hidden]{display:none!important}.game-stage.is-customizing{min-height:500px;background:#f6f8f2}.game-overlay.character-mode{display:block;padding:0;background:#f7f8f3;backdrop-filter:none;text-align:left;overflow:auto}.character-panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:500px;height:100%;color:var(--ink)}.character-preview-panel{padding:30px 24px;background:linear-gradient(155deg,#eaf1e6,#f6f4eb);display:flex;flex-direction:column;justify-content:center}.selection-kicker{font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#71816f}.character-preview-panel h3,.character-controls h3{font:500 24px/1.15 Georgia,serif;margin:6px 0 16px}.character-preview-panel canvas{display:block;width:100%;height:auto;aspect-ratio:460/320;border-radius:12px;box-shadow:0 8px 22px rgba(38,53,45,.09)}.character-preview-panel p{margin:12px 0 0;color:#6d786e;font-size:12px}.character-controls{padding:21px 25px 20px;display:flex;flex-direction:column;align-items:stretch;gap:11px}.back-button{align-self:flex-start;border:0;background:none;color:#68776a;font:600 12px ui-sans-serif,system-ui;padding:2px 0;cursor:pointer}.character-controls h3{margin:0 0 2px}.choice-group[hidden]{display:none!important}.choice-group{display:flex;flex-direction:column;gap:7px}.choice-title{font-size:11px;font-weight:750;color:#69756b}.swatch-row,.shirt-options{display:grid;grid-template-columns:repeat(5,minmax(28px,36px));gap:7px}.choice-swatch{width:30px;height:30px;border-radius:50%;border:2px solid white;background:var(--swatch);box-shadow:0 0 0 1px #cbd2c8;cursor:pointer;transition:transform .15s,box-shadow .15s}.choice-swatch:hover{transform:scale(1.08)}.choice-swatch[aria-pressed="true"]{box-shadow:0 0 0 2px var(--green);transform:scale(1.08)}.shirt-options .choice-swatch{width:26px;height:26px}.pony-options{gap:6px}.pony-option{padding:5px 9px;font-size:11px}.coat-swatch{flex:0 0 16px}.customize-actions{display:flex;justify-content:flex-end;margin-top:auto;padding-top:2px}.customize-actions .game-button{padding:11px 17px}.game-overlay:not(.character-mode) .welcome-panel{max-width:440px}.game-stage:not(.is-customizing) .character-panel{display:none}
+    @media(max-width:720px){.game-stage.is-customizing{min-height:760px}.game-overlay.character-mode{overflow-y:auto}.character-panel{grid-template-columns:1fr;min-height:760px}.character-preview-panel{padding:17px 20px 14px}.character-preview-panel h3{font-size:21px;margin-bottom:8px}.character-preview-panel canvas{max-height:160px;object-fit:contain}.character-preview-panel p{display:none}.character-controls{padding:10px 20px 18px;gap:10px}.character-controls h3{font-size:22px}.choice-group{gap:6px}.shirt-options{gap:8px}.choice-swatch{width:28px;height:28px}.customize-actions{padding-top:4px}}
+    .game-stage.is-welcome{aspect-ratio:2/1;min-height:0;background:#173f2c}.game-stage.is-welcome #pony-game{display:none}.game-overlay:not(.character-mode){padding:0;background:transparent;backdrop-filter:none}.game-overlay:not(.character-mode) .welcome-panel{position:relative;flex:1;align-self:stretch;width:100%;height:100%;max-width:none;justify-content:flex-end;align-items:flex-end;text-align:right;padding:24px 28px;background:linear-gradient(0deg,rgba(18,34,25,.76),rgba(18,34,25,.25) 27%,transparent 58%)}.welcome-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;z-index:0}.welcome-panel h3,.welcome-panel p,.welcome-panel button{position:relative;z-index:1}.welcome-panel h3{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);font-size:clamp(23px,3vw,34px);margin:0 0 5px}.welcome-panel p{color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.8);margin:0 0 12px}.game-stage.is-customizing #pony-game{display:none}.game-stage.is-customizing .character-panel{display:grid}
+    /* Keep both the start screen and lobby at the original 900×320 play area. */
+    .welcome-panel[hidden],.choice-group[hidden]{display:none!important}.game-stage.is-welcome{aspect-ratio:auto;min-height:0}.game-stage.is-welcome #pony-game{display:block}.game-stage.is-customizing{height:320px;min-height:320px}.character-panel{height:320px;min-height:320px}.character-preview-panel{padding:12px 16px}.character-preview-panel h3{margin:4px 0 8px;font-size:21px}.character-preview-panel canvas{max-height:188px;object-fit:contain}.character-preview-panel p{margin-top:7px}.character-controls{padding:11px 16px 10px;gap:6px}.character-controls h3{font-size:21px}.choice-group{gap:4px}.choice-title{font-size:10px}.choice-swatch{width:26px;height:26px}.shirt-options .choice-swatch{width:23px;height:23px}.pony-option{padding:4px 8px;font-size:10px}.customize-actions .game-button{padding:8px 14px}
+    @media(max-width:720px){.game-stage.is-customizing{height:320px;min-height:320px}.game-overlay.character-mode{overflow-y:auto}.character-panel{grid-template-columns:1fr;height:auto;min-height:600px}.character-preview-panel{padding:10px 16px 8px}.character-preview-panel h3{margin:3px 0 6px;font-size:19px}.character-preview-panel canvas{max-height:115px}.character-preview-panel p{display:none}.character-controls{padding:7px 16px 12px;gap:7px}.character-controls h3{font-size:20px}.choice-group{gap:4px}.choice-swatch{width:25px;height:25px}.shirt-options{gap:7px}.customize-actions{padding-top:2px}}
+    .welcome-image-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(8px) brightness(.62);transform:scale(1.04);z-index:0}.welcome-image{object-fit:contain;z-index:1}
+    .game-stage.is-customizing{aspect-ratio:900/320;height:auto;min-height:0}.character-panel{height:100%;min-height:0}
+    @media(max-width:720px){.game-stage.is-customizing{aspect-ratio:auto;height:auto;min-height:320px}.character-panel{height:auto;min-height:600px}}
+    .color-note{font-size:10px;color:#7a847c;margin-top:-1px}
+    .game-overlay[hidden]{display:none!important}
+    .gender-options{display:flex;flex-wrap:wrap;gap:6px}.gender-option{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:3px 10px;border:1px solid #dfe5dc;border-radius:8px;background:#fff;color:#526056;font:600 11px ui-sans-serif,system-ui;cursor:pointer}.gender-option svg{width:20px;height:20px;fill:currentColor}.gender-option.male svg{color:#418bd2}.gender-option.female svg{color:#df6da4}.gender-option:hover,.gender-option[aria-pressed="true"]{border-color:#839985;background:#edf4eb;color:#26352d}.gender-option:focus-visible,.choice-swatch:focus-visible,.pony-option:focus-visible{outline:2px solid #496451;outline-offset:3px}
+    @media(min-width:721px){.character-controls{overflow-y:auto;min-height:0}}
+    .game-actions{display:flex;align-items:center;gap:14px}.fullscreen-toggle{border:1px solid #d5ded3;border-radius:8px;background:#f4f7f1;color:#405748;padding:9px 12px;font:650 12px ui-sans-serif,system-ui;cursor:pointer;white-space:nowrap}.fullscreen-toggle:hover{background:#e8f0e5}.fullscreen-toggle:focus-visible{outline:2px solid #496451;outline-offset:3px}.fullscreen-toggle[hidden]{display:none}
+    body.game-fullscreen-locked{overflow:hidden}.game-card::backdrop{background:#101820}.game-card.is-game-fullscreen{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;background:#101820;display:flex;align-items:center;justify-content:center;overflow:hidden;overscroll-behavior:contain}.game-card.is-fullscreen-fallback{position:fixed;inset:0;z-index:9999}.game-card.is-game-fullscreen .game-top,.game-card.is-game-fullscreen .game-hint,.game-card.is-game-fullscreen .game-overlay{display:none!important}.game-card.is-game-fullscreen .game-stage{width:100%;height:100%;min-height:0;aspect-ratio:auto;margin:0;flex:0 0 auto;border-radius:0}.game-card.is-game-fullscreen .game-stage #pony-game{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:18% 100%}.fullscreen-score{display:none;position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));padding:8px 13px;border-radius:10px;background:rgba(20,32,31,.7);color:#fff;font:650 15px ui-sans-serif,system-ui;gap:8px;align-items:center;pointer-events:none}.fullscreen-score strong{font-size:19px;font-variant-numeric:tabular-nums}.game-card.is-game-fullscreen .fullscreen-score{display:flex}
+    @media(pointer:coarse){.fullscreen-toggle{display:none}}
+    /* Keep the complete playfield visible; the surrounding canvas extends its sky and ground. */
+    #fullscreen-surround{display:none}
+    .ride-settings{display:grid;grid-template-columns:1fr;gap:5px;margin-top:7px;font-size:11px;color:#425648}.ride-settings label{font-weight:650}.ride-settings select{width:100%;border:1px solid #c7d2c6;border-radius:7px;background:#fff;color:#344c3d;padding:5px 8px;font:600 12px ui-sans-serif,system-ui}.ride-sound-row{display:flex;align-items:center;gap:8px;font-size:11px}.ride-sound-row input[type=range]{width:72px;accent-color:var(--green)}.ride-sound-row input[type=checkbox]{accent-color:var(--green)}.character-preview-panel .ride-settings+p{display:none}.game-stage.is-customizing .character-preview-panel canvas{max-height:155px}.ride-menu-button{font:650 11px ui-sans-serif,system-ui;border:1px solid #cbd6ca;border-radius:7px;background:#f3f6f1;color:#425b49;padding:7px 9px;cursor:pointer;white-space:nowrap}.ride-menu-button[hidden]{display:none!important}@media(max-width:720px){.game-stage.is-customizing .character-preview-panel canvas{max-height:115px}.game-actions{flex-wrap:wrap;justify-content:flex-end}.ride-menu-button{padding:6px}}
+    .ride-sound-row[hidden]{display:none!important}
+    .game-button:disabled{opacity:.65;cursor:wait}
+    .game-stage.is-night-pixel #pony-game,.game-stage.is-night-pixel #fullscreen-surround,.game-stage.is-night-pixel #character-preview{image-rendering:pixelated}
+    .game-card.is-game-fullscreen .game-stage:not(.is-customizing):not(.is-welcome) #fullscreen-surround{display:block;position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;pointer-events:none}
+    .game-card.is-game-fullscreen .game-stage #pony-game{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:900/320;object-fit:fill;object-position:center;transform:translateY(-50%)}
+    .game-card.is-game-fullscreen .game-stage.is-customizing .game-overlay.character-mode:not([hidden]){display:block!important;overflow:auto;z-index:3}
+    .game-card.is-game-fullscreen .game-stage.is-welcome .game-overlay:not([hidden]){display:flex!important;z-index:3}
+    .game-card.is-game-fullscreen .game-stage.is-customizing .character-panel{height:auto;min-height:100%}
+    .game-card.is-game-fullscreen .game-stage.is-customizing .fullscreen-score,.game-card.is-game-fullscreen .game-stage.is-welcome .fullscreen-score{display:none}
+  </style>
+  <link rel="stylesheet" href="ponies-scrapbook.css">
+  <link rel="stylesheet" href="ponies-individual.css">
+  <link rel="stylesheet" href="location-design.css">
+  <link rel="stylesheet" href="equus.css">
+  <link rel="stylesheet" href="equus-four.css">
+  <link rel="stylesheet" href="equus-start.css">
+  <link rel="stylesheet" href="equus-games.css">
+  <link rel="stylesheet" href="equus-colors.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <a class="brand" href="#start" aria-label="Theas Ponyerlebnis – Startseite">
+        <img class="brand-mark brand-official" src="equus-assets/logo-farbe.png" alt="" width="1254" height="1254"><span>Theas Ponyerlebnis</span>
+      </a>
+      <nav aria-label="Hauptnavigation"><a class="active" href="#start" aria-current="page">Start</a><a href="#standort">Standort</a><a href="#spiele">Spiele</a><a href="#unsere-ponys">Unsere Ponys</a><a href="#haeufige-fragen">Häufige Fragen</a><a href="#kreativecke">Kreativecke</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="page-view" id="start" aria-labelledby="start-title">
+      <div class="start-hero">
+        <div class="start-hero-copy">
+          <h1 id="start-title"><span>Theas Ponyverleih</span> <span class="start-title-place">-Hooksiel-</span></h1>
+          <p class="start-welcome-motto">
+            <svg class="start-motto-heart" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="#d54c8c" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M25 42C19 35 6 27 5 15 3 6 12 4 18 10 21 13 23 17 24 20 27 9 34 3 41 9 49 17 37 31 25 42Z" stroke-width="2.5"/>
+              <path d="M25 43C16 34 8 28 6 19M23 18C18 8 10 5 6 12M28 15C34 4 42 8 43 15 44 24 33 34 25 42M14 13l6 8m-9-3 10 12m-5-3 11 11" stroke-width="1.2" opacity=".8"/>
+            </svg>
+            <span>Wo Urlaubsträume auf Hufspuren treffen</span>
+            <svg class="start-motto-heart" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="#d54c8c" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 41C18 35 4 25 6 15 7 6 18 6 23 17 26 9 35 5 41 13 47 22 35 33 24 41Z" stroke-width="2.4"/>
+              <path d="M24 42C17 35 9 29 6 21 2 11 13 6 17 10M24 17C30 7 38 7 42 14 46 23 35 34 24 41M12 16l8 10m-5 0 9 10m8-21-5 9" stroke-width="1.1" opacity=".85"/>
+            </svg>
+          </p>
+          <button class="start-about-button" id="start-about-button" type="button" aria-expanded="false" aria-controls="start-introduction">Erfahre mehr über uns <span class="start-about-chevron" aria-hidden="true"></span></button>
+        </div>
+        <figure class="start-brand-art">
+          <img src="equus-assets/logo-farbe.png" alt="Originales Betriebslogo von Theas Ponyerlebnis" width="1254" height="1254">
+        </figure>
+      </div>
+      <div class="start-scroll-scene" id="start-introduction" role="region" aria-label="Über uns" hidden inert>
+        <div class="start-scroll-roll start-scroll-roll-top" aria-hidden="true"></div>
+        <div class="start-scroll-unroll">
+          <div class="start-scroll-clip">
+            <article class="start-scroll-paper">
+              <h2>Willkommen bei uns!</h2>
+              <p>Bei Theas Ponyverleih in Hooksiel dreht sich alles um unsere Ponys und die gemeinsame Zeit mit ihnen. Ihr könnt unsere Ponybande in Ruhe kennenlernen, die Ponys putzen und bei einem geführten Ponyritt ein kleines Abenteuer erleben.</p>
+              <p>Stöbert auf unserer Website durch die Ponyprofile, entdeckt unseren Standort und habt Spaß mit den Spielen, dem Ponyquiz und der Kreativecke.</p>
+              <p class="start-scroll-signature">Wir freuen uns auf euren Besuch!</p>
+            </article>
+          </div>
+        </div>
+        <div class="start-scroll-roll start-scroll-roll-bottom" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section class="page-view" id="standort" aria-labelledby="page-title" hidden>
+      <svg class="location-clip-defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="location-photo-rim" clipPathUnits="objectBoundingBox">
+            <path d="M0 0H1V.92C.85 .73 .75 .77 .61 .91C.45 1.04 .33 1.05 .22 .83C.083 .64 .032 .20 0 0Z"/>
+          </clipPath>
+          <clipPath id="location-photo-curve" clipPathUnits="objectBoundingBox">
+            <path d="M.021 0H1V.866C.85 .675 .75 .72 .61 .858C.45 .985 .33 .995 .22 .774C.106 .589 .054 .166 .021 0Z"/>
+          </clipPath>
+          <clipPath id="location-mobile-rim" clipPathUnits="objectBoundingBox">
+            <path d="M0 0H1V.91C.8 .77 .68 .94 .48 .974C.29 1.005 .17 .88 0 .935Z"/>
+          </clipPath>
+          <clipPath id="location-mobile-curve" clipPathUnits="objectBoundingBox">
+            <path d="M0 0H1V.862C.8 .722 .68 .892 .48 .926C.29 .957 .17 .832 0 .887Z"/>
+          </clipPath>
+        </defs>
+      </svg>
+      <img class="location-leaves" src="location-assets/blaetter.png" alt="" aria-hidden="true">
+      <img class="location-grasses" src="location-assets/graeser.png" alt="" aria-hidden="true">
+      <svg class="location-bottom-wave" viewBox="0 0 1670 95" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 78C175 86 278 27 497 28S880 89 1122 64S1437 25 1670 60V95H0Z" fill="#a7bc83"/>
+        <path d="M0 91C234 60 290 47 497 56S848 104 1119 79S1450 47 1670 80V95H0Z" fill="#b9c99c" fill-opacity=".52"/>
+      </svg>
+      <div class="location-layout">
+        <div class="location-logo">
+          <img src="equus-assets/logo-farbe.png" alt="Offizielles Logo von Theas Ponyerlebnis" width="1254" height="1254">
+        </div>
+        <figure class="location-hero-photo">
+          <img src="location-assets/ponys-auf-der-weide.jpg" alt="Die Ponys von Theas Ponyerlebnis auf ihrer grünen Weide" width="1560" height="1170" fetchpriority="high">
+        </figure>
+        <header class="location-heading">
+          <svg class="location-heading-icon" viewBox="0 0 64 84" fill="currentColor" aria-hidden="true" focusable="false">
+            <path fill-rule="evenodd" d="M32 1C14.3 1 1 14.8 1 32.2c0 20 24.9 46 28.1 49.5a3.9 3.9 0 0 0 5.8 0C38.1 78.1 63 52.1 63 32.2 63 14.8 49.7 1 32 1Zm0 17.4a13.6 13.6 0 1 1 0 27.2 13.6 13.6 0 0 1 0-27.2Z"/>
+          </svg>
+          <div class="location-heading-text">
+            <h1 id="page-title">Unser Standort</h1>
+            <svg class="location-title-underline" viewBox="0 0 440 15" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d="M1 12C105-1 343-3 439 10 332 4 129 6 6 15Z" fill="currentColor"/>
+            </svg>
+            <p>So findest du Theas Ponyverleih.</p>
+          </div>
+        </header>
+        <section class="location-travel" aria-label="Adresse und Anreise">
+          <div class="location-address">
+            <svg class="location-icon" viewBox="0 0 64 84" fill="currentColor" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" d="M32 1C14.3 1 1 14.8 1 32.2c0 20 24.9 46 28.1 49.5a3.9 3.9 0 0 0 5.8 0C38.1 78.1 63 52.1 63 32.2 63 14.8 49.7 1 32 1Zm0 17.4a13.6 13.6 0 1 1 0 27.2 13.6 13.6 0 0 1 0-27.2Z"/>
+            </svg>
+            <p class="location-original-address">An der Jaderennbahn, <span class="location-address-place">Hooksiel 2</span><br>26434 Wangerland</p>
+          </div>
+          <div class="location-journey">
+            <svg class="location-icon" viewBox="0 0 88 72" fill="currentColor" aria-hidden="true" focusable="false">
+              <path fill-rule="evenodd" d="M20 6c3-4 9-5 24-5s21 1 24 5l8 19 5 4c3 2 4 5 4 9v20c0 3-2 5-5 5h-5v4c0 3-2 4-5 4h-5c-3 0-5-2-5-5v-6H28v6c0 3-2 5-5 5h-5c-3 0-5-2-5-5v-3H8c-3 0-5-2-5-5V38c0-4 3-8 9-12L20 6Zm5 3c-2 2-6 10-8 16h54c-2-6-6-14-8-16-3-3-10-3-19-3S28 6 25 9ZM18 35a6.4 6.4 0 1 0 0 12.8 6.4 6.4 0 0 0 0-12.8Zm52 0a6.4 6.4 0 1 0 0 12.8 6.4 6.4 0 0 0 0-12.8Z"/>
+            </svg>
+            <div>
+              <h2>Mit dem Auto</h2>
+              <p>Kostenfreie Parkplätze findest du direkt vor Ort.</p>
+            </div>
+          </div>
+          <div class="location-journey">
+            <svg class="location-icon" viewBox="0 0 108 72" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="23" cy="47" r="20"/><circle cx="85" cy="47" r="20"/>
+              <path d="M23 47 43 15 58 47H23L72 15 85 47M38 5h14m-8 0-1 10m25-8 5-6h10M72 15 68 7M58 47l5 8h7"/>
+              <circle cx="58" cy="47" r="3" fill="currentColor" stroke="none"/>
+            </svg>
+            <div>
+              <h2>Mit dem Fahrrad</h2>
+              <p>Du kannst direkt bis zu uns fahren.</p>
+            </div>
+          </div>
+          <a class="location-route-button" href="https://www.google.com/maps/dir/?api=1&destination=Thea%27s%20Ponyerlebnis%2C%20An%20der%20Jaderennbahn%2C%20Hooksiel%202%2C%2026434%20Wangerland" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 36 34" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M2 7 11 2v26l-9 5V7Zm11-5 10 6v26l-10-6V2Zm12 6 9-6v26l-9 6V8Z"/>
+            </svg>
+            <span class="location-route-label">Route in Google Maps öffnen</span>
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M16 3h9v9m0-9L12 16m0-10H5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2v-7"/>
+            </svg>
+          </a>
+          <div class="social-links location-social" data-social-links role="group" aria-label="Theas Ponyerlebnis in sozialen Medien"></div>
+        </section>
+        <section class="location-map-area" aria-label="Interaktive Google Maps Karte">
+          <div class="location-map-frame">
+            <iframe title="Google Maps Karte: Theas Ponyerlebnis in Wangerland" src="https://maps.google.com/maps?q=Thea%27s%20Ponyerlebnis%2C%20An%20der%20Jaderennbahn%2C%20Hooksiel%202%2C%2026434%20Wangerland&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <p class="location-map-source">Die Karte wird von Google Maps bereitgestellt.</p>
+        </section>
+      </div>
+    </section>
+    <section class="page-view" id="unsere-ponys" aria-labelledby="ponies-title" hidden>
+      <div class="intro">
+        <div class="eyebrow">Lerne sie kennen</div>
+        <h1 id="ponies-title">Unsere Ponys.</h1>
+      </div>
+      <div class="ponies-list" id="ponies-list"></div>
+      <div class="ponies-empty" id="ponies-empty"><p>Hier stellen wir euch bald unsere Ponys vor.</p></div>
+    </section>
+    <section class="games page-view" id="spiele" aria-labelledby="games-title" hidden>
+      <div class="intro">
+        <div class="eyebrow">Kleine Pony-Auszeit</div>
+        <h1 id="games-title">Bereit zum Hüpfen?</h1>
+        <p>Steig auf und entdecke die Landschaft. Wie weit geht dein Ausritt?</p>
+      </div>
+      <article class="equus-quiz equus-card" id="ponyquiz" aria-labelledby="quiz-title">
+        <header class="quiz-card-header"><div><span class="equus-kicker">Ponywissen entdecken</span><h2 id="quiz-title">Das große Ponyquiz</h2></div>
+          <button type="button" id="quiz-sound" class="equus-icon-button quiz-sound" aria-label="Quiz-Ton stummschalten" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="sound-off" d="m17 9 5 6m0-6-5 6"/></svg><span>Ton an</span></button>
+        </header>
+        <div class="quiz-preview" id="quiz-preview">
+          <img class="quiz-original-image" src="equus-assets/quiz-bild-a.jpg" alt="Ein schwarzes Pony schaut mit herausgestreckter Zunge in die Kamera" width="824" height="1148" loading="lazy">
+          <div class="quiz-preview-copy"><span class="quiz-badge">5 · 10 · 15 · 25 Fragen</span><h3>Wie gut kennst du unsere vierbeinigen Freunde?</h3><p>Entdecke spannende Fragen rund um Ponys. Wähle dein eigenes Abenteuer!</p><button class="equus-primary" id="quiz-open" type="button">Ponyquiz öffnen <span aria-hidden="true">→</span></button></div>
+        </div>
+        <div class="quiz-screen quiz-menu" id="quiz-menu" hidden>
+          <button class="equus-back" id="quiz-close" type="button">← Zurück zur Spieleseite</button>
+          <img class="quiz-original-image quiz-menu-image" src="equus-assets/quiz-bild-a.jpg" alt="Das schwarze Rätselpony" width="824" height="1148" loading="lazy">
+          <h3 id="quiz-menu-title" tabindex="-1">Wähle deine Ponyrunde</h3>
+          <div class="quiz-rounds" role="group" aria-label="Anzahl der Fragen">
+            <button type="button" class="quiz-round" data-count="5" aria-pressed="false"><strong>5</strong><span>Kleine Ponyrunde</span></button>
+            <button type="button" class="quiz-round" data-count="10" aria-pressed="true"><strong>10</strong><span>Über die Ponywiese</span></button>
+            <button type="button" class="quiz-round" data-count="15" aria-pressed="false"><strong>15</strong><span>Großer Ausritt</span></button>
+            <button type="button" class="quiz-round" data-count="25" aria-pressed="false"><strong>25</strong><span>Pony-Profi-Tour</span></button>
+          </div>
+          <button class="equus-primary" id="quiz-start" type="button">Abenteuer starten <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="quiz-screen quiz-play" id="quiz-play" hidden>
+          <button class="equus-back quiz-back-menu" type="button">← Zur Rundenauswahl</button>
+          <div class="quiz-status"><span id="quiz-position">Frage 1 von 10</span><span class="quiz-points">Punkte: <strong id="quiz-points">0</strong></span></div>
+          <div class="quiz-progress" role="progressbar" aria-label="Beantwortete Quizfragen" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div class="quiz-progress-fill"></div></div>
+          <h3 class="quiz-question" id="quiz-question" tabindex="-1"></h3>
+          <div class="quiz-answer-options" id="quiz-answers" role="group" aria-label="Antwort auswählen"></div>
+          <div class="quiz-feedback" id="quiz-feedback" aria-live="polite" aria-atomic="true" hidden><strong id="quiz-feedback-message"></strong><p id="quiz-solution"></p></div>
+          <div class="quiz-next-row"><button class="equus-primary" id="quiz-next" type="button" hidden>Weiter <span aria-hidden="true">→</span></button></div>
+        </div>
+        <div class="quiz-screen quiz-result" id="quiz-result" hidden>
+          <button class="equus-back quiz-back-menu" type="button">← Zur Rundenauswahl</button>
+          <div class="quiz-trophy" aria-hidden="true">🏆</div>
+          <h3 id="quiz-result-title" tabindex="-1">Abenteuer geschafft!</h3>
+          <div class="quiz-stars" id="quiz-stars" role="img" aria-label="0 von 5 Sternen"></div>
+          <p class="quiz-rank" id="quiz-rank"></p>
+          <p id="quiz-final-points"></p>
+          <button class="equus-primary quiz-back-menu" type="button">Neue Runde auswählen</button>
+        </div>
+      </article>
+      <div class="game-card is-maintenance" id="ausritt-spiel" aria-disabled="true">
+        <div class="game-top"><div><h2>Der kleine Pony-Lauf</h2><p id="biome-description">Ein kleiner Ausritt über die Wiese bei Nacht.</p><span class="biome-badge" id="biome-label">BIOM 6 · WIESE (NACHT)</span></div><div class="game-actions"><div class="score-box" aria-live="polite"><span>PUNKTE<strong id="score">0</strong></span><span>BESTE<strong id="best">0</strong></span></div><button class="ride-menu-button" id="forest-sound-toggle" type="button" aria-pressed="true" hidden>Ton an</button><button class="ride-menu-button" id="change-ride" type="button" hidden>Ausritt wechseln</button><button class="fullscreen-toggle" id="fullscreen-toggle" type="button" aria-pressed="false" hidden>⛶ Vollbild</button></div></div>
+        <div class="game-stage is-welcome">
+          <canvas id="fullscreen-surround" aria-hidden="true"></canvas>
+          <canvas id="pony-game" width="900" height="320" role="img" aria-label="Reiter und Pony laufen über einen Weg."></canvas>
+          <div class="fullscreen-score"><span>Punkte</span><strong id="fullscreen-score-value">0</strong></div>
+          <div class="game-overlay" id="game-overlay" inert>
+            <section class="welcome-panel" id="welcome-panel" aria-labelledby="welcome-title">
+              <img class="welcome-image-backdrop" src="pony-start.png" alt="" aria-hidden="true">
+              <img class="welcome-image" src="pony-start.png" alt="Ein Reiter springt mit seinem Pony über einen Baumstamm im Wald">
+              <h3 id="welcome-title">Ein kleiner Ausritt?</h3>
+              <p>Gestalte deinen Reiter und such dir dein Pony aus.</p>
+              <button class="game-button" id="open-character-select" type="button">Spiel Starten</button>
+            </section>
+            <section class="character-panel" id="character-panel" aria-labelledby="character-title" hidden>
+              <div class="character-preview-panel">
+                <span class="selection-kicker">Dein Ausritt</span>
+                <h3>Dein Reiter und Pony</h3>
+                <canvas id="character-preview" width="460" height="320" role="img" aria-label="Vorschau deines Reiters auf dem ausgewählten Pony"></canvas>
+                <div class="ride-settings">
+                  <label for="ride-level">Dein Ausritt</label>
+                  <select id="ride-level">
+                    <option value="night">Wiese · Nacht</option>
+                    <option value="day">Wiese – Tag</option>
+                    <option value="forest">Wald · neu</option>
+                    <option value="tour">Rundritt · Tagesbiome</option>
+                    <option value="river">Am Fluss</option>
+                    <option value="village">Fischerdorf</option>
+                  </select>
+                  <div class="ride-sound-row" id="ride-sound-settings" hidden><label><input id="forest-sound" type="checkbox" checked> Waldgeräusche</label><label for="forest-volume">Lautstärke</label><input id="forest-volume" type="range" min="0" max="100" value="32"></div>
+                </div>
+                <p>Deine Auswahl kannst du jederzeit ändern.</p>
+              </div>
+              <div class="character-controls">
+                <button class="back-button" id="back-to-welcome" type="button">← Zurück</button>
+                <h3 id="character-title">Gestalte deinen Ausritt</h3>
+                <div class="choice-group" role="group" aria-label="Reiterfigur auswählen">
+                  <span class="choice-title">Deine Reiterfigur</span>
+                  <div class="gender-options">
+                    <button class="gender-option male" type="button" data-gender="male" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="3"/><path d="M8 8h8c1.1 0 2 .9 2 2v5h-2v7h-3v-6h-2v6H8v-7H6v-5c0-1.1.9-2 2-2z"/></svg>Männlich</button>
+                    <button class="gender-option female" type="button" data-gender="female" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="3"/><path d="M8 8h8c1.1 0 2 .9 2 2v5h-2v7h-3v-6h-2v6H8v-7H6v-5c0-1.1.9-2 2-2z"/></svg>Weiblich</button>
+                  </div>
+                </div>
+                <div class="choice-group" role="group" aria-label="Hautfarbe des Reiters auswählen">
+                  <span class="choice-title">Hautfarbe</span>
+                  <div class="swatch-row skin-options">
+                    <button class="choice-swatch" type="button" data-skin="#f7d8bd" aria-label="Helle Hautfarbe" aria-pressed="false" style="--swatch:#f7d8bd"></button>
+                    <button class="choice-swatch" type="button" data-skin="#e9b38e" aria-label="Hell-mittlere Hautfarbe" aria-pressed="false" style="--swatch:#e9b38e"></button>
+                    <button class="choice-swatch" type="button" data-skin="#c98660" aria-label="Mittlere Hautfarbe" aria-pressed="true" style="--swatch:#c98660"></button>
+                    <button class="choice-swatch" type="button" data-skin="#9b5b3b" aria-label="Dunkle Hautfarbe" aria-pressed="false" style="--swatch:#9b5b3b"></button>
+                    <button class="choice-swatch" type="button" data-skin="#5e392b" aria-label="Sehr dunkle Hautfarbe" aria-pressed="false" style="--swatch:#5e392b"></button>
+                  </div>
+                </div>
+                <div class="choice-group" role="group" aria-label="Farbe des Oberteils auswählen">
+                  <span class="choice-title">Oberteil</span>
+                  <div class="shirt-options">
+                    <button class="choice-swatch" type="button" data-shirt="#d74743" aria-label="Rot" aria-pressed="false" style="--swatch:#d74743"></button>
+                    <button class="choice-swatch" type="button" data-shirt="#ed8739" aria-label="Orange" aria-pressed="false" style="--swatch:#ed8739"></button>
+                    <button class="choice-swatch" type="button" data-shirt="#f4cb48" aria-label="Gelb" aria-pressed="false" style="--swatch:#f4cb48"></button>
+                    <button class="choice-swatch" type="button" data-shirt="#a6ed32" aria-label="Neongrün" aria-pressed="false" style="--swatch:#a6ed32"></button>
+                    <button class="choice-swatch" type="button" data-shirt="#66b9ed" aria-label="Hellblau" aria-pressed="false" style="--swatch:#66b9ed"></button>
+                    <button class="choice-swatch" type="button" data-shirt="#9560c7" aria-label="Lila" aria-pressed="false" style="--swatch:#9560c7"></button>
+                    <button class="choice-swatch" type="button" data-shirt="#ed78ad" aria-label="Pink" aria-pressed="false" style="--swatch:#ed78ad"></button>
+                    <button class="choice-swatch" type="button" data-shirt="#f7f7f2" aria-label="Weiß" aria-pressed="false" style="--swatch:#f7f7f2"></button>
+                    <button class="choice-swatch" type="button" data-shirt="#858b8e" aria-label="Grau" aria-pressed="false" style="--swatch:#858b8e"></button>
+                    <button class="choice-swatch" type="button" data-shirt="#292a2d" aria-label="Schwarz" aria-pressed="true" style="--swatch:#292a2d"></button>
+                  </div>
+                  <span class="color-note">Die Reithose bleibt dunkelblau.</span>
+                </div>
+                <div class="choice-group" role="group" aria-label="Pony auswählen">
+                  <span class="choice-title">Dein Pony</span>
+                  <div class="pony-options">
+                    <button class="pony-option" type="button" data-pony="brown" aria-pressed="false"><span class="coat-swatch brown" aria-hidden="true"></span>Braun</button>
+                    <button class="pony-option" type="button" data-pony="white" aria-pressed="false"><span class="coat-swatch white" aria-hidden="true"></span>Weiß</button>
+                    <button class="pony-option" type="button" data-pony="black" aria-pressed="true"><span class="coat-swatch black" aria-hidden="true"></span>Schwarz</button>
+                    <button class="pony-option" type="button" data-pony="spotted" aria-pressed="false"><span class="coat-swatch spotted" aria-hidden="true"></span>Gefleckt</button>
+                  </div>
+                </div>
+                <div class="customize-actions"><button class="game-button" id="start-game" type="button">Spiel Starten</button></div>
+              </div>
+            </section>
+          </div>
+          <div class="ride-maintenance-banner" id="ride-maintenance-banner" role="status">In Bearbeitung</div>
+        </div>
+        <div class="game-hint"><span>Der Ritt geht immer weiter. Leertaste, <kbd>↑</kbd> oder das Spielfeld antippen für einen kleinen Sprung.</span><span id="biome-hint">Wiese · Nacht</span></div>
+      </div>
+    </section>
+    <section class="page-view equus-page" id="haeufige-fragen" aria-labelledby="faq-title" hidden>
+      <header class="equus-hero faq-hero">
+        <figure class="faq-photo"><img src="equus-assets/faq-titel.webp" alt="Ein Kind auf einem Pony mit einer Begleitperson auf einem Waldweg" width="718" height="947" loading="lazy"></figure>
+        <h1 id="faq-title">Häufige Fragen</h1>
+        <p>Alles, was ihr vor eurem kleinen Ponyabenteuer wissen möchtet.</p>
+      </header>
+      <div class="faq-list">
+        <article class="faq-item">
+          <h2><button class="faq-toggle" id="faq-question-1" type="button" aria-expanded="false" aria-controls="faq-answer-1"><span class="faq-icon" aria-hidden="true">?</span><span>Ab welchem Alter dürfen Kinder Ponyreiten?</span><span class="faq-plus" aria-hidden="true"></span></button></h2>
+          <div class="faq-panel" id="faq-answer-1" role="region" aria-labelledby="faq-question-1" aria-hidden="true" inert><div class="faq-panel-clip"><div class="faq-answer"><p>Bei uns können grundsätzlich schon die Kleinsten ab etwa einem Jahr Ponyreiten. Wichtig ist, dass sich euer Kind selbstständig festhalten kann. Ob das Reiten schon sicher möglich ist, schauen wir individuell.</p></div></div></div>
+        </article>
+        <article class="faq-item">
+          <h2><button class="faq-toggle" id="faq-question-2" type="button" aria-expanded="false" aria-controls="faq-answer-2"><span class="faq-icon" aria-hidden="true">?</span><span>Muss man einen Helm mitbringen?</span><span class="faq-plus" aria-hidden="true"></span></button></h2>
+          <div class="faq-panel" id="faq-answer-2" role="region" aria-labelledby="faq-question-2" aria-hidden="true" inert><div class="faq-panel-clip"><div class="faq-answer"><p>Nein, wir haben kostenlose Leihreithelme vor Ort. Ein passender Reithelm ist unverzichtbar.</p></div></div></div>
+        </article>
+        <article class="faq-item">
+          <h2><button class="faq-toggle" id="faq-question-3" type="button" aria-expanded="false" aria-controls="faq-answer-3"><span class="faq-icon" aria-hidden="true">?</span><span>Braucht mein Kind Reiterfahrung?</span><span class="faq-plus" aria-hidden="true"></span></button></h2>
+          <div class="faq-panel" id="faq-answer-3" role="region" aria-labelledby="faq-question-3" aria-hidden="true" inert><div class="faq-panel-clip"><div class="faq-answer"><p>Nein, überhaupt nicht! Die meisten Kinder, die zu uns kommen, haben vorher noch nie auf einem Pony gesessen. Jedes Kind darf sich in seinem eigenen Tempo an die Ponys gewöhnen und erste Erfahrungen sammeln.</p></div></div></div>
+        </article>
+        <article class="faq-item">
+          <h2><button class="faq-toggle" id="faq-question-4" type="button" aria-expanded="false" aria-controls="faq-answer-4"><span class="faq-icon" aria-hidden="true">?</span><span>Was sollte mein Kind zum Reiten anziehen?</span><span class="faq-plus" aria-hidden="true"></span></button></h2>
+          <div class="faq-panel" id="faq-answer-4" role="region" aria-labelledby="faq-question-4" aria-hidden="true" inert><div class="faq-panel-clip"><div class="faq-answer"><ul><li>Lange Hose: Eine bequeme Hose oder Leggings ohne störende Nähte.</li><li>Festes Schuhwerk: Geschlossene Schuhe mit kleiner Absatzkante, passende Gummistiefel oder Ähnliches.</li><li>Oberteil: Ein bequemes T-Shirt, ein Pullover oder eine wettergerechte, eng anliegende Jacke.</li></ul><p>Ansonsten zieht eure Kinder einfach passend zum Wetter und den Temperaturen an.</p></div></div></div>
+        </article>
+        <article class="faq-item">
+          <h2><button class="faq-toggle" id="faq-question-5" type="button" aria-expanded="false" aria-controls="faq-answer-5"><span class="faq-icon" aria-hidden="true">?</span><span>Was passiert bei schlechtem Wetter?</span><span class="faq-plus" aria-hidden="true"></span></button></h2>
+          <div class="faq-panel" id="faq-answer-5" role="region" aria-labelledby="faq-question-5" aria-hidden="true" inert><div class="faq-panel-clip"><div class="faq-answer"><p>Ein bisschen Nieselregen ist für uns kein Problem. Bei starkem Regen oder zu großer Hitze verzichten wir unseren Ponys zuliebe auf das Reiten. Sollte das Wetter einmal nicht mitspielen, melden wir uns persönlich bei euch.</p></div></div></div>
+        </article>
+        <article class="faq-item">
+          <h2><button class="faq-toggle" id="faq-question-6" type="button" aria-expanded="false" aria-controls="faq-answer-6"><span class="faq-icon" aria-hidden="true">?</span><span>Wie lange dauert ein Ponyritt?</span><span class="faq-plus" aria-hidden="true"></span></button></h2>
+          <div class="faq-panel" id="faq-answer-6" role="region" aria-labelledby="faq-question-6" aria-hidden="true" inert><div class="faq-panel-clip"><div class="faq-answer"><p>Normalerweise dauern unsere Reitrunden 30 Minuten. Nach Absprache sind aber auch 60 Minuten möglich. Uns ist wichtig, dass die Kinder nicht nur reiten, sondern auch Zeit mit ihrem Pony verbringen können. Deshalb bleibt vorher genügend Zeit zum Putzen und Fertigmachen und hinterher natürlich auch zum Füttern.</p></div></div></div>
+        </article>
+        <article class="faq-item">
+          <h2><button class="faq-toggle" id="faq-question-7" type="button" aria-expanded="false" aria-controls="faq-answer-7"><span class="faq-icon" aria-hidden="true">?</span><span>Dürfen Eltern ihre Kinder begleiten?</span><span class="faq-plus" aria-hidden="true"></span></button></h2>
+          <div class="faq-panel" id="faq-answer-7" role="region" aria-labelledby="faq-question-7" aria-hidden="true" inert><div class="faq-panel-clip"><div class="faq-answer"><p>Ja, sehr gerne! Bei uns ist es sogar erwünscht, dass ihr eure Kinder begleitet und das Erlebnis gemeinsam genießt.</p></div></div></div>
+        </article>
+      </div>
+      <div class="faq-contact">
+        <h2>Noch Fragen offen?</h2>
+        <p>Meldet euch gerne persönlich bei uns!</p>
+        <div class="social-links" data-social-links role="group" aria-label="Theas Ponyerlebnis in sozialen Medien"></div>
+      </div>
+    </section>
+    <section class="page-view equus-page" id="kreativecke" aria-labelledby="creative-title" hidden>
+      <header class="equus-hero creative-hero"><span class="equus-kicker">Malen · Spielen · Entdecken</span><h1 id="creative-title">Kreativecke</h1><p>Kleine Ponyabenteuer zum Ausdrucken. Kostenlos und ohne Anmeldung.</p></header>
+      <div class="creative-grid">
+        <article class="creative-card creative-mint" data-creative="ausmalbilder">
+          <div class="creative-card-top"><h2 class="creative-heading"><button class="creative-toggle" type="button" aria-expanded="false" aria-controls="gallery-ausmalbilder"><span class="creative-count">10 Motive</span><span class="creative-title">Ausmalbilder</span><span class="creative-toggle-hint">Vorschau entdecken <span aria-hidden="true">⌄</span></span></button></h2>
+            <a class="creative-download" href="equus-assets/downloads/ausmalbilder.zip" download aria-label="Ausmalbilder: alle Vorlagen als ZIP herunterladen" title="Kostenlos als ZIP herunterladen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>ZIP</span></a></div>
+          <div class="creative-stage"><div class="creative-stack" aria-hidden="true"><img src="equus-assets/kreativ/ausmalbild-01.png" alt="" loading="lazy" decoding="async" style="--i:0;--n:3"><img src="equus-assets/kreativ/ausmalbild-02.png" alt="" loading="lazy" decoding="async" style="--i:1;--n:3"><img src="equus-assets/kreativ/ausmalbild-03.png" alt="" loading="lazy" decoding="async" style="--i:2;--n:3"></div><div class="creative-gallery" id="gallery-ausmalbilder" tabindex="-1" role="region" aria-label="Bildvorschau: Ausmalbilder" aria-hidden="true" inert><figure><img src="equus-assets/kreativ/ausmalbild-01.png" alt="Ausmalbild 1" loading="lazy" decoding="async"><figcaption>Ausmalbild 1</figcaption></figure><figure><img src="equus-assets/kreativ/ausmalbild-02.png" alt="Ausmalbild 2" loading="lazy" decoding="async"><figcaption>Ausmalbild 2</figcaption></figure><figure><img src="equus-assets/kreativ/ausmalbild-03.png" alt="Ausmalbild 3" loading="lazy" decoding="async"><figcaption>Ausmalbild 3</figcaption></figure><figure><img src="equus-assets/kreativ/ausmalbild-04.png" alt="Ausmalbild 4" loading="lazy" decoding="async"><figcaption>Ausmalbild 4</figcaption></figure><figure><img src="equus-assets/kreativ/ausmalbild-05.png" alt="Ausmalbild 5" loading="lazy" decoding="async"><figcaption>Ausmalbild 5</figcaption></figure><figure><img src="equus-assets/kreativ/ausmalbild-06.png" alt="Ausmalbild 6" loading="lazy" decoding="async"><figcaption>Ausmalbild 6</figcaption></figure><figure><img src="equus-assets/kreativ/ausmalbild-07.png" alt="Ausmalbild 7" loading="lazy" decoding="async"><figcaption>Ausmalbild 7</figcaption></figure><figure><img src="equus-assets/kreativ/ausmalbild-08.png" alt="Ausmalbild 8" loading="lazy" decoding="async"><figcaption>Ausmalbild 8</figcaption></figure><figure><img src="equus-assets/kreativ/ausmalbild-09.png" alt="Ausmalbild 9" loading="lazy" decoding="async"><figcaption>Ausmalbild 9</figcaption></figure><figure><img src="equus-assets/kreativ/ausmalbild-10.png" alt="Ausmalbild 10" loading="lazy" decoding="async"><figcaption>Ausmalbild 10</figcaption></figure></div></div>
+        </article>
+        <article class="creative-card creative-peach" data-creative="memory-farbe">
+          <div class="creative-card-top"><h2 class="creative-heading"><button class="creative-toggle" type="button" aria-expanded="false" aria-controls="gallery-memory-farbe"><span class="creative-count">1 Vorlage</span><span class="creative-title">Memory – Farbig</span><span class="creative-toggle-hint">Vorschau entdecken <span aria-hidden="true">⌄</span></span></button></h2>
+            <a class="creative-download" href="equus-assets/downloads/memory-farbe.zip" download aria-label="Memory – Farbig: alle Vorlagen als ZIP herunterladen" title="Kostenlos als ZIP herunterladen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>ZIP</span></a></div>
+          <div class="creative-stage"><div class="creative-stack" aria-hidden="true"><img src="equus-assets/kreativ/memory-farbe.png" alt="" loading="lazy" decoding="async" style="--i:0;--n:1"></div><div class="creative-gallery creative-gallery-single" id="gallery-memory-farbe" tabindex="-1" role="region" aria-label="Bildvorschau: Memory – Farbig" aria-hidden="true" inert><figure><img src="equus-assets/kreativ/memory-farbe.png" alt="Farbiges Pony-Memory" loading="lazy" decoding="async"><figcaption>Farbiges Pony-Memory</figcaption></figure></div></div>
+        </article>
+        <article class="creative-card creative-lavender" data-creative="memory-sw">
+          <div class="creative-card-top"><h2 class="creative-heading"><button class="creative-toggle" type="button" aria-expanded="false" aria-controls="gallery-memory-sw"><span class="creative-count">1 Vorlage</span><span class="creative-title">Memory – Schwarz-Weiß</span><span class="creative-toggle-hint">Vorschau entdecken <span aria-hidden="true">⌄</span></span></button></h2>
+            <a class="creative-download" href="equus-assets/downloads/memory-sw.zip" download aria-label="Memory – Schwarz-Weiß: alle Vorlagen als ZIP herunterladen" title="Kostenlos als ZIP herunterladen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>ZIP</span></a></div>
+          <div class="creative-stage"><div class="creative-stack" aria-hidden="true"><img src="equus-assets/kreativ/memory-sw.png" alt="" loading="lazy" decoding="async" style="--i:0;--n:1"></div><div class="creative-gallery creative-gallery-single" id="gallery-memory-sw" tabindex="-1" role="region" aria-label="Bildvorschau: Memory – Schwarz-Weiß" aria-hidden="true" inert><figure><img src="equus-assets/kreativ/memory-sw.png" alt="Schwarz-weißes Pony-Memory" loading="lazy" decoding="async"><figcaption>Schwarz-weißes Pony-Memory</figcaption></figure></div></div>
+        </article>
+        <article class="creative-card creative-gold" data-creative="suchbilder">
+          <div class="creative-card-top"><h2 class="creative-heading"><button class="creative-toggle" type="button" aria-expanded="false" aria-controls="gallery-suchbilder"><span class="creative-count">2 Motive</span><span class="creative-title">Suchbilder</span><span class="creative-toggle-hint">Vorschau entdecken <span aria-hidden="true">⌄</span></span></button></h2>
+            <a class="creative-download" href="equus-assets/downloads/suchbilder.zip" download aria-label="Suchbilder: alle Vorlagen als ZIP herunterladen" title="Kostenlos als ZIP herunterladen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>ZIP</span></a></div>
+          <div class="creative-stage"><div class="creative-stack" aria-hidden="true"><img src="equus-assets/kreativ/ponyhof.png" alt="" loading="lazy" decoding="async" style="--i:0;--n:2"><img src="equus-assets/kreativ/zauberwald.png" alt="" loading="lazy" decoding="async" style="--i:1;--n:2"></div><div class="creative-gallery" id="gallery-suchbilder" tabindex="-1" role="region" aria-label="Bildvorschau: Suchbilder" aria-hidden="true" inert><figure><img src="equus-assets/kreativ/ponyhof.png" alt="Suchbild auf dem Ponyhof" loading="lazy" decoding="async"><figcaption>Suchbild auf dem Ponyhof</figcaption></figure><figure><img src="equus-assets/kreativ/zauberwald.png" alt="Suchbild im Zauberwald" loading="lazy" decoding="async"><figcaption>Suchbild im Zauberwald</figcaption></figure></div></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="social-links" data-social-links role="group" aria-label="Theas Ponyerlebnis in sozialen Medien"></div>
+    <div>© Theas Ponyerlebnis</div>
+  </footer>
+  <script src="pony-sprite-data-v3.js"></script>
+  <script src="pony-sprites.js"></script>
+  <script src="night-meadow.js"></script>
+  <script src="day-meadow-sprite-data.js"></script>
+  <script src="day-meadow.js"></script>
+  <script src="forest-sprite-data.js"></script>
+  <script src="forest-art.js"></script>
+  <script src="forest-audio.js"></script>
+  <script src="pony-stickers/library.js"></script>
+  <script src="pony-stickers/decorations.js"></script>
+  <script defer src="equus-faq.js"></script>
+  <script defer src="equus-quiz-data.js"></script>
+  <script defer src="equus-quiz.js"></script>
+  <script defer src="equus-kreativ.js"></script>
+  <script defer src="equus-social.js"></script>
+  <script defer src="equus-start.js"></script>
+  <script>
+    (() => {
+      // Freischalten: diese Einstellung auf true setzen.
+      const RIDE_GAME_ENABLED = false;
+      const canvas = document.getElementById('pony-game');
+      const surround = document.getElementById('fullscreen-surround');
+      const surroundCtx = surround.getContext('2d');
+      let ctx = canvas.getContext('2d');
+      const overlay = document.getElementById('game-overlay');
+      const startButton = document.getElementById('start-game');
+      const openCharacterButton = document.getElementById('open-character-select');
+      const backButton = document.getElementById('back-to-welcome');
+      const welcomePanel = document.getElementById('welcome-panel');
+      const characterPanel = document.getElementById('character-panel');
+      const gameStage = document.querySelector('.game-stage');
+      const gameCard = document.querySelector('.game-card');
+      const fullscreenToggle = document.getElementById('fullscreen-toggle');
+      const rideLevel=document.getElementById('ride-level'),soundSettings=document.getElementById('ride-sound-settings'),forestSound=document.getElementById('forest-sound'),forestVolume=document.getElementById('forest-volume'),forestSoundToggle=document.getElementById('forest-sound-toggle'),changeRide=document.getElementById('change-ride');
+      const fullscreenScore = document.getElementById('fullscreen-score-value');
+      const gamesView = document.getElementById('spiele');
+      const characterPreview = document.getElementById('character-preview');
+      const characterPreviewCtx = characterPreview.getContext('2d');
+      const scoreLabel = document.getElementById('score');
+      const bestLabel = document.getElementById('best');
+      const title = document.getElementById('overlay-title');
+      const copy = document.getElementById('overlay-copy');
+      const biomeLabel = document.getElementById('biome-label');
+      const views = document.querySelectorAll('.page-view');
+      const navLinks = document.querySelectorAll('nav a');
+      let fullscreenRequestId=0,fullscreenFallback=false,wantsFullscreen=false;
+      function nativeGameFullscreen(){return document.fullscreenElement===gameCard||document.webkitFullscreenElement===gameCard;}
+      function isGameFullscreen(){return fullscreenFallback||nativeGameFullscreen();}
+      function updateFullscreenFraming(){
+        if(!isGameFullscreen())return;
+        const bounds=gameStage.getBoundingClientRect();
+        if(!bounds.width||!bounds.height)return;
+        const width=Math.max(1,Math.min(canvas.width,Math.floor(4096*bounds.width/bounds.height)));
+        const height=Math.max(1,Math.ceil(width*bounds.height/bounds.width));
+        if(surround.width!==width)surround.width=width;
+        if(surround.height!==height)surround.height=height;
+        drawFullscreenSurround();
+      }
+      function drawFullscreenSurround(){
+        if(!isGameFullscreen()||gameStage.classList.contains('is-customizing')||gameStage.classList.contains('is-welcome'))return;
+        if(DAY_MEADOW_ONLY&&window.DayMeadowArt){DayMeadowArt.extension(surroundCtx,nightArtState());return;}
+        if(NIGHT_MEADOW_ONLY&&window.NightMeadowArt){NightMeadowArt.extension(surroundCtx,nightArtState());return;}
+        if(activeForest()&&window.ForestArt){ForestArt.extension(surroundCtx,nightArtState());return;}
+        const top=(surround.height-surround.width*canvas.height/canvas.width)/2;
+        surroundCtx.clearRect(0,0,surround.width,surround.height);
+        if(top>0){
+          surroundCtx.drawImage(canvas,0,0,canvas.width,1,0,0,surround.width,top+1);
+          const bottom=Math.floor(surround.height-top);
+          surroundCtx.drawImage(canvas,0,canvas.height-1,canvas.width,1,0,bottom,surround.width,surround.height-bottom);
+          if(NIGHT_MEADOW_ONLY){
+            // A few steady stars and moving grass details belong only to the extended view.
+            const scale=surround.width/canvas.width;
+            surroundCtx.save();
+            surroundCtx.beginPath();surroundCtx.rect(0,0,surround.width,Math.max(0,top-5*scale));surroundCtx.clip();
+            surroundCtx.fillStyle='rgba(232,240,255,.62)';
+            for(let i=0;i<24;i++){
+              const x=((i*173+37)%887)/900*surround.width;
+              const y=(.08+((i*71)%83)/100)*top;
+              surroundCtx.beginPath();surroundCtx.arc(x,y,(i%7===0?1.5:.85)*scale,0,Math.PI*2);surroundCtx.fill();
+            }
+            surroundCtx.restore();
+            surroundCtx.save();
+            surroundCtx.beginPath();surroundCtx.rect(0,bottom+5*scale,surround.width,Math.max(0,surround.height-bottom-5*scale));surroundCtx.clip();
+            surroundCtx.strokeStyle='rgba(150,185,139,.24)';surroundCtx.lineWidth=Math.max(.6,1.3*scale);surroundCtx.lineCap='round';
+            const spacing=46,offset=worldDistance*.65,first=Math.floor(offset/spacing)-1;
+            for(let i=first;i<first+Math.ceil(canvas.width/spacing)+3;i++){
+              const seed=((i*37)%101+101)%101;
+              const x=(i*spacing-offset)*scale,y=bottom+(.12+seed/130)*(surround.height-bottom);
+              surroundCtx.beginPath();surroundCtx.moveTo(x,y);surroundCtx.lineTo(x-3*scale,y-5*scale);surroundCtx.moveTo(x,y);surroundCtx.lineTo(x+2*scale,y-7*scale);surroundCtx.stroke();
+            }
+            surroundCtx.restore();
+          }
+        }
+      }
+      function updateFullscreenUI(active){
+        gameCard.classList.toggle('is-game-fullscreen',active);
+        gameCard.classList.toggle('is-fullscreen-fallback',active&&fullscreenFallback);
+        document.body.classList.toggle('game-fullscreen-locked',active&&fullscreenFallback);
+        fullscreenToggle.textContent=active?'⛶ Vollbild beenden':'⛶ Vollbild';
+        fullscreenToggle.setAttribute('aria-pressed',String(active));
+        if(active)updateFullscreenFraming();
+      }
+      function enterGameFullscreen(){
+        if(isGameFullscreen()||wantsFullscreen)return;
+        const requestId=++fullscreenRequestId;wantsFullscreen=true;
+        const fallback=()=>{if(requestId!==fullscreenRequestId||!wantsFullscreen||gamesView.hidden)return;fullscreenFallback=true;updateFullscreenUI(true);};
+        const request=gameCard.requestFullscreen||gameCard.webkitRequestFullscreen;
+        if(!request){fallback();return;}
+        try{const result=request.call(gameCard);if(result&&typeof result.catch==='function')result.catch(fallback);}
+        catch(_){fallback();}
+      }
+      function exitGameFullscreen(){
+        fullscreenRequestId++;wantsFullscreen=false;fullscreenFallback=false;updateFullscreenUI(false);
+        if(nativeGameFullscreen()){
+          const exit=document.exitFullscreen||document.webkitExitFullscreen;
+          if(exit)try{const result=exit.call(document);if(result&&typeof result.catch==='function')result.catch(()=>{});}catch(_){}
+        }
+      }
+      function syncNativeFullscreen(){
+        if(nativeGameFullscreen()){
+          if(!wantsFullscreen||gamesView.hidden){exitGameFullscreen();return;}
+          fullscreenFallback=false;updateFullscreenUI(true);
+        }else if(!fullscreenFallback){wantsFullscreen=false;fullscreenRequestId++;updateFullscreenUI(false);}
+      }
+      function mobileGameScreen(){return window.matchMedia('(pointer: coarse)').matches;}
+      function showView(hash){
+        const target = document.getElementById(hash.slice(1));
+        const viewHash = !RIDE_GAME_ENABLED && target && gameCard.contains(target) ? '#spiele' : hash;
+        const current = [...navLinks].find(link => link.getAttribute('href') === viewHash) || navLinks[0];
+        if(RIDE_GAME_ENABLED && current.getAttribute('href')!=='#spiele'){exitGameFullscreen();window.ForestAudio?.silence();}
+        navLinks.forEach(link => { const active=link===current;link.classList.toggle('active',active);if(active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current'); });
+        views.forEach(view => { view.hidden = `#${view.id}` !== current.getAttribute('href'); });
+      }
+      function navigateTo(hash){
+        history.replaceState(null,'',hash);showView(hash);
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+      navLinks.forEach(link => link.addEventListener('click', event => {
+        event.preventDefault();
+        navigateTo(link.getAttribute('href'));
+      }));
+      document.querySelector('.topbar .brand').addEventListener('click',event=>{
+        event.preventDefault();navigateTo('#start');
+      });
+      window.addEventListener('hashchange',()=>showView(location.hash||'#start'));
+      // Each entry can be added as { name, image, description, alt? }.
+      const ponyProfiles = [
+        {
+          name: 'Sunny',
+          image: 'sunny.png',
+          alt: 'Pony Sunny auf der Weide neben einem Kind',
+          description: 'Hallo, ich bin Sunny!\n\nWenn es nach mir geht, könnte jeder Tag aus Kuscheln, gemeinsamen Spaziergängen und ganz vielen Leckereien bestehen. Mit meiner liebevollen Art habe ich schon so manches Kinderherz erobert. Seit über zehn Jahren darf ich nun an einem Ort leben, an dem ich mich rundum wohlfühle und geliebt werde. Meine Vergangenheit liegt längst hinter mir, aber meine Begeisterung fürs Fressen ist geblieben. Ein kleines bisschen Hunger habe ich nämlich eigentlich immer!',
+        },
+        {
+          name: 'Zita',
+          image: 'zita.jpg',
+          alt: 'Pony Zita auf der Weide',
+          description: 'Na, hast du Lust auf eine kleine Runde mit mir? Ich bin Zita!\n\nIch bin gerne unterwegs und gehöre definitiv nicht zu den Ponys, die den ganzen Tag nur herumstehen möchten. Trotzdem bin ich lieb zu führen und genieße die gemeinsamen Touren mit den Kindern. Besonders schön finde ich natürlich das Ende unserer Runde, denn da wartet manchmal eine kleine Leckerei auf mich. Und mal unter uns: Über eine leckere Belohnung freue ich mich mindestens genauso sehr wie über eure Gesellschaft!',
+        },
+        {
+          name: 'Tobi',
+          image: 'tobi.jpg',
+          alt: 'Pony Tobi auf der Weide',
+          description: 'Moin, ich bin Tobi!\n\nIch gehöre zu den größeren Ponys unserer Truppe und bin besonders bei den Jungs ziemlich beliebt. Gemeinsam unterwegs zu sein macht mir richtig viel Spaß. Allerdings entdecke ich am Wegesrand auch gerne mal etwas Leckeres. So ein kleiner Snack zwischendurch wäre doch eigentlich nicht verkehrt, oder? Mein Chef sieht das meistens etwas anders. Der kennt mich einfach zu gut! Ich freue mich schon darauf, mit dir die nächste Runde zu drehen.',
+        },
+        {
+          name: 'Angie',
+          image: 'angie.jpg',
+          alt: 'Pony Angie auf der Weide',
+          description: 'Schön, dass du mich besuchst! Ich bin Angie.\n\nViele nennen mich die gute Seele unserer Ponybande. Mit meiner ruhigen und liebevollen Art zeige ich dir, wie schön die gemeinsame Zeit mit einem Pony sein kann. Auch wenn ich zu den größeren Ponys gehöre, steckt in mir ein ganz sanftes Wesen. Bei mir darfst du dir Zeit lassen, mich kennenlernen und einfach den Moment genießen. Ob groß oder klein, ich freue mich über jeden, der ein bisschen Zeit mit mir verbringen möchte.',
+        },
+        {
+          name: 'Trüffel',
+          image: 'trueffel.jpg',
+          alt: 'Pony Trüffel im Freien',
+          description: 'Huhu, ich bin Trüffel!\n\nFür mich ist hier vieles noch ganz neu, denn ich bin das neueste Mitglied unserer Ponybande. Jeden Tag lerne ich etwas dazu und werde dabei ein kleines bisschen mutiger. Manchmal brauche ich noch etwas Geduld, aber ich gebe mir ganz viel Mühe. Schließlich möchte ich irgendwann genauso viele schöne Abenteuer mit euch erleben wie die anderen Ponys. Bis dahin gibt es für mich noch eine ganze Menge zu entdecken!',
+        },
+        {
+          name: 'Bubi & Bummel',
+          image: 'bubi-und-bummel.jpg',
+          alt: 'Die Ponys Bubi und Bummel zusammen im Freien',
+          description: 'Hallo, ich bin Bubi!\n\nBei mir geht alles ein bisschen gemütlicher zu, denn Hektik ist so gar nicht mein Ding. Ich liebe entspannte Spaziergänge, ausgiebige Streicheleinheiten und natürlich die Zeit mit den Kindern. Wenn du noch ein bisschen unsicher im Umgang mit Ponys bist, können wir uns ganz in Ruhe kennenlernen. Mein bester Freund Bummel ist übrigens genauso klein wie ich. Gemeinsam zeigen wir euch, dass man auch als kleines Pony ganz große Freude bereiten kann.\n\nHey, ich bin Bummel!\n\nWenn du Bubi schon kennengelernt hast, darf ich natürlich nicht fehlen. Wir sind beste Freunde und zusammen die beiden Kleinsten unserer Ponybande. Aber lass dich von meiner Größe nicht täuschen, denn auch in einem kleinen Pony steckt jede Menge Lebensfreude. Ich verbringe unglaublich gerne Zeit mit Kindern und freue mich über jeden, der mich auf einer kleinen Entdeckungstour begleiten möchte.',
+        },
+        {
+          name: 'Hoefke',
+          image: 'hoefke.jpg',
+          alt: 'Das weiße Pony Hoefke liegt entspannt im Freien',
+          description: 'Darf ich mich vorstellen? Hoefke, das schönste Pony der ganzen Truppe!\n\nZumindest bin ich selbst fest davon überzeugt. Ein bisschen Selbstbewusstsein darf man schließlich auch als Pony haben. Hinter meiner hübschen Fassade steckt aber vor allem ein ganz liebes Pony, das gerne Zeit mit Kindern verbringt. Bei unseren gemeinsamen Runden gebe ich immer mein Bestes. Vielleicht kannst du dich ja bei deinem nächsten Besuch selbst davon überzeugen, wie bezaubernd ich bin.',
+        },
+        {
+          name: 'Peppa Wutz',
+          image: 'peppa-wutz.jpg',
+          alt: 'Das helle Pony Peppa Wutz liegt entspannt im Freien',
+          description: 'Ja, du hast richtig gelesen – ich heiße Peppa Wutz!\n\nMein Name sorgt regelmäßig für ein Schmunzeln, aber auch ohne ihn bringe ich jede Menge gute Laune mit. Zusammen mit Trüffel gehöre ich zu den jüngsten Mitgliedern unserer Ponybande. Dementsprechend neugierig bin ich natürlich auch. Es gibt noch so viel zu entdecken, so viele Menschen kennenzulernen und so viele kleine Abenteuer zu erleben. Langweilig wird es mit mir bestimmt nicht!',
+        },
+        {
+          name: 'Eddie',
+          image: 'eddie.png',
+          alt: 'Der schwarze Friese Eddie bei einem geführten Ausritt; die Gesichter der Menschen sind verpixelt',
+          description: 'Hallo, ich bin Eddie – und nein, ich bin tatsächlich kein Pony!\n\nAls stolzer Friese bin ich das einzige richtige Pferd in unserer kleinen Ponybande. Auf den ersten Blick sehe ich vielleicht ziemlich groß und beeindruckend aus, aber tief in meinem Herzen bin ich ein riesiges Kuscheltier. Für ein paar liebevolle Streicheleinheiten bin ich immer zu haben. Manchmal vergesse ich dabei sogar, wie groß ich eigentlich bin. Denn ein großes Pferd kann schließlich auch ein ganz sanftes Herz haben.',
+        }
+      ];
+      const poniesList = document.getElementById('ponies-list');
+      const poniesEmpty = document.getElementById('ponies-empty');
+      const stickerLibrary=window.PonyStickerLibrary;
+      const markAsset=color=>'url("scrapbook-mark-'+color+'.svg")';
+      function scrapbookSticker(spec,inline=false){
+        const asset=stickerLibrary[spec.motif];
+        const sticker=document.createElement('img');
+        sticker.className='pony-sticker'+(inline?' pony-sticker-inline':'');
+        sticker.src=asset.file;sticker.alt='';sticker.setAttribute('aria-hidden','true');sticker.draggable=false;
+        sticker.dataset.motif=spec.motif;sticker.dataset.owner=spec.owner;sticker.dataset.zone=spec.zone;
+        sticker.width=asset.width;sticker.height=asset.height;
+        sticker.style.setProperty('--sticker-size',spec.size+'px');
+        sticker.style.setProperty('--sticker-angle',spec.rotation+'deg');
+        sticker.style.setProperty('--sticker-x',spec.x+'%');
+        sticker.style.setProperty('--sticker-y',spec.y+'%');
+        sticker.style.setProperty('--sticker-offset',spec.y+'px');
+        return sticker;
+      }
+      function scrapbookBand(specs,zone){
+        if(!specs.length&&zone!=='frame')return null;
+        const band=document.createElement('div');band.className='pony-sticker-band';band.dataset.zone=zone;band.setAttribute('aria-hidden','true');
+        // Layout reserves enough real space for the rotated image, with a
+        // little paper margin; nothing sits absolutely over a photo or text.
+        const height=specs.reduce((h,s)=>{
+          const a=stickerLibrary[s.motif],r=Math.abs(s.rotation)*Math.PI/180;
+          const tall=s.size*a.height/a.width;
+          const extent=Math.abs(Math.cos(r))*tall+Math.abs(Math.sin(r))*s.size;
+          return Math.max(h,Math.ceil((extent+8)/(2*Math.min(s.y,100-s.y)/100)+10));
+        },zone==='frame'?35:40);
+        band.style.setProperty('--band-height',Math.min(173,height)+'px');
+        band.append(...specs.map(s=>scrapbookSticker(s)));
+        return band;
+      }
+      ponyProfiles.forEach(pony => {
+        const decoration=window.PonyDecorationFor(pony.name);
+        const find=(zone,greeting=0)=>decoration.stickers.filter(s=>s.zone===zone&&(!zone.startsWith('greeting')||s.greeting===greeting));
+        const article=document.createElement('article');article.className='pony-profile individual-scrapbook';
+        article.dataset.tape=decoration.tape.pattern;article.dataset.ponies=decoration.owners.join('|');
+        for(const [key,value] of Object.entries({
+          '--frame-tilt':decoration.tilt+'deg',
+          '--tape-color':decoration.tape.color,'--tape-color-two':decoration.tape.secondColor||decoration.tape.color,
+          '--tape-x':decoration.tape.x+'%','--tape-width':decoration.tape.width+'%',
+          '--tape-height':decoration.tape.height+'px','--tape-angle':decoration.tape.angle+'deg',
+          '--name-mark':markAsset(decoration.nameMark),'--name-mark-width':decoration.markWidth+'%',
+          '--greeting-mark':markAsset(decoration.greetingMark),'--end-mark':markAsset(decoration.endMark),
+          '--end-mark-width':(47+pony.name.length%5*5)+'%','--mark-angle':decoration.markAngle+'deg',
+          '--title-align':{start:'flex-start',end:'flex-end',center:'center'}[decoration.titleAlign],
+          '--photo-align':decoration.photoAlign,'--copy-align':decoration.copyAlign
+        }))article.style.setProperty(key,value);
+        if(pony.name.length>9)article.classList.add('compact-title');
+        const heading=document.createElement('h2');heading.textContent=pony.name;
+        const body=document.createElement('div');body.className='pony-profile-body';
+        const media=document.createElement('div');media.className='pony-profile-media';
+        const topBand=scrapbookBand(find('photo-top'),'photo-top');
+        if(topBand)media.append(topBand);
+        const frame=document.createElement('figure');frame.className='pony-polaroid';
+        const photo=document.createElement('img');photo.className='pony-profile-image';photo.src=pony.image;photo.alt=pony.alt||pony.name;photo.loading='lazy';
+        frame.append(photo,scrapbookBand(find('frame'),'frame'));media.append(frame);
+        const photoBand=scrapbookBand(find('photo-bottom'),'photo-bottom');if(photoBand)media.append(photoBand);
+        body.append(media);
+        const copy=document.createElement('div');copy.className='pony-profile-copy';
+        const title=document.createElement('div');title.className='pony-profile-title';
+        title.append(...find('title-before').map(s=>scrapbookSticker(s,true)),heading,...find('title-after').map(s=>scrapbookSticker(s,true)));
+        copy.append(title);
+        if(pony.tagline){const tagline=document.createElement('p');tagline.className='pony-profile-tagline';tagline.textContent=pony.tagline;copy.append(tagline);}
+        if(pony.description){
+          const story=document.createElement('div');story.className='pony-profile-story';
+          pony.description.split('\n\n').forEach((paragraph,index)=>{
+            const p=document.createElement('p');
+            const greeting=index===0||(pony.name==='Bubi & Bummel'&&index===2);
+            p.className=greeting?'pony-profile-greeting':'pony-profile-text';
+            p.textContent=paragraph;
+            if(greeting){
+              const greetingIndex=index===2?1:0;
+              const owner=decoration.owners[greetingIndex]||decoration.owners[0];
+              p.style.setProperty('--greeting-mark',markAsset(window.PonyDecorationPages[owner].greetingMark));
+              const before=find('greeting-before',greetingIndex),after=find('greeting-after',greetingIndex);
+              if(before.length||after.length){
+                const row=document.createElement('div');row.className='pony-greeting-row';
+                row.append(...before.map(s=>scrapbookSticker(s,true)),p,...after.map(s=>scrapbookSticker(s,true)));
+                story.append(row);
+              }else story.append(p);
+            }else story.append(p);
+          });
+          const end=document.createElement('span');end.className='pony-story-end';end.setAttribute('aria-hidden','true');
+          copy.append(story,end);
+          const endBand=scrapbookBand(find('end'),'end');if(endBand)copy.append(endBand);
+        }
+        body.append(copy);
+        article.append(body);poniesList.append(article);
+      });
+      poniesEmpty.hidden=ponyProfiles.length>0;
+      gameCard.classList.toggle('is-maintenance', !RIDE_GAME_ENABLED);
+      gameCard.setAttribute('aria-disabled', String(!RIDE_GAME_ENABLED));
+      document.getElementById('ride-maintenance-banner').hidden = RIDE_GAME_ENABLED;
+      overlay.inert = !RIDE_GAME_ENABLED;
+      gameCard.querySelector('.game-actions').inert = !RIDE_GAME_ENABLED;
+      gameCard.querySelectorAll('button, input, select').forEach(control => {
+        control.disabled = !RIDE_GAME_ENABLED;
+      });
+      if (!RIDE_GAME_ENABLED) {
+        showView(location.hash || '#start');
+        return;
+      }
+
+      fullscreenToggle.addEventListener('click',()=>{if((running||gameStage.classList.contains('is-customizing'))&&!isGameFullscreen()&&!wantsFullscreen)enterGameFullscreen();});
+      document.addEventListener('fullscreenchange',syncNativeFullscreen);
+      document.addEventListener('webkitfullscreenchange',syncNativeFullscreen);
+      window.addEventListener('resize',updateFullscreenFraming);
+      if(window.visualViewport)window.visualViewport.addEventListener('resize',updateFullscreenFraming);
+      const W = canvas.width, H = canvas.height, ground = 260;
+      // Preserve the original ride while offering direct access to the new
+      // forest and the other saved daytime landscapes.
+      let NIGHT_MEADOW_ONLY = true;
+      let DAY_MEADOW_ONLY=false,FOREST_ONLY=false,rideMode='night',gameLoopRequest=0;
+      gameStage.classList.toggle('is-night-pixel',NIGHT_MEADOW_ONLY&&!!window.NightMeadowArt);
+      // Temporarily start in the fishing village; set to false to restore the saved biome cycle.
+      let FISHING_VILLAGE_ONLY = false;
+      let BIOM3_ONLY = false;
+      let sailboat = null, nextSailboat = 0;
+      let nightMoonPhase = 'crescent';
+      let pony, scenery, birds, flowers, mushrooms, lilyGroups, hedgehogs, fishLeaps, forestTrees, forestCanvas, autumnForestCanvas, deerPairs, frontTrees, autumnLeaves, nextAutumnLeaf = 0, score, best = 0, speed, running = false, starting = false, startProgress = 0, last = 0, frame = 0, cloudShift = 0, worldDistance = 0, nextScenery = 0, nextBird = 173, nextFlower = 250, nextMushroom = 250, nextLily = 700, nextHedgehog = 900, nextFish = 700, nextDeerScore = 112, nextFrontTreeScore = 132, chosenPony = 'black';
+      let riderSkin = '#c98660', riderShirt = '#292a2d', riderGender = 'male';
+      const riderPants = '#263f76';
+      let previewLoopActive = false;
+      function activeForest(){return FOREST_ONLY||(!NIGHT_MEADOW_ONLY&&!DAY_MEADOW_ONLY&&!FISHING_VILLAGE_ONLY&&!BIOM3_ONLY&&forestBlendAt(score||0)>.995);}
+      function syncSoundButtons(){const on=window.ForestAudio?.enabled!==false;forestSound.checked=on;forestSoundToggle.setAttribute('aria-pressed',String(on));forestSoundToggle.textContent=on?'Ton an':'Ton aus';}
+      function syncStartButton(){
+        const ready=!!window.PonySprite?.ready()&&(!DAY_MEADOW_ONLY||!!window.DayMeadowArt?.ready())&&(!(FOREST_ONLY||rideMode==='tour')||!!window.ForestArt?.ready());
+        startButton.disabled=!ready;startButton.textContent=ready?'Spiel Starten':'Grafiken laden …';return ready;
+      }
+      function rideLabels(){
+        const label=FOREST_ONLY?'BIOM 2 · WALD':NIGHT_MEADOW_ONLY?'BIOM 6 · WIESE (NACHT)':DAY_MEADOW_ONLY?'BIOM 1 · WIESE (TAG)':FISHING_VILLAGE_ONLY?'BIOM 5 · FISCHERDORF':BIOM3_ONLY?'BIOM 3 · AM FLUSS':'BIOM 1 · WIESE';
+        const description=FOREST_ONLY?'Ein Ausritt durch sieben abwechslungsreiche Waldlandschaften.':NIGHT_MEADOW_ONLY?'Ein kleiner Ausritt über die Wiese bei Nacht.':DAY_MEADOW_ONLY?'Ein sonniger Ausritt zwischen grünen Hügeln, Koppeln und Blumenwiesen.':FISHING_VILLAGE_ONLY?'Ein kleiner Ausritt durchs Fischerdorf.':BIOM3_ONLY?'Ein kleiner Ausritt am Fluss.':'Ein kleiner Ausritt durch Wiese, Wälder, am Fluss und durchs Fischerdorf.';
+        biomeLabel.textContent=label;document.getElementById('biome-description').textContent=description;
+        document.getElementById('biome-hint').textContent=FOREST_ONLY?'Wald · 7 Abschnitte':NIGHT_MEADOW_ONLY?'Wiese · Nacht':DAY_MEADOW_ONLY?'Wiese – Tag':FISHING_VILLAGE_ONLY?'Fischerdorf':BIOM3_ONLY?'Fluss':'Wiese · Wald · Fluss · Herbstwald · Fischerdorf';
+      }
+      function applyRideMode(){
+        const previous=rideMode;rideMode=rideLevel.value;NIGHT_MEADOW_ONLY=rideMode==='night';DAY_MEADOW_ONLY=rideMode==='day';FOREST_ONLY=rideMode==='forest';BIOM3_ONLY=rideMode==='river';FISHING_VILLAGE_ONLY=rideMode==='village';
+        if((BIOM3_ONLY||rideMode==='tour')&&!forestTrees)forestTrees=makeForest();
+        if(previous!==rideMode&&(FOREST_ONLY||rideMode==='tour')){window.ForestArt?.reset(Math.floor(Math.random()*0x7fffffff));window.ForestArt?.prepare(FOREST_ONLY?0:8000,false);}
+        if(DAY_MEADOW_ONLY){if(previous!==rideMode)window.DayMeadowArt?.reset(Math.floor(Math.random()*0x7fffffff));window.DayMeadowArt?.prepare();}
+        soundSettings.hidden=!(FOREST_ONLY||rideMode==='tour');forestSoundToggle.hidden=!running||!(FOREST_ONLY||rideMode==='tour');
+        gameStage.classList.toggle('is-night-pixel',NIGHT_MEADOW_ONLY||DAY_MEADOW_ONLY||FOREST_ONLY);rideLabels();syncSoundButtons();syncStartButton();
+      }
+      rideLevel.addEventListener('change',()=>{applyRideMode();drawCharacterPreview();});
+      forestSound.addEventListener('change',()=>{window.ForestAudio?.setEnabled(forestSound.checked);syncSoundButtons();});
+      forestVolume.addEventListener('input',()=>window.ForestAudio?.setVolume(Number(forestVolume.value)/100));
+      forestSoundToggle.addEventListener('click',()=>{window.ForestAudio?.setEnabled(!window.ForestAudio.enabled);if(window.ForestAudio?.enabled)window.ForestAudio.unlock();syncSoundButtons();});
+      forestVolume.value=String(Math.round((window.ForestAudio?.volume??.32)*100));syncSoundButtons();
+      const coats = {
+        brown:{coat:'#bd8059',light:'#d99d72',dark:'#664638',mane:'#49372f',muzzle:'#f0c9a8',hoof:'#55433a',spots:[]},
+        white:{coat:'#f5f0e6',light:'#fffdf8',dark:'#a9a49b',mane:'#aaa2a0',muzzle:'#f1c9c0',hoof:'#77716d',spots:[]},
+        black:{coat:'#34383d',light:'#50555a',dark:'#202327',mane:'#17191d',muzzle:'#777174',hoof:'#25262a',spots:[]},
+        spotted:{coat:'#f4eee2',light:'#fffaf0',dark:'#303438',mane:'#292a2c',muzzle:'#efc9b6',hoof:'#292a2c',spots:[[-9,-42,9,8],[8,-34,7,6],[21,-75,6,5]]}
+      };
+      const fishColors=['#d74743','#ed8739','#f4cb48','#a6ed32','#66b9ed','#9560c7','#ed78ad','#f7f7f2','#858b8e','#292a2d'];
+      const fishSizes=[.72,1,1.38];
+      try { best = Number(localStorage.getItem('thea-pony-best') || 0); } catch (_) { best = 0; }
+      bestLabel.textContent = best;
+      function roundedRect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
+      // Shared rounded silhouettes keep meadow, forest and river-bank trees in one style.
+      function drawCleanTree(x,base,scale,type,forest,palette=null){
+        ctx.save();ctx.translate(x,base);ctx.scale(scale,scale);
+        ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=1.15;
+        const edge=palette?.edge || (forest?'#294a36':'#425d42');
+        if(type==='pine'){
+          ctx.fillStyle='#75583e';ctx.strokeStyle='#514433';ctx.beginPath();
+          ctx.moveTo(-5,0);ctx.lineTo(-5,-36);ctx.lineTo(5,-36);ctx.lineTo(5,0);ctx.closePath();ctx.fill();ctx.stroke();
+          ctx.fillStyle=forest?'#3d7050':'#65955f';ctx.strokeStyle=edge;ctx.beginPath();
+          ctx.moveTo(0,-115);ctx.quadraticCurveTo(8,-102,15,-94);ctx.lineTo(11,-94);
+          ctx.quadraticCurveTo(23,-81,27,-72);ctx.lineTo(21,-72);
+          ctx.quadraticCurveTo(34,-57,37,-47);ctx.lineTo(30,-47);
+          ctx.quadraticCurveTo(41,-34,43,-23);ctx.quadraticCurveTo(22,-17,0,-22);
+          ctx.quadraticCurveTo(-22,-17,-43,-23);ctx.quadraticCurveTo(-41,-34,-30,-47);
+          ctx.lineTo(-37,-47);ctx.quadraticCurveTo(-34,-57,-21,-72);ctx.lineTo(-27,-72);
+          ctx.quadraticCurveTo(-23,-81,-11,-94);ctx.lineTo(-15,-94);ctx.closePath();ctx.fill();ctx.stroke();
+          ctx.strokeStyle=forest?'#66916a':'#90b586';ctx.lineWidth=1.4;ctx.beginPath();
+          ctx.moveTo(-19,-50);ctx.quadraticCurveTo(0,-44,19,-50);
+          ctx.moveTo(-27,-29);ctx.quadraticCurveTo(0,-22,27,-29);ctx.stroke();
+        }else{
+          const birch=type==='birch';
+          ctx.fillStyle=birch?'#eeeadd':'#866047';ctx.strokeStyle=birch?'#7b8072':'#604934';ctx.beginPath();
+          ctx.moveTo(-8,0);ctx.quadraticCurveTo(-6,-30,-6,-64);ctx.lineTo(6,-64);
+          ctx.quadraticCurveTo(6,-30,8,0);ctx.closePath();ctx.fill();ctx.stroke();
+          if(birch){ctx.strokeStyle='#76796c';ctx.lineWidth=1.5;ctx.beginPath();
+            ctx.moveTo(-5,-46);ctx.lineTo(0,-44);ctx.moveTo(5,-34);ctx.lineTo(0,-32);
+            ctx.moveTo(-5,-22);ctx.lineTo(1,-20);ctx.moveTo(5,-10);ctx.lineTo(1,-9);ctx.stroke();
+          }else{ctx.strokeStyle='#a9825e';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-2,-5);ctx.quadraticCurveTo(0,-24,-2,-42);ctx.stroke();}
+          const foliage=palette?.foliage || (forest?(birch?'#65915c':'#4c7a50'):(birch?'#9ac489':'#7eaf70'));
+          const highlight=palette?.highlight || (forest?(birch?'#81a876':'#6a9666'):(birch?'#b4d79f':'#a3cc91'));
+          ctx.fillStyle=foliage;ctx.strokeStyle=edge;ctx.lineWidth=1.15;ctx.beginPath();
+          ctx.moveTo(-39,-45);ctx.bezierCurveTo(-54,-50,-54,-70,-41,-79);
+          ctx.bezierCurveTo(-40,-97,-26,-106,-11,-101);ctx.bezierCurveTo(0,-113,20,-109,26,-96);
+          ctx.bezierCurveTo(43,-96,51,-82,45,-68);ctx.bezierCurveTo(51,-52,39,-42,25,-45);
+          ctx.bezierCurveTo(15,-38,3,-40,-4,-44);ctx.bezierCurveTo(-16,-37,-29,-39,-39,-45);ctx.closePath();ctx.fill();ctx.stroke();
+          ctx.strokeStyle=highlight;ctx.lineWidth=2;ctx.beginPath();
+          ctx.moveTo(-30,-76);ctx.quadraticCurveTo(-25,-85,-14,-85);
+          ctx.moveTo(3,-96);ctx.quadraticCurveTo(11,-98,18,-92);ctx.stroke();
+        }
+        ctx.restore();
+      }
+      // Meadow trees stand on the near grassy verge and pass in front of the path and pony.
+      function drawTree(item){drawCleanTree(item.x,ground+31,item.scale,item.species,false);}
+      function drawBench(item){
+        const x=item.x,y=ground-8;ctx.save();ctx.translate(x,y);ctx.strokeStyle='#79573e';ctx.lineWidth=4;ctx.lineCap='round';
+        ctx.beginPath();ctx.moveTo(-17.25,-2);ctx.lineTo(-19.55,-21);ctx.moveTo(17.25,-2);ctx.lineTo(19.55,-21);ctx.stroke();
+        roundedRect(-26.5,-28,53,7,2,'#b57b4e');roundedRect(-25.3,-42,50.6,6,2,'#c28a5b');
+        ctx.strokeStyle='#8a5e3e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-18.4,-35);ctx.lineTo(-18.4,-28);ctx.moveTo(18.4,-35);ctx.lineTo(18.4,-28);ctx.stroke();ctx.restore();
+      }
+      function drawBird(item){
+        ctx.save();ctx.strokeStyle='#354a4c';ctx.lineWidth=1.5;ctx.lineCap='round';ctx.lineJoin='round';
+        for(let i=0;i<3;i++){
+          const x=item.x+i*13,y=item.y+(i%2)*4,wing=3+Math.sin(frame/3+item.phase+i)*2.5;
+          ctx.beginPath();ctx.moveTo(x-6,y);ctx.quadraticCurveTo(x-3,y-wing,x,y+1);ctx.quadraticCurveTo(x+3,y-wing,x+6,y);ctx.stroke();
+          ctx.fillStyle='#526e70';ctx.beginPath();ctx.ellipse(x,y+1,2.1,1.3,0,0,Math.PI*2);ctx.fill();
+        }
+        ctx.restore();
+      }
+      // The palettes are attached to species so generated colours always match the flower.
+      const FLOWER_TYPES = [
+        {name:'Standard',colors:['#ed6c8c','#ffd45f','#a779d1','#f28b45','#e9f0f3','#f16e62']},
+        {name:'Rose',colors:['#ee79a3','#e34850','#9f2938']},
+        {name:'Tulpe',colors:['#ef893c','#f4cf4f','#fffdf3','#df4a49']},
+        {name:'Sonnenblume',colors:['#f6c943']},
+        {name:'Lavendel',colors:['#9870bd']},
+        {name:'Narzisse',colors:['#f6d84f']},
+        {name:'Löwenzahn',colors:['#f5d344']},
+        {name:'Pusteblume',colors:['#f8f8ed']},
+        {name:'Glockenblume',colors:['#8bc9ea','#356cae','#9b7ac4']},
+        {name:'Schneeglöckchen',colors:['#fffdf4']},
+        {name:'Hibiskus',colors:['#ed7795']},
+        {name:'Stiefmütterchen',colors:['#a078b7','#eac755','#7e82bf']},
+        {name:'Kornblume',colors:['#4c94d3']},
+        {name:'Maiglöckchen',colors:['#fffdf4']},
+        {name:'Orchidee',colors:['#e8c1e0']},
+        {name:'Ringelblume',colors:['#f2d14c','#ee933d']},
+        {name:'Krokus',colors:['#ad8bca','#f5e3a1','#f8f6ec']},
+        {name:'Schwertlilie',colors:['#8b7dc4']},
+        {name:'Hortensie',colors:['#9ec6e0','#c3a9d2','#e1b4c9']},
+        {name:'Magnolie',colors:['#edc0cd']}
+      ];
+      // (0,0) is the ground at each bloom. Save state so groups can mix models safely.
+      function drawFlowerModel(b){
+        const type=b.type, colour=b.color, h=Math.max(0,Math.min(4,b.height||0));
+        const top=-12-h;
+        ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+        ctx.strokeStyle='#4b704b';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(1,-6,0,top);ctx.stroke();
+        ctx.fillStyle='#80aa6b';ctx.strokeStyle='#4b704b';ctx.lineWidth=.65;ctx.beginPath();ctx.ellipse(-3,-5,3.8,1.8,-.4,0,Math.PI*2);ctx.fill();ctx.stroke();
+        const petal=(x,y,rx,ry,angle,color)=>{ctx.fillStyle=color;ctx.strokeStyle='#775e52';ctx.lineWidth=.55;ctx.beginPath();ctx.ellipse(x,y,rx,ry,angle,0,Math.PI*2);ctx.fill();ctx.stroke();};
+        const dot=(x,y,r,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();};
+        const radial=(count,dist,rx,ry,color)=>{for(let i=0;i<count;i++){const a=i*Math.PI*2/count;petal(Math.cos(a)*dist,top+Math.sin(a)*dist,rx,ry,a,color);}};
+        const cup=(color,wide)=>{ctx.fillStyle=color;ctx.strokeStyle='#775e52';ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(-wide,top-5);ctx.quadraticCurveTo(-wide-1,top+3,0,top+4);ctx.quadraticCurveTo(wide+1,top+3,wide,top-5);ctx.lineTo(wide*.34,top-2);ctx.lineTo(0,top-5);ctx.lineTo(-wide*.34,top-2);ctx.closePath();ctx.fill();ctx.stroke();};
+        switch(type){
+          case 0: // Standard
+            radial(5,2.6,2.5,2.5,colour);dot(0,top,2,'#f7d66a');break;
+          case 1: // Rose
+            petal(0,top,4.2,4,0,colour);ctx.strokeStyle='#8c4650';ctx.lineWidth=.8;ctx.beginPath();ctx.arc(0,top,2.4,.15,Math.PI*1.7);ctx.quadraticCurveTo(1,top-1,0,top);ctx.stroke();break;
+          case 2: // Tulip
+            cup(colour,4);ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(-1.3,top-2);ctx.lineTo(-1.1,top+2);ctx.stroke();break;
+          case 3: // Sunflower
+            radial(10,4,3.2,1.7,colour);dot(0,top,3.3,'#76503a');dot(-.8,top-.8,.6,'#b38950');break;
+          case 4: // Lavender: several tiny buds along a narrow spike
+            ctx.strokeStyle='#607c50';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(0,top+4);ctx.lineTo(0,top-6);ctx.stroke();
+            [[0,-6],[-2,-4],[2,-3],[-2,-1],[2,0],[-1,2],[1,3]].forEach(([x,y])=>petal(x,top+y,1.8,1.4,0,colour));break;
+          case 5: // Daffodil: pale yellow petals and a trumpet
+            radial(6,3.3,3,1.7,colour);dot(0,top,2.6,'#e79d38');dot(0,top,1.2,'#f5bd3e');break;
+          case 6: // Dandelion: dense yellow fringe
+            radial(12,2.7,2.8,1.25,colour);dot(0,top,2.5,'#e9b837');break;
+          case 7: // Dandelion clock
+            ctx.strokeStyle='#d5dfd4';ctx.lineWidth=.65;ctx.beginPath();for(let i=0;i<12;i++){const a=i*Math.PI/6;ctx.moveTo(0,top);ctx.lineTo(Math.cos(a)*4.7,top+Math.sin(a)*4.7);}ctx.stroke();
+            for(let i=0;i<12;i++){const a=i*Math.PI/6;dot(Math.cos(a)*4.7,top+Math.sin(a)*4.7,1.05,colour);}dot(0,top,1.2,'#e4e6d9');break;
+          case 8: // Bellflower: hanging bell with points along its rim
+            ctx.strokeStyle='#4b704b';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,top);ctx.quadraticCurveTo(2,top-3,3,top-2);ctx.stroke();
+            ctx.fillStyle=colour;ctx.strokeStyle='#775e52';ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(-2,top-2);ctx.quadraticCurveTo(-3,top+2,-4,top+4);ctx.lineTo(-2,top+3);ctx.lineTo(0,top+5);ctx.lineTo(2,top+3);ctx.lineTo(4,top+4);ctx.quadraticCurveTo(3,top+1,2,top-2);ctx.closePath();ctx.fill();ctx.stroke();break;
+          case 9: // Snowdrop: bent stalk and three white drooping petals
+            ctx.strokeStyle='#4b704b';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,top+1);ctx.quadraticCurveTo(0,top-5,4,top-4);ctx.lineTo(4,top-2);ctx.stroke();
+            petal(3,top,1.9,3.1,-.15,colour);petal(5,top,1.8,3,-.08,colour);dot(4,top-2,1.2,'#8dad73');break;
+          case 10: // Hibiscus: wide petals and a long stamen
+            radial(5,3.1,3.6,2.8,colour);dot(0,top,1.6,'#bc4e63');ctx.strokeStyle='#e7b04d';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(0,top);ctx.lineTo(4,top-4);ctx.stroke();dot(4,top-4,1,'#efca4d');break;
+          case 11: // Pansy: five rounded lobes with a dark face
+            petal(-2,top-2.5,3,3.3,-.3,colour);petal(2,top-2.5,3,3.3,.3,colour);petal(-3,top+1,3,2.7,-.5,colour);petal(3,top+1,3,2.7,.5,colour);petal(0,top+3,3,2.6,0,colour);dot(0,top,2,'#55416b');dot(0,top,1,'#f1d35a');break;
+          case 12: // Cornflower: blue, pointed star
+            ctx.fillStyle=colour;ctx.strokeStyle='#526e87';ctx.lineWidth=.55;ctx.beginPath();for(let i=0;i<20;i++){const a=-Math.PI/2+i*Math.PI/10,r=i%2?2.8:5.5,x=Math.cos(a)*r,y=top+Math.sin(a)*r;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.closePath();ctx.fill();ctx.stroke();dot(0,top,1.5,'#355d9a');break;
+          case 13: // Lily of the valley: tiny hanging bells on side branches
+            ctx.strokeStyle='#4b704b';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,top-3);ctx.quadraticCurveTo(4,top-4,5,top-1);ctx.moveTo(0,top+1);ctx.lineTo(4,top+3);ctx.moveTo(0,top+5);ctx.lineTo(3,top+7);ctx.stroke();
+            [[5,-.5],[4,3.5],[3,7.5]].forEach(([x,y])=>{petal(x,top+y,1.7,2.1,0,colour);});break;
+          case 14: // Orchid: paired wide petals and bright central lip
+            petal(-3,top-1,3.1,2.2,-.4,colour);petal(3,top-1,3.1,2.2,.4,colour);petal(0,top-3,2.1,3,0,colour);petal(-1.8,top+2.5,2.4,2,.4,colour);petal(1.8,top+2.5,2.4,2,-.4,colour);dot(0,top+1,1.7,'#c15d9b');break;
+          case 15: // Marigold: soft, many-petalled daisy
+            radial(10,3.2,3,1.65,colour);dot(0,top,2.5,'#ca8536');break;
+          case 16: // Crocus: low three-petal cup
+            petal(-2,top,2,4.2,-.35,colour);petal(2,top,2,4.2,.35,colour);petal(0,top,2,4.4,0,colour);dot(0,top-1,1,'#e2af3f');break;
+          case 17: // Iris: three upward petals and two falling ones
+            petal(-2,top-2.5,1.9,4,-.45,colour);petal(2,top-2.5,1.9,4,.45,colour);petal(0,top-3,1.7,4.2,0,colour);petal(-3,top+2,3.2,1.8,-.55,colour);petal(3,top+2,3.2,1.8,.55,colour);dot(0,top+1,1.2,'#ead56b');break;
+          case 18: // Hydrangea: rounded cluster of small four-petal florets
+            [[-3,-2],[1,-3],[4,0],[-3,2],[1,2]].forEach(([x,y])=>{petal(x,top+y,2.6,2.5,0,colour);dot(x,top+y,.65,'#f6edc4');});break;
+          case 19: // Magnolia: soft pale-pink, upright star-shaped bloom
+            petal(-3,top-1,1.8,4,-.65,colour);petal(3,top-1,1.8,4,.65,colour);petal(-1.4,top-2.5,1.7,4,-.25,colour);petal(1.4,top-2.5,1.7,4,.25,colour);dot(0,top+1,1.2,'#e9bf5e');break;
+        }
+        ctx.restore();
+      }
+
+      // BL 21: groups of floating lily pads along the near river bank.
+      // Each group spans at most x=-9..+87 relative to group.x, and y=-10..+6.
+      // Only groups of at least six pads carry one flower. The caller decides
+      // the 15% opportunity, moves group.x and removes it once x < -90.
+      function createLilyGroup(x,y){
+        const count=5+Math.floor(Math.random()*4);
+        const flowerIndex=count>=6?Math.floor(Math.random()*count):-1;
+        const pads=Array.from({length:count},(_,i)=>({
+          dx:i*11+(Math.random()-.5)*3,
+          dy:(Math.random()-.5)*4,
+          size:.86+Math.random()*.24,
+          flower:i===flowerIndex
+        }));
+        return {x,y,pads};
+      }
+      function drawLilyGroup(group){
+        ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+        group.pads.forEach(pad=>{
+          ctx.save();ctx.translate(group.x+pad.dx,group.y+pad.dy);ctx.scale(pad.size,pad.size);
+          // A shallow, oval leaf with a small open notch, resting on the water.
+          ctx.fillStyle='#78ad69';ctx.strokeStyle='#416f50';ctx.lineWidth=.85;
+          ctx.beginPath();ctx.moveTo(5.3,-1.7);ctx.quadraticCurveTo(6.7,0,5.6,1.5);
+          ctx.bezierCurveTo(3.9,3.8,-3.9,3.8,-5.7,1.5);
+          ctx.bezierCurveTo(-7.3,-.6,-4.2,-3.4,0,-3.4);
+          ctx.quadraticCurveTo(3.1,-3.4,4.7,-2.4);ctx.lineTo(1,-.2);ctx.closePath();ctx.fill();ctx.stroke();
+          ctx.strokeStyle='#a1cc89';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(-4,-.9);ctx.quadraticCurveTo(-2.2,-2.4,0,-2.4);ctx.stroke();
+          if(pad.flower){
+            // A single white-pink water lily grows at the centre of one pad.
+            ctx.fillStyle='#edb8ca';ctx.strokeStyle='#a76980';ctx.lineWidth=.6;
+            ctx.beginPath();ctx.moveTo(-4,-2);ctx.quadraticCurveTo(-5.4,-5.5,-2.6,-5.8);ctx.lineTo(0,-3.7);
+            ctx.quadraticCurveTo(2.6,-6.8,4,-5.7);ctx.quadraticCurveTo(5.1,-3.8,3.4,-2);ctx.closePath();ctx.fill();ctx.stroke();
+            ctx.fillStyle='#fff9f3';ctx.beginPath();ctx.moveTo(-3,-2.2);ctx.quadraticCurveTo(-2.4,-6.2,-1,-6.5);
+            ctx.lineTo(0,-4.1);ctx.lineTo(1.2,-6.7);ctx.quadraticCurveTo(2.7,-5.8,3,-2.2);ctx.closePath();ctx.fill();ctx.stroke();
+            ctx.fillStyle='#f1c95d';ctx.beginPath();ctx.arc(0,-2.8,1,0,Math.PI*2);ctx.fill();
+          }
+          ctx.restore();
+        });
+        ctx.restore();
+      }
+
+      function drawFlowerGroup(group){
+        ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+        group.blooms.forEach(b=>{ctx.save();ctx.translate(group.x+b.dx,group.y+b.dy);drawFlowerModel(b);ctx.restore();});
+        if(group.butterfly){
+          const bx=group.x+6+Math.sin(frame/8+group.phase)*13,by=group.y-24-Math.abs(Math.sin(frame/11+group.phase))*25,wing=3+Math.abs(Math.sin(frame/3+group.phase))*3;
+          ctx.save();ctx.translate(bx,by);ctx.fillStyle='#a980d1';ctx.strokeStyle='#594568';ctx.lineWidth=.7;
+          ctx.beginPath();ctx.ellipse(-wing,0,wing,3.4,-.35,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(wing,0,wing,3.4,.35,0,Math.PI*2);ctx.fill();ctx.stroke();
+          ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-3);ctx.lineTo(0,3);ctx.stroke();ctx.restore();
+        }
+        ctx.restore();
+      }
+      // Small forest mushrooms; (0, 0) is the ground under each specimen.
+      const MUSHROOM_TYPES = [
+        {name:'Fliegenpilz'}, {name:'Steinpilz'}, {name:'Champignon'},
+        {name:'Pfifferling'}, {name:'Speisemorchel'}, {name:'Austernseitling'}
+      ];
+      function drawMushroomModel(m){
+        const h=Math.max(0,Math.min(4,Number(m.height)||0));
+        ctx.save();ctx.scale(1,1+h*.025);ctx.lineJoin='round';ctx.lineCap='round';
+        const outline='#6d5749';
+        const shape=(fill,draw)=>{ctx.fillStyle=fill;ctx.strokeStyle=outline;ctx.lineWidth=.8;ctx.beginPath();draw();ctx.closePath();ctx.fill();ctx.stroke();};
+        const dot=(x,y,r,fill)=>{ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();};
+        switch(m.type){
+          case 0: // Fliegenpilz: red spotted cap and pale stem.
+            shape('#f4e7ce',()=>{ctx.moveTo(-2.2,-1);ctx.lineTo(-1.7,-9);ctx.lineTo(1.7,-9);ctx.lineTo(2.2,-1);ctx.quadraticCurveTo(0,.3,-2.2,-1);});
+            shape('#d94b42',()=>{ctx.moveTo(-7,-8);ctx.bezierCurveTo(-6,-17,5,-18,7,-8);ctx.quadraticCurveTo(0,-6,-7,-8);});
+            dot(-3.2,-11.2,1.15,'#fff8e9');dot(.3,-14,1.05,'#fff8e9');dot(3.2,-10.7,1,'#fff8e9');
+            ctx.strokeStyle='#d5c6a9';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(-2,-5.7);ctx.quadraticCurveTo(0,-4.8,2,-5.7);ctx.stroke();break;
+          case 1: // Steinpilz: broad chestnut cap and plump cream stalk.
+            shape('#e8d5b9',()=>{ctx.moveTo(-3,-.8);ctx.bezierCurveTo(-4,-2,-2.6,-7,-2.5,-10);ctx.lineTo(2.5,-10);ctx.bezierCurveTo(2.6,-7,4,-2,3,-.8);ctx.quadraticCurveTo(0,.5,-3,-.8);});
+            shape('#94603e',()=>{ctx.moveTo(-7.3,-9);ctx.bezierCurveTo(-7.1,-16.3,6.6,-17,7.3,-9);ctx.quadraticCurveTo(0,-7.3,-7.3,-9);});
+            ctx.strokeStyle='#c89c73';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(-4.4,-12.1);ctx.quadraticCurveTo(-1.5,-14.5,2,-13.6);ctx.stroke();break;
+          case 2: // Champignon: light round cap and visible narrow underside.
+            shape('#eee9dc',()=>{ctx.moveTo(-2.2,-.8);ctx.lineTo(-1.7,-8.6);ctx.lineTo(1.7,-8.6);ctx.lineTo(2.2,-.8);ctx.quadraticCurveTo(0,.2,-2.2,-.8);});
+            shape('#d5c9b9',()=>{ctx.moveTo(-6,-8.4);ctx.quadraticCurveTo(0,-6.5,6,-8.4);ctx.quadraticCurveTo(0,-5.4,-6,-8.4);});
+            shape('#f6f2e8',()=>{ctx.moveTo(-6.3,-8.7);ctx.bezierCurveTo(-6.4,-15.5,6.4,-15.5,6.3,-8.7);ctx.quadraticCurveTo(0,-7,-6.3,-8.7);});
+            ctx.strokeStyle='#d9cdbd';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(-3.3,-11.8);ctx.quadraticCurveTo(-1,-13.4,1,-13.1);ctx.stroke();break;
+          case 3: // Pfifferling: golden wavy funnel, tapering into the stem.
+            shape('#e9a43c',()=>{ctx.moveTo(-2.1,-.8);ctx.lineTo(-2.9,-8);ctx.quadraticCurveTo(-5.3,-10.1,-6,-13);ctx.quadraticCurveTo(-3,-11.9,0,-13.2);ctx.quadraticCurveTo(3,-11.7,6,-13);ctx.quadraticCurveTo(5.2,-9.6,2.9,-8);ctx.lineTo(2.1,-.8);ctx.quadraticCurveTo(0,.3,-2.1,-.8);});
+            shape('#f5c655',()=>{ctx.moveTo(-6.6,-13.3);ctx.quadraticCurveTo(-4.8,-15.1,-3,-13.8);ctx.quadraticCurveTo(-1.3,-15.3,.3,-14.1);ctx.quadraticCurveTo(2.1,-15.4,3.8,-13.9);ctx.quadraticCurveTo(5.2,-14.9,6.6,-13.3);ctx.quadraticCurveTo(3,-10.7,0,-11.2);ctx.quadraticCurveTo(-3.3,-10.7,-6.6,-13.3);});
+            ctx.strokeStyle='#cb8533';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(-3,-10);ctx.lineTo(-1.5,-7);ctx.moveTo(3,-10);ctx.lineTo(1.5,-7);ctx.stroke();break;
+          case 4: // Speisemorchel: honeycombed elongated ochre cap.
+            shape('#e9d8b8',()=>{ctx.moveTo(-2.2,-.8);ctx.lineTo(-1.8,-7.4);ctx.lineTo(1.8,-7.4);ctx.lineTo(2.2,-.8);ctx.quadraticCurveTo(0,.1,-2.2,-.8);});
+            shape('#c9a663',()=>{ctx.moveTo(-4.6,-7);ctx.bezierCurveTo(-5.2,-10,-3.6,-17.5,0,-18.5);ctx.bezierCurveTo(3.6,-17.5,5.2,-10,4.6,-7);ctx.quadraticCurveTo(0,-5.5,-4.6,-7);});
+            ctx.strokeStyle='#886b46';ctx.lineWidth=.75;ctx.beginPath();ctx.moveTo(-3,-14);ctx.lineTo(3,-9);ctx.moveTo(-3,-10);ctx.lineTo(2.5,-15);ctx.moveTo(-2,-16.5);ctx.lineTo(3.2,-12);ctx.moveTo(-3.5,-11.5);ctx.lineTo(1.3,-7.8);ctx.moveTo(-2.5,-8.2);ctx.lineTo(2.8,-13.1);ctx.stroke();break;
+          case 5: // Austernseitling: overlapping cool-grey fan-shaped caps.
+            shape('#e6ded0',()=>{ctx.moveTo(-2.2,-.8);ctx.quadraticCurveTo(-2.8,-5,-.4,-9);ctx.lineTo(2.2,-8);ctx.quadraticCurveTo(.8,-4,2,-.8);ctx.quadraticCurveTo(0,.1,-2.2,-.8);});
+            shape('#a8a39b',()=>{ctx.moveTo(0,-7.5);ctx.bezierCurveTo(1.2,-13,8,-14.3,8.5,-10.2);ctx.quadraticCurveTo(7,-7,0,-7.5);});
+            shape('#bfb8ad',()=>{ctx.moveTo(-1.4,-10.3);ctx.bezierCurveTo(-1.3,-16.3,6.6,-17.8,7.1,-13.3);ctx.quadraticCurveTo(5.4,-9.5,-1.4,-10.3);});
+            ctx.strokeStyle='#e2dcd0';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(2.3,-13.6);ctx.quadraticCurveTo(4,-14.4,5.4,-13.8);ctx.stroke();break;
+        }
+        ctx.restore();
+      }
+
+      // PL 7: a small bracket fungus, attached to the near side of a foreground trunk.
+      // Uses the same translation and scale as drawForestTree, so it travels with the tree.
+      function drawTreeFungus(item){
+        const pine=item.type==='pine';
+        ctx.save();ctx.translate(item.x,item.base);ctx.scale(item.scale,item.scale);
+        ctx.translate(pine?4.5:item.type==='birch'?4.5:6.5,pine?-12:-24);
+        ctx.lineJoin='round';ctx.lineCap='round';
+        // A smaller lower shelf peeks out from beneath the main cap.
+        ctx.fillStyle='#b79069';ctx.strokeStyle='#664b3b';ctx.lineWidth=.85;
+        ctx.beginPath();ctx.moveTo(-1,4);ctx.bezierCurveTo(3,1,10,1,14,4);
+        ctx.quadraticCurveTo(15,6,12,7);ctx.quadraticCurveTo(6,8,0,6);ctx.closePath();ctx.fill();ctx.stroke();
+        // The large fan-shaped shelf grows directly out of the side of the trunk.
+        ctx.fillStyle='#d5b38a';ctx.beginPath();ctx.moveTo(-1,-1);
+        ctx.bezierCurveTo(3,-6,11,-7,17,-4);ctx.quadraticCurveTo(21,-2,19,0);
+        ctx.quadraticCurveTo(12,3,4,2);ctx.lineTo(-1,1);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.strokeStyle='#a67d5f';ctx.lineWidth=.8;ctx.beginPath();
+        ctx.moveTo(2,-1);ctx.quadraticCurveTo(10,-4,16,-2);ctx.stroke();
+        ctx.strokeStyle='#f0d7b4';ctx.lineWidth=.8;ctx.beginPath();
+        ctx.moveTo(3,.7);ctx.quadraticCurveTo(11,2,17,.4);ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawMushroomGroup(group){
+        group.caps.forEach(m=>{ctx.save();ctx.translate(group.x+m.dx,group.y+m.dy);drawMushroomModel(m);ctx.restore();});
+      }
+
+      function drawHedgehog(item){
+        // The local drawing faces right; the mirror makes it approach the rider.
+        ctx.save();ctx.translate(item.x,item.y);ctx.scale(-1,1);
+        ctx.lineCap='round';ctx.lineJoin='round';
+        const edge='#49362e';
+        if(item.curled){
+          // A single, opaque ring of quills encloses the tucked-in body.
+          ctx.fillStyle='#75503c';ctx.strokeStyle=edge;ctx.lineWidth=1;
+          ctx.beginPath();
+          for(let i=0;i<32;i++){
+            const angle=-Math.PI/2+i*Math.PI/16,r=i%2===0?16:13.6;
+            const px=Math.cos(angle)*r,py=-13+Math.sin(angle)*r;
+            if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+          }
+          ctx.closePath();ctx.fill();ctx.stroke();
+          ctx.fillStyle='#93694e';ctx.beginPath();ctx.ellipse(0,-12.5,10.7,9.3,0,0,Math.PI*2);ctx.fill();
+          ctx.fillStyle='#d9b795';ctx.strokeStyle=edge;ctx.lineWidth=.8;
+          ctx.beginPath();ctx.ellipse(5,-9.6,5.1,4.2,-.25,0,Math.PI*2);ctx.fill();ctx.stroke();
+          ctx.strokeStyle=edge;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(6.6,-10.3);ctx.quadraticCurveTo(8,-9.2,9.2,-10.2);ctx.stroke();
+          ctx.fillStyle='#3f302b';ctx.beginPath();ctx.arc(9.4,-7.8,1.15,0,Math.PI*2);ctx.fill();
+          ctx.strokeStyle='#ad8865';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-8,-16);ctx.quadraticCurveTo(-4,-21,1,-20);ctx.stroke();
+        }else{
+          const step=Math.sin(frame/3.8)*1.6;
+          // Short legs move in opposite pairs under the body.
+          ctx.strokeStyle=edge;ctx.lineWidth=4.2;ctx.beginPath();
+          ctx.moveTo(-12,-5);ctx.lineTo(-13+step,-1.7);ctx.moveTo(7,-5);ctx.lineTo(8-step,-1.7);ctx.stroke();
+          ctx.strokeStyle='#bb8f6e';ctx.lineWidth=2.4;ctx.beginPath();
+          ctx.moveTo(-12,-5);ctx.lineTo(-13+step,-1.7);ctx.moveTo(7,-5);ctx.lineTo(8-step,-1.7);ctx.stroke();
+          // Rounded body, with one continuous silhouette for the spines.
+          ctx.fillStyle='#c7a081';ctx.strokeStyle=edge;ctx.lineWidth=1;
+          ctx.beginPath();ctx.ellipse(-1,-9.3,18.3,8.2,-.05,0,Math.PI*2);ctx.fill();ctx.stroke();
+          ctx.fillStyle='#79523e';ctx.beginPath();ctx.moveTo(-19,-8);
+          ctx.quadraticCurveTo(-23,-14,-16,-18);ctx.lineTo(-18,-22.5);
+          ctx.lineTo(-10.5,-20);ctx.lineTo(-8,-25.5);ctx.lineTo(-3,-22);
+          ctx.lineTo(1,-26.5);ctx.lineTo(5.5,-22);ctx.lineTo(10,-24.3);
+          ctx.lineTo(11.8,-19);ctx.quadraticCurveTo(17,-17.5,16.5,-11);
+          ctx.quadraticCurveTo(8,-8,3,-8.6);ctx.quadraticCurveTo(-8,-5.7,-19,-8);ctx.closePath();ctx.fill();ctx.stroke();
+          ctx.strokeStyle='#b18663';ctx.lineWidth=1;ctx.beginPath();
+          ctx.moveTo(-14,-16);ctx.lineTo(-11.5,-13);ctx.moveTo(-6,-19);ctx.lineTo(-4,-15.5);
+          ctx.moveTo(2,-20);ctx.lineTo(3,-16.5);ctx.moveTo(8,-18);ctx.lineTo(8.8,-15);ctx.stroke();
+          // The ear and face sit in front of the quills; the nose points toward the pony.
+          ctx.fillStyle='#d9b492';ctx.strokeStyle=edge;ctx.lineWidth=.9;
+          ctx.beginPath();ctx.arc(10,-16,3.2,0,Math.PI*2);ctx.fill();ctx.stroke();
+          ctx.fillStyle='#a76f5e';ctx.beginPath();ctx.arc(10,-16,1.4,0,Math.PI*2);ctx.fill();
+          ctx.fillStyle='#e2bd98';ctx.beginPath();ctx.moveTo(10,-15.2);
+          ctx.quadraticCurveTo(16.2,-16.6,19.5,-12.5);ctx.quadraticCurveTo(21.3,-10,24.5,-9.2);
+          ctx.quadraticCurveTo(27,-8.3,24.7,-6.2);ctx.quadraticCurveTo(20.3,-3.3,14,-4.3);
+          ctx.quadraticCurveTo(7,-4.5,6.7,-9);ctx.quadraticCurveTo(6.5,-13.1,10,-15.2);ctx.closePath();ctx.fill();ctx.stroke();
+          ctx.fillStyle='#352a27';ctx.beginPath();ctx.arc(16.9,-11.7,1.25,0,Math.PI*2);ctx.arc(24.4,-8.3,1.55,0,Math.PI*2);ctx.fill();
+          ctx.fillStyle='#fff9ef';ctx.beginPath();ctx.arc(17.2,-12.1,.4,0,Math.PI*2);ctx.fill();
+          ctx.strokeStyle='#9e6d5f';ctx.lineWidth=.75;ctx.beginPath();ctx.moveTo(18.9,-6.5);ctx.quadraticCurveTo(20,-5.8,21,-6.4);ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawMeadowHills(){
+        ctx.fillStyle='#c9e2b9';ctx.beginPath();ctx.moveTo(0,194);ctx.quadraticCurveTo(130,142,300,190);ctx.quadraticCurveTo(485,133,675,184);ctx.quadraticCurveTo(810,150,900,180);ctx.lineTo(900,ground);ctx.lineTo(0,ground);ctx.closePath();ctx.fill();
+        ctx.strokeStyle='#a5c997';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,194);ctx.quadraticCurveTo(130,142,300,190);ctx.quadraticCurveTo(485,133,675,184);ctx.quadraticCurveTo(810,150,900,180);ctx.stroke();
+        ctx.fillStyle='#a9cf91';ctx.beginPath();ctx.moveTo(0,220);ctx.quadraticCurveTo(190,176,355,215);ctx.quadraticCurveTo(540,182,700,216);ctx.quadraticCurveTo(810,192,900,210);ctx.lineTo(900,ground);ctx.lineTo(0,ground);ctx.closePath();ctx.fill();
+        ctx.strokeStyle='#88b57e';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,220);ctx.quadraticCurveTo(190,176,355,215);ctx.quadraticCurveTo(540,182,700,216);ctx.quadraticCurveTo(810,192,900,210);ctx.stroke();
+      }
+      // Scores continue increasing, while the five 200-point landscapes repeat.
+      function biomeCyclePosition(points){return points<1?points:((points-1)%1000)+1;}
+      function maybeSpawnFlowers(){
+        if(worldDistance<nextFlower)return;
+        const type=Math.floor(Math.random()*FLOWER_TYPES.length),palette=[...FLOWER_TYPES[type].colors];
+        for(let i=palette.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[palette[i],palette[j]]=[palette[j],palette[i]];}
+        const count=2+Math.floor(Math.random()*4),blooms=[];
+        for(let i=0;i<count;i++)blooms.push({type,dx:i*9+Math.random()*5,dy:Math.random()*4,height:Math.random()*4,color:palette[i%palette.length]});
+        const visitor=Math.random()<.15;
+        const group={x:W+30,y:ground+47,blooms,butterfly:!NIGHT_MEADOW_ONLY&&visitor,phase:Math.random()*6};
+        if(NIGHT_MEADOW_ONLY&&visitor)group.fireflies=makeNightFireflies();
+        flowers.push(group);
+        nextFlower=worldDistance+320+Math.random()*420;
+      }
+      function maybeSpawnLilies(){
+        if(worldDistance<nextLily)return;
+        if(Math.random()<.15)lilyGroups.push(createLilyGroup(W+110,202));
+        nextLily=worldDistance+650+Math.random()*700;
+      }
+      function maybeSpawnMushrooms(isAutumn=false){
+        if(worldDistance<nextMushroom)return;
+        // The autumn rate is 45% above the greatly reduced forest rate.
+        if(Math.random()<(isAutumn?.116:.08)){
+          const count=2+Math.floor(Math.random()*4),caps=[];
+          for(let i=0;i<count;i++)caps.push({type:Math.floor(Math.random()*MUSHROOM_TYPES.length),dx:i*16+Math.random()*5,dy:Math.random()*4,height:Math.random()*4});
+          mushrooms.push({x:W+30,y:ground+47,caps});
+        }
+        nextMushroom=worldDistance+320+Math.random()*420;
+      }
+      function addBiomeScenery(){
+        if(DAY_MEADOW_ONLY){maybeSpawnFlowers();return;}
+        if(FOREST_ONLY){
+          maybeSpawnMushrooms();
+          if(score>=nextDeerScore){deerPairs.push({x:W+70,phase:Math.random()*6,scale:.85+Math.random()*.2});nextDeerScore=score+34+Math.random()*24;}
+          if(score>=nextHedgehog){if(Math.random()<.15)hedgehogs.push({x:W+35,y:ground+47,curled:false,curlFrame:0});nextHedgehog=score+30+Math.random()*22;}
+          return;
+        }
+        if(!NIGHT_MEADOW_ONLY&&FISHING_VILLAGE_ONLY){maybeSpawnFlowers();return;}
+        if(!NIGHT_MEADOW_ONLY&&BIOM3_ONLY){
+          maybeSpawnRiverFish();maybeSpawnFlowers();maybeSpawnLilies();
+          return;
+        }
+        const biomePosition=NIGHT_MEADOW_ONLY?0:biomeCyclePosition(score);
+        if(biomePosition<201){
+          if(worldDistance>=nextScenery){const roll=Math.random(),species=roll<.7?'oak':roll<.9?'pine':'birch';scenery.push({kind:'tree',species,x:W+130,scale:(1.08+Math.random()*.22)*1.33});nextScenery=worldDistance+(390+Math.random()*430)*2;}
+          if(!NIGHT_MEADOW_ONLY&&worldDistance>=nextBird){birds.push({x:W+30,y:48+Math.random()*75,phase:Math.random()*6});nextBird=worldDistance+(299+Math.random()*414)*2.5;}
+          maybeSpawnFlowers();
+          // Let the first tall forest trees approach from the right during the biome transition.
+          if(biomePosition>=193&&score>=nextFrontTreeScore){frontTrees.push(makeFrontTree());nextFrontTreeScore=score+8+Math.random()*6;}
+        }else if(biomePosition<401){
+          maybeSpawnMushrooms();
+          if(score>=nextDeerScore){deerPairs.push({x:W+70,phase:Math.random()*6,scale:.85+Math.random()*.2});nextDeerScore=score+34+Math.random()*24;}
+          if(score>=nextFrontTreeScore){frontTrees.push(makeFrontTree());nextFrontTreeScore=score+12+Math.random()*8;}
+          if(score>=nextHedgehog){if(Math.random()<.15)hedgehogs.push({x:W+35,y:ground+47,curled:false,curlFrame:0});nextHedgehog=score+30+Math.random()*22;}
+        }else if(biomePosition<601){
+          maybeSpawnRiverFish();maybeSpawnFlowers();maybeSpawnLilies();
+          if(biomePosition>=593&&score>=nextFrontTreeScore){frontTrees.push(makeFrontTree());nextFrontTreeScore=score+8+Math.random()*6;}
+        }
+        else if(biomePosition<801){
+          maybeSpawnMushrooms(true);
+          if(score>=nextDeerScore){deerPairs.push({x:W+70,phase:Math.random()*6,scale:.85+Math.random()*.2});nextDeerScore=score+34+Math.random()*24;}
+          if(score>=nextFrontTreeScore){frontTrees.push(makeFrontTree());nextFrontTreeScore=score+12+Math.random()*8;}
+          if(score>=nextHedgehog){if(Math.random()<.15)hedgehogs.push({x:W+35,y:ground+47,curled:false,curlFrame:0});nextHedgehog=score+30+Math.random()*22;}
+          if(frame>=nextAutumnLeaf){autumnLeaves.push(createAutumnLeaf());nextAutumnLeaf=frame+35+Math.random()*30;}
+        }
+        else{maybeSpawnFlowers();}
+      }
+      function maybeSpawnRiverFish(){if(worldDistance>=nextFish){if(Math.random()<.20){const x=W*.55+Math.random()*W*.4;fishLeaps.push({x,startX:x,baseY:184+Math.random()*22,progress:0,duration:78+Math.random()*34,color:fishColors[Math.floor(Math.random()*fishColors.length)],size:fishSizes[Math.floor(Math.random()*fishSizes.length)]});}nextFish=worldDistance+650+Math.random()*700;}}
+      function drawDeer(pair,offset,size,lift){
+        const x=pair.x+offset,y=ground-8;ctx.save();ctx.translate(x,y);ctx.scale(size,size);
+        ctx.strokeStyle='#574637';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';
+        ctx.beginPath();ctx.moveTo(-8,-17);ctx.lineTo(-10,-2);ctx.moveTo(4,-17);ctx.lineTo(5,-2);ctx.moveTo(15,-17);ctx.lineTo(17,-2);ctx.stroke();
+        ctx.strokeStyle='#574637';ctx.lineWidth=9.5;ctx.beginPath();ctx.moveTo(10,-27);ctx.quadraticCurveTo(14,-36-lift*.45,15,-43-lift);ctx.stroke();
+        ctx.strokeStyle='#b88a61';ctx.lineWidth=7.5;ctx.beginPath();ctx.moveTo(10,-27);ctx.quadraticCurveTo(14,-36-lift*.45,15,-43-lift);ctx.stroke();
+        ctx.fillStyle='#b88a61';ctx.strokeStyle='#574637';ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,-22,19,10,-.05,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#dec19c';ctx.beginPath();ctx.ellipse(0,-20,11,4,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#f0d7b6';[[-8,-25],[-1,-27],[6,-26]].forEach(([sx,sy])=>{ctx.beginPath();ctx.arc(sx,sy,1.2,0,Math.PI*2);ctx.fill();});
+        ctx.fillStyle='#b88a61';ctx.strokeStyle='#574637';ctx.beginPath();ctx.ellipse(13,-49-lift,3.8,2.6,Math.PI/3,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.beginPath();ctx.ellipse(18,-43-lift,8,6,-.2,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#edcfaa';ctx.beginPath();ctx.ellipse(23,-41-lift,4,2.6,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(19,-45-lift,2.2,0,Math.PI*2);ctx.fill();ctx.fillStyle='#302922';ctx.beginPath();ctx.arc(19.5,-45-lift,1.1,0,Math.PI*2);ctx.arc(26,-42-lift,.9,0,Math.PI*2);ctx.fill();
+        if(offset<1){ctx.strokeStyle='#72533a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(16,-48-lift);ctx.lineTo(14,-55-lift);ctx.lineTo(11,-57-lift);ctx.moveTo(14,-55-lift);ctx.lineTo(17,-58-lift);ctx.moveTo(21,-48-lift);ctx.lineTo(23,-54-lift);ctx.lineTo(26,-56-lift);ctx.stroke();}
+        ctx.restore();
+      }
+      function drawDeerPair(pair){
+        const lift=(Math.sin(frame/22+pair.phase)+1)*5;
+        drawDeer(pair,-18,pair.scale,lift);drawDeer(pair,24,pair.scale*.88,Math.max(0,lift-3));
+      }
+      // Three gentle autumn palettes. Store autumnVariant (0, 1 or 2) on each
+      // tree when it is created, so its crown colour does not change as it moves.
+      const AUTUMN_TREE_PALETTES = [
+        {foliage:'#d2ad49',highlight:'#edd07b',edge:'#856c3d'}, // yellow
+        {foliage:'#ca8249',highlight:'#e5aa70',edge:'#81583a'}, // orange
+        {foliage:'#b76251',highlight:'#d79480',edge:'#784d40'}  // red
+      ];
+      function drawAutumnTree(item){
+        const variant=Number.isInteger(item.autumnVariant)?((item.autumnVariant%3)+3)%3:0;
+        // Pine foliage uses exactly the existing evergreen forest palette.
+        const palette=item.type==='pine'?null:AUTUMN_TREE_PALETTES[variant];
+        drawCleanTree(item.x,item.base,item.scale,item.type,true,palette);
+        if(item.treeFungus)drawTreeFungus(item);
+      }
+
+      // The caller schedules leaves only in the autumn biome. Positions begin above
+      // the canvas, then are advanced each animation step by the caller:
+      // y += fallSpeed * dt; x += (drift - speed * .025) * dt;
+      // phase += wobbleSpeed * dt. Remove after y >= endY or x < -20.
+      function createAutumnLeaf(){
+        const colors=['#e5b54f','#d98943','#bf5941','#d7a657'];
+        const size=1.5+Math.random()*.55;
+        return {x:Math.random()*(W+20),y:-Math.ceil(size*5)-2,phase:Math.random()*Math.PI*2,
+          fallSpeed:.32+Math.random()*.32,drift:(Math.random()-.5)*.24,
+          wobbleSpeed:.015+Math.random()*.012,endY:Math.random()<.5?ground-14:ground+43,
+          color:colors[Math.floor(Math.random()*colors.length)],
+          size};
+      }
+      function drawAutumnLeaf(leaf){
+        ctx.save();ctx.globalAlpha*=Math.max(0,Math.min(1,(leaf.endY-leaf.y)/12));ctx.translate(leaf.x+Math.sin(leaf.phase)*3,leaf.y);
+        ctx.rotate(Math.sin(leaf.phase*.8)*.5);ctx.scale(leaf.size,leaf.size);
+        ctx.fillStyle=leaf.color;ctx.strokeStyle='#8c6946';ctx.lineWidth=.55;
+        ctx.beginPath();ctx.moveTo(-3.7,0);ctx.quadraticCurveTo(-1.5,-4,1,-2.5);
+        ctx.quadraticCurveTo(3.2,-1.7,4.2,0);ctx.quadraticCurveTo(1.7,3.8,-1,2.4);
+        ctx.quadraticCurveTo(-3,1.8,-3.7,0);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.strokeStyle='rgba(113,81,49,.55)';ctx.lineWidth=.45;ctx.beginPath();ctx.moveTo(-2.2,0);ctx.lineTo(3,0);ctx.stroke();
+        ctx.restore();
+      }
+      // A repeated pattern moves with the landscape. Both bands remain safely
+      // clear of the path, including the outline and edges of every leaf.
+      // Draw the leaf carpet into a reusable tile once, rather than drawing
+      // hundreds of leaves on every animation frame.
+      let autumnGroundTile=null;
+      function makeAutumnGroundTile(){
+        const tile=document.createElement('canvas');tile.width=320;tile.height=80;
+        const brush=tile.getContext('2d');if(!brush)return null;
+        brush.fillStyle='#ba713e';brush.fillRect(0,0,tile.width,tile.height);
+        const colors=['#d5a047','#dfb354','#ca7a3d','#bc5d3c','#e3ad52','#cf8943','#ae5839'];
+        // A local, deterministic generator keeps the texture fixed between frames
+        // and does not change any of the game's random spawn probabilities.
+        let seed=38127;
+        const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+        const leaf=(x,y,color,angle,sx,sy)=>{
+          brush.save();brush.translate(x,y);brush.rotate(angle);brush.scale(sx,sy);
+          brush.fillStyle=color;brush.strokeStyle='#9f613d';brush.lineWidth=.42;
+          brush.beginPath();brush.moveTo(-6,0);brush.quadraticCurveTo(-3,-3.8,0,-3.3);
+          brush.quadraticCurveTo(3,-3,6,0);brush.quadraticCurveTo(3,3.8,0,3.3);
+          brush.quadraticCurveTo(-3,3,-6,0);brush.closePath();brush.fill();brush.stroke();
+          brush.strokeStyle='rgba(126,79,47,.35)';brush.lineWidth=.38;
+          brush.beginPath();brush.moveTo(-3.7,0);brush.lineTo(3.7,0);brush.stroke();brush.restore();
+        };
+        // Overlapping staggered rows make a continuous carpet rather than
+        // isolated icons; wrapped copies keep the scrolling tile seamless.
+        for(let row=0;row<17;row++){
+          for(let col=0;col<37;col++){
+            const x=col*9+(row%2)*4.5+(rand()-.5)*3;
+            const y=row*5+(rand()-.5)*2;
+            const color=colors[Math.floor(rand()*colors.length)];
+            const angle=(rand()-.5)*1.5,sx=.9+rand()*.28,sy=.88+rand()*.26;
+            leaf(x,y,color,angle,sx,sy);
+            if(x<8)leaf(x+tile.width,y,color,angle,sx,sy);
+            if(x>tile.width-8)leaf(x-tile.width,y,color,angle,sx,sy);
+          }
+        }
+        return tile;
+      }
+      function drawAutumnGround(distance){
+        const top=ground-19;
+        // The entire ground behind the path is covered. The unchanged path
+        // is drawn afterwards and therefore remains clean and continuous.
+        if(!autumnGroundTile)autumnGroundTile=makeAutumnGroundTile();
+        if(!autumnGroundTile){ctx.fillStyle='#ba713e';ctx.fillRect(0,top,W,H-top);return;}
+        const offset=((distance%autumnGroundTile.width)+autumnGroundTile.width)%autumnGroundTile.width;
+        for(let x=-offset;x<W;x+=autumnGroundTile.width)ctx.drawImage(autumnGroundTile,x,top);
+      }
+
+
+      function drawForestTree(item){drawCleanTree(item.x,item.base,item.scale,item.type,true);if(item.treeFungus)drawTreeFungus(item);}
+      function drawForegroundTree(item){drawCleanTree(item.x,ground+27,item.scale*1.9,item.type||'leaf',true);}
+      function makeFrontTree(){
+        const roll=Math.random(),type=roll<.7?'leaf':roll<.9?'pine':'birch';
+        return{type,x:W+130,base:ground+27,scale:(1.05+Math.random()*.22)*1.33,treeFungus:Math.random()<.08,autumnVariant:Math.floor(Math.random()*3)};
+      }
+      function makeForest(){
+        const types=[...Array(42).fill('leaf'),...Array(12).fill('pine'),...Array(6).fill('birch')];
+        for(let i=types.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[types[i],types[j]]=[types[j],types[i]];}
+        return types.map((type,i)=>{const row=Math.floor(i/20),col=i%20,base=[119,185,ground-5][row],scale=[1.28,1.25,1.32][row];return{type,x:col*48+(row%2?18:-12),base,scale:scale*(.9+Math.random()*.2),autumnVariant:Math.floor(Math.random()*3)};});
+      }
+      function prepareForestCanvas(){
+        const screenContext=ctx;
+        function renderForest(autumn){
+          const buffer=document.createElement('canvas');buffer.width=2880;buffer.height=H;
+          const bufferContext=buffer.getContext('2d');if(!bufferContext)return null;
+          ctx=bufferContext;ctx.fillStyle=autumn?'#564737':'#294735';ctx.fillRect(0,0,buffer.width,H);
+          const draw=autumn?drawAutumnTree:drawForestTree;
+          forestTrees.forEach(tree=>{draw({...tree,x:tree.x+960});draw({...tree,x:tree.x+1920});});
+          return buffer;
+        }
+        forestCanvas=renderForest(false);autumnForestCanvas=renderForest(true);ctx=screenContext;
+      }
+      function forestBlendAt(points){
+        if(FOREST_ONLY)return 1;
+        if(DAY_MEADOW_ONLY)return 0;
+        if(BIOM3_ONLY)return 0;
+        const p=biomeCyclePosition(points);
+        const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+        return smooth(193,209,p)*(1-smooth(393,409,p));
+      }
+      function riverBlendAt(points){
+        if(FOREST_ONLY||DAY_MEADOW_ONLY)return 0;
+        if(BIOM3_ONLY)return 1;
+        const p=biomeCyclePosition(points);
+        const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+        return smooth(393,409,p)*(1-smooth(593,609,p));
+      }
+      function autumnBlendAt(points){
+        if(FOREST_ONLY||DAY_MEADOW_ONLY)return 0;
+        if(BIOM3_ONLY)return 0;
+        const p=biomeCyclePosition(points);
+        const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+        return smooth(593,609,p)*(1-smooth(793,809,p));
+      }
+      function villageBlendAt(points){
+        if(FOREST_ONLY||DAY_MEADOW_ONLY)return 0;
+        if(BIOM3_ONLY)return 0;
+        const p=biomeCyclePosition(points);
+        const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+        if(points>=1001&&p<9)return 1-smooth(993,1009,p+1000);
+        return smooth(793,809,p)*(1-smooth(993,1009,p));
+      }
+      function drawPony(night=false){
+        if(!window.PonySprite)return;
+        const state=nightArtState(),preview=ctx===characterPreviewCtx,pose=PonySprite.pose(state,preview);
+        const light=night?PonySprite.flashlightLight(ctx,pose,pony.x,pony.y,1,ground):null;
+        PonySprite.paint(ctx,pose,pony.x,pony.y,1);
+        PonySprite.flashlightBody(ctx,light);
+      }
+      function drawCharacterPreview(){
+        if(gameStage.classList.contains('is-customizing'))window.PonySprite?.prepare(nightArtState());
+        if(DAY_MEADOW_ONLY&&window.DayMeadowArt){
+          DayMeadowArt.preview(characterPreviewCtx,{...nightArtState(),running:true,air:false,frame:performance.now()/16.67});return;
+        }
+        if(FOREST_ONLY&&window.ForestArt?.ready()){
+          ForestArt.preview(characterPreviewCtx,{...nightArtState(),running:true,air:false,frame:performance.now()/16.67});return;
+        }
+        if(window.NightMeadowArt){
+          NightMeadowArt.preview(characterPreviewCtx,{...nightArtState(),running:true,air:false,frame:performance.now()/16.67});return;
+        }
+        const gameContext=ctx,gamePony=pony,wasRunning=running,gameFrame=frame,previewWidth=characterPreview.width,previewHeight=characterPreview.height;
+        ctx=characterPreviewCtx;
+        ctx.fillStyle='#c9e8ef';ctx.fillRect(0,0,previewWidth,previewHeight);
+        ctx.save();ctx.fillStyle='#f6fbf8';ctx.strokeStyle='#a8cdd0';ctx.lineWidth=1.5;ctx.lineJoin='round';
+        [[72,55,1],[343,78,.75]].forEach(([x,y,s])=>{ctx.beginPath();ctx.moveTo(x-31*s,y+10*s);ctx.bezierCurveTo(x-40*s,y+9*s,x-40*s,y-5*s,x-25*s,y-6*s);ctx.bezierCurveTo(x-20*s,y-23*s,x+2*s,y-24*s,x+9*s,y-10*s);ctx.bezierCurveTo(x+28*s,y-15*s,x+37*s,y+5*s,x+25*s,y+10*s);ctx.closePath();ctx.fill();ctx.stroke();});
+        ctx.fillStyle='#bdd7aa';ctx.beginPath();ctx.moveTo(0,224);ctx.quadraticCurveTo(95,175,210,218);ctx.quadraticCurveTo(330,177,460,214);ctx.lineTo(460,320);ctx.lineTo(0,320);ctx.closePath();ctx.fill();
+        ctx.fillStyle='#9dc58d';ctx.beginPath();ctx.moveTo(0,246);ctx.quadraticCurveTo(120,215,230,242);ctx.quadraticCurveTo(350,216,460,240);ctx.lineTo(460,320);ctx.lineTo(0,320);ctx.closePath();ctx.fill();
+        ctx.fillStyle='#d4bd96';ctx.beginPath();ctx.moveTo(0,265);ctx.quadraticCurveTo(220,252,460,266);ctx.lineTo(460,292);ctx.quadraticCurveTo(220,281,0,291);ctx.closePath();ctx.fill();ctx.strokeStyle='#f3e5c7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,266);ctx.quadraticCurveTo(220,254,460,267);ctx.stroke();ctx.restore();
+        ctx.save();ctx.translate(previewWidth/2,ground);ctx.scale(1.55,1.55);pony={x:0,y:0,vy:0,air:false};running=true;frame=performance.now()/16.67;drawPony();ctx.restore();pony=gamePony;ctx=gameContext;running=wasRunning;frame=gameFrame;
+      }
+      function animateCharacterPreview(){if(!gameStage.classList.contains('is-customizing')){previewLoopActive=false;return;}drawCharacterPreview();requestAnimationFrame(animateCharacterPreview);}
+      function drawSunAndClouds(){
+        // Draw the sun first so drifting clouds naturally pass in front of it.
+        ctx.save();ctx.lineCap='round';ctx.strokeStyle='#e5b858';ctx.lineWidth=3;for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.beginPath();ctx.moveTo(777+Math.cos(a)*34,58+Math.sin(a)*34);ctx.lineTo(777+Math.cos(a)*42,58+Math.sin(a)*42);ctx.stroke();}ctx.fillStyle='#f6d472';ctx.strokeStyle='#d8a84f';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(777,58,25,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.strokeStyle='#ffe8a7';ctx.lineWidth=2;ctx.beginPath();ctx.arc(777,58,19,3.8,4.7);ctx.stroke();ctx.restore();
+        [[115,67,1],[420,43,.72],[710,86,.9]].forEach(([x,y,s])=>{const span=W+120,cx=((x-cloudShift*.18+60)%span+span)%span-60;ctx.save();ctx.translate(cx,y);ctx.scale(s,s);ctx.fillStyle='#f7fcfa';ctx.strokeStyle='#c2e0e5';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-20,6);ctx.bezierCurveTo(-26,-6,-16,-15,-5,-13);ctx.bezierCurveTo(1,-27,20,-24,24,-12);ctx.bezierCurveTo(37,-16,46,-7,42,5);ctx.quadraticCurveTo(39,12,30,12);ctx.lineTo(-8,12);ctx.quadraticCurveTo(-18,12,-20,6);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();});
+      }
+      // Six distinct, gently glowing star patterns. Each spans less than 90 px.
+      const NIGHT_CONSTELLATIONS = [
+        {stars:[[0,5],[14,0],[29,7],[43,2],[57,10]],links:[[0,1],[1,2],[2,3],[3,4]]},
+        {stars:[[0,6],[12,0],[25,8],[21,22],[6,22]],links:[[0,1],[1,2],[2,3],[3,4],[4,0]]},
+        {stars:[[0,4],[14,11],[29,0],[43,11],[58,4]],links:[[0,1],[1,2],[2,3],[3,4]]},
+        {stars:[[0,0],[9,17],[24,24],[39,17],[48,0],[24,6]],links:[[0,1],[1,2],[2,3],[3,4],[1,5],[5,3]]},
+        {stars:[[0,12],[13,2],[27,11],[38,0],[48,14],[34,23],[16,23]],links:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0]]},
+        {stars:[[0,18],[13,9],[26,1],[38,7],[52,19],[38,28],[22,23]],links:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]]}
+      ];
+      // The sky is already dark blue. World-indexed patterns move slowly and
+      // are drawn beyond both edges before they can become visible.
+      function drawNightSky(moonPhase){
+        ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+        const tinyStars=[[38,28],[95,111],[185,20],[241,96],[308,42],[374,111],[442,18],[502,102],[568,31],[637,103],[704,24],[857,35],[879,115],[723,129]];
+        ctx.fillStyle='rgba(224,236,237,.56)';
+        tinyStars.forEach(([x,y],i)=>{ctx.beginPath();ctx.arc(x,y,i%4===0?1.05:.7,0,Math.PI*2);ctx.fill();});
+        const spacing=460,travel=Math.max(0,worldDistance)*.035;
+        const first=Math.floor((travel-150)/spacing),last=Math.ceil((travel+W+150)/spacing);
+        for(let index=first;index<=last;index++){
+          const x=index*spacing+130-travel;
+          if(x< -100||x>W+100)continue;
+          const type=((index%NIGHT_CONSTELLATIONS.length)+NIGHT_CONSTELLATIONS.length)%NIGHT_CONSTELLATIONS.length;
+          const picture=NIGHT_CONSTELLATIONS[type],y=24+((index%3+3)%3)*23;
+          ctx.save();ctx.translate(x,y);
+          ctx.strokeStyle='rgba(204,222,230,.28)';ctx.lineWidth=.65;ctx.beginPath();
+          picture.links.forEach(([a,b])=>{ctx.moveTo(picture.stars[a][0],picture.stars[a][1]);ctx.lineTo(picture.stars[b][0],picture.stars[b][1]);});ctx.stroke();
+          picture.stars.forEach(([sx,sy],i)=>{
+            ctx.fillStyle='rgba(236,243,235,.10)';ctx.beginPath();ctx.arc(sx,sy,3,0,Math.PI*2);ctx.fill();
+            ctx.fillStyle=i%3===0?'#f8eaca':'#e7f2ef';ctx.beginPath();ctx.arc(sx,sy,i%3===0?1.55:1.2,0,Math.PI*2);ctx.fill();
+          });
+          ctx.restore();
+        }
+        // A soft halo and either a complete moon or a narrow illuminated crescent.
+        ctx.save();ctx.translate(W-110,55);
+        ctx.fillStyle='rgba(246,233,189,.07)';ctx.beginPath();ctx.arc(0,0,29,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#f6e8b8';ctx.strokeStyle='#e7d6a5';ctx.lineWidth=1;
+        ctx.beginPath();
+        if(moonPhase==='full')ctx.arc(0,0,20,0,Math.PI*2);
+        else{
+          ctx.moveTo(4,-20);ctx.bezierCurveTo(-22,-17,-22,17,4,20);
+          ctx.bezierCurveTo(-11,13,-11,-13,4,-20);ctx.closePath();
+        }
+        ctx.fill();ctx.stroke();ctx.restore();
+        ctx.restore();
+      }
+
+      // One visitor group belongs to one flower group; it travels with the flowers.
+      function makeNightFireflies(){
+        const count=2+Math.floor(Math.random()*6);
+        return Array.from({length:count},(_,i)=>({
+          dx:i*7+(Math.random()-.5)*5,
+          height:21+Math.random()*23,
+          phase:Math.random()*Math.PI*2,
+          speed:.025+Math.random()*.018,
+          size:.9+Math.random()*.3
+        }));
+      }
+      function drawNightFireflies(group){
+        if(!group.fireflies||!group.fireflies.length)return;
+        ctx.save();
+        const baseAlpha=ctx.globalAlpha;
+        group.fireflies.forEach(fly=>{
+          const phase=frame*fly.speed+fly.phase;
+          const x=group.x+fly.dx+Math.sin(phase)*4;
+          const y=group.y-fly.height+Math.cos(phase*.82)*3;
+          const pulse=.72+.28*(.5+.5*Math.sin(phase*.8));
+          ctx.save();ctx.translate(x,y);ctx.scale(fly.size,fly.size);
+          // Two small translucent halos make the warm light visible at night.
+          ctx.globalAlpha=baseAlpha*.16*pulse;ctx.fillStyle='#ffe785';
+          ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.fill();
+          ctx.globalAlpha=baseAlpha*.27*pulse;ctx.fillStyle='#fff0a8';
+          ctx.beginPath();ctx.arc(0,0,2.7,0,Math.PI*2);ctx.fill();
+          // The bright body remains small and never becomes an obstacle.
+          ctx.globalAlpha=baseAlpha*.92*pulse;ctx.fillStyle='#fff5bd';
+          ctx.beginPath();ctx.ellipse(0,0,1.35,1.05,0,0,Math.PI*2);ctx.fill();
+          ctx.restore();
+        });
+        ctx.restore();
+      }
+
+      function drawMeadow(night=false){
+        const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,night?'#122743':'#88cfee');sky.addColorStop(1,night?'#365577':'#d7f0f3');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+        if(night)drawNightSky(nightMoonPhase);
+        else{drawSunAndClouds();birds.forEach(drawBird);}
+        drawMeadowHills();
+        const stableX=30-Math.min(cloudShift*.55,190);roundedRect(stableX,116,142,144,5,'#865b48');roundedRect(stableX+7,122,128,138,3,'#c28b6a');
+        ctx.strokeStyle='#674a3b';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(stableX+7,122,128,138,3);ctx.stroke();
+        ctx.fillStyle='#80543e';ctx.strokeStyle='#5e4435';ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(stableX-9,122);ctx.lineTo(stableX+71,77);ctx.lineTo(stableX+158,122);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.strokeStyle='#aa7558';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(stableX+15,118);ctx.lineTo(stableX+71,86);ctx.lineTo(stableX+132,118);ctx.stroke();
+        ctx.fillStyle='#d8c19b';ctx.fillRect(stableX+14,137,28,22);ctx.fillRect(stableX+100,137,28,22);
+        ctx.strokeStyle='#9c674e';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(stableX+28,137);ctx.lineTo(stableX+28,159);ctx.moveTo(stableX+14,148);ctx.lineTo(stableX+42,148);ctx.moveTo(stableX+114,137);ctx.lineTo(stableX+114,159);ctx.moveTo(stableX+100,148);ctx.lineTo(stableX+128,148);ctx.stroke();
+        roundedRect(stableX+36,178,70,82,3,'#493a31');roundedRect(stableX+22,182,15,76,2,'#8c5c42');roundedRect(stableX+105,182,15,76,2,'#8c5c42');
+        ctx.strokeStyle='#c18a5e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(stableX+26,187);ctx.lineTo(stableX+26,253);ctx.moveTo(stableX+33,187);ctx.lineTo(stableX+33,253);ctx.moveTo(stableX+109,187);ctx.lineTo(stableX+109,253);ctx.moveTo(stableX+116,187);ctx.lineTo(stableX+116,253);ctx.stroke();
+        ctx.fillStyle='#99c280';ctx.fillRect(0,ground,W,H-ground);ctx.fillStyle='#83ad70';ctx.fillRect(0,ground+11,W,H-ground-11);
+      }
+      function drawForest(){
+        if(forestCanvas){const offset=960+(worldDistance*.24%960);ctx.drawImage(forestCanvas,offset,0,W,H,0,0,W,H);}
+        else{ctx.fillStyle='#294735';ctx.fillRect(0,0,W,H);forestTrees.forEach(drawForestTree);}
+        deerPairs.forEach(drawDeerPair);
+      }
+      function drawAutumnForest(){
+        if(autumnForestCanvas){const offset=960+(worldDistance*.24%960);ctx.drawImage(autumnForestCanvas,offset,0,W,H,0,0,W,H);}
+        else{ctx.fillStyle='#564737';ctx.fillRect(0,0,W,H);forestTrees.forEach(drawAutumnTree);}
+        deerPairs.forEach(drawDeerPair);
+      }
+      function drawRiver(){
+        const sky=ctx.createLinearGradient(0,0,0,160);sky.addColorStop(0,'#8dcfee');sky.addColorStop(1,'#dbf0f3');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+        drawSunAndClouds();
+        // A continuous line of trees stands on the far bank.
+        const shift=worldDistance*.1%960;
+        forestTrees.filter(tree=>tree.base<190).forEach(tree=>{const x=tree.x-shift;[-960,0,960].forEach(copy=>{const tx=x+copy;if(tx>-80&&tx<W+80)drawForestTree({...tree,x:tx,base:153,scale:tree.scale*.82});});});
+        ctx.fillStyle='#81aa6e';ctx.beginPath();ctx.moveTo(0,151);ctx.quadraticCurveTo(205,145,420,153);ctx.quadraticCurveTo(660,160,900,149);ctx.lineTo(900,166);ctx.quadraticCurveTo(610,175,365,166);ctx.quadraticCurveTo(160,159,0,169);ctx.closePath();ctx.fill();
+        const water=ctx.createLinearGradient(0,157,0,231);water.addColorStop(0,'#70bac8');water.addColorStop(1,'#559eaf');ctx.fillStyle=water;ctx.beginPath();ctx.moveTo(0,161);ctx.quadraticCurveTo(230,168,455,160);ctx.quadraticCurveTo(700,151,900,162);ctx.lineTo(900,231);ctx.quadraticCurveTo(650,223,420,231);ctx.quadraticCurveTo(180,237,0,226);ctx.closePath();ctx.fill();
+        ctx.strokeStyle='#4b8f9c';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,161);ctx.quadraticCurveTo(230,168,455,160);ctx.quadraticCurveTo(700,151,900,162);ctx.stroke();
+        ctx.save();ctx.strokeStyle='rgba(221,247,244,.68)';ctx.lineWidth=2;ctx.lineCap='round';for(let i=0;i<13;i++){const x=(i*91-worldDistance*.42%91+W)%W,y=170+(i%5)*11;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+13,y-2,x+26,y);ctx.quadraticCurveTo(x+39,y+2,x+52,y);ctx.stroke();}ctx.restore();
+        // Grassy near bank, with a few reeds beside the water.
+        ctx.fillStyle='#92bb79';ctx.beginPath();ctx.moveTo(0,218);ctx.quadraticCurveTo(220,225,440,216);ctx.quadraticCurveTo(680,210,900,220);ctx.lineTo(900,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+        ctx.strokeStyle='#6b9b65';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,218);ctx.quadraticCurveTo(220,225,440,216);ctx.quadraticCurveTo(680,210,900,220);ctx.stroke();
+        ctx.save();ctx.strokeStyle='#648b56';ctx.lineWidth=2;ctx.lineCap='round';for(let i=0;i<12;i++){const x=(i*83-worldDistance*.22%83+W)%W,y=222+(i%3)*3;ctx.beginPath();ctx.moveTo(x,y+16);ctx.quadraticCurveTo(x-3,y+5,x-5,y);ctx.moveTo(x,y+16);ctx.quadraticCurveTo(x+4,y+6,x+5,y-2);ctx.stroke();}ctx.restore();
+      }
+      function drawFishLeaping(fish){
+        const t=Math.max(0,Math.min(1,fish.progress)),rise=Math.sin(Math.PI*t),y=fish.baseY-rise*67;
+        ctx.save();ctx.translate(fish.x,y);ctx.rotate((t-.5)*.62);ctx.scale(-fish.size,fish.size);
+        ctx.strokeStyle='#304344';ctx.lineWidth=1;ctx.lineJoin='round';ctx.lineCap='round';ctx.fillStyle=fish.color;
+        ctx.beginPath();ctx.moveTo(-10,0);ctx.quadraticCurveTo(-15,-6,-19,-7);ctx.quadraticCurveTo(-17,0,-19,7);ctx.quadraticCurveTo(-15,6,-10,0);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.beginPath();ctx.moveTo(-3,-5);ctx.quadraticCurveTo(0,-10,3,-10);ctx.quadraticCurveTo(5,-8,6,-4);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.beginPath();ctx.moveTo(-2,5);ctx.quadraticCurveTo(1,9,4,9);ctx.lineTo(7,4);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.beginPath();ctx.ellipse(0,0,13,6.5,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-6,-2);ctx.quadraticCurveTo(-1,-5,3,-3);ctx.stroke();
+        ctx.strokeStyle='rgba(48,67,68,.65)';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(1,-1);ctx.quadraticCurveTo(-1,1,1,3);ctx.stroke();
+        ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(7,-2,2.6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#203034';ctx.beginPath();ctx.arc(7.7,-2,1.3,0,Math.PI*2);ctx.fill();
+        ctx.strokeStyle='#304344';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(11,2);ctx.quadraticCurveTo(9,3,8,2);ctx.stroke();ctx.restore();
+        if(t<.18)drawAnimatedSplash(fish.startX,fish.baseY,t/.18);
+        else if(t>.82)drawAnimatedSplash(fish.x,fish.baseY,(t-.82)/.18);
+      }
+      function drawAnimatedSplash(x,y,phase){
+        const p=Math.max(0,Math.min(1,phase)),spread=11+p*34;ctx.save();ctx.globalAlpha*=1-p*.9;ctx.strokeStyle='#e7fbf6';ctx.lineWidth=2.4;ctx.lineCap='round';
+        ctx.beginPath();ctx.ellipse(x,y,spread,4+p*3,0,Math.PI,Math.PI*2);ctx.stroke();
+        ctx.fillStyle='#ecfff9';for(let i=0;i<8;i++){const side=i%2?1:-1,n=Math.floor(i/2)+1,dx=side*(6+n*3+p*(12+n*4)),arc=Math.sin(p*Math.PI)*(10+n*3)-p*p*(4+n*4),dy=-arc;ctx.beginPath();ctx.ellipse(x+dx,y+dy,1.5+p*.5,2.8+p*.4,side*.35,0,Math.PI*2);ctx.fill();}
+        ctx.restore();
+      }
+      function drawSailboat(boat){
+        // A little left-facing sailboat floats on the river, with its wake trailing behind.
+        const bob=Math.sin(frame/23+boat.phase)*1.3;
+        ctx.save();ctx.translate(boat.x,190+bob);ctx.lineJoin='round';ctx.lineCap='round';
+        ctx.strokeStyle='rgba(232,250,247,.8)';ctx.lineWidth=2;ctx.beginPath();
+        ctx.moveTo(28,8);ctx.quadraticCurveTo(45,5,62,8);ctx.moveTo(43,12);ctx.quadraticCurveTo(54,10,68,12);ctx.stroke();
+        // Two softly curved canvas sails, supported by a simple wooden mast.
+        ctx.fillStyle='#fff9e8';ctx.strokeStyle='#465c55';ctx.lineWidth=1.5;ctx.beginPath();
+        ctx.moveTo(-2,-57);ctx.quadraticCurveTo(9,-36,27,-12);ctx.quadraticCurveTo(12,-15,-2,-12);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.fillStyle='#f6ead3';ctx.beginPath();ctx.moveTo(-6,-51);ctx.quadraticCurveTo(-16,-32,-29,-14);ctx.quadraticCurveTo(-18,-16,-6,-13);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.strokeStyle='#a9b5a4';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(2,-48);ctx.quadraticCurveTo(8,-30,18,-19);ctx.stroke();
+        ctx.strokeStyle='#694c3b';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(-4,-61);ctx.lineTo(-4,1);ctx.moveTo(-6,-12);ctx.lineTo(27,-12);ctx.stroke();
+        ctx.fillStyle='#e07c64';ctx.strokeStyle='#715149';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-3,-60);ctx.lineTo(9,-56);ctx.lineTo(-3,-52);ctx.closePath();ctx.fill();ctx.stroke();
+        // The bow points left; the lower edge meets the surface of the water.
+        ctx.fillStyle='#a86c50';ctx.strokeStyle='#543e37';ctx.lineWidth=1.6;ctx.beginPath();
+        ctx.moveTo(-41,-7);ctx.quadraticCurveTo(-24,-4,36,-7);ctx.lineTo(30,3);
+        ctx.quadraticCurveTo(2,11,-29,3);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.strokeStyle='#d9ad83';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-31,-3);ctx.quadraticCurveTo(1,1,27,-3);ctx.stroke();
+        ctx.strokeStyle='rgba(232,250,247,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-30,7);ctx.quadraticCurveTo(-12,10,7,8);ctx.stroke();
+        ctx.restore();
+      }
+      // Fishing village artwork is drawn behind the unchanged riding path.
+      // Stable world-indexed cottage details: houses keep their appearance as they scroll.
+      const VILLAGE_DOOR_COLORS = [
+        '#252828', // black
+        '#f6f3e8', // white
+        '#c8996e', // light brown
+        '#503729', // dark brown
+        '#90603f', // brown
+        '#487d7b', // original blue-green
+        '#315b46', // dark green
+        '#283f5d'  // dark blue
+      ];
+      const VILLAGE_TILE_COLORS = ['#b65943','#9b5145','#c27757','#855b52','#777371'];
+      function villageHouseRandom(index,channel){
+        let n=(Math.imul(index|0,0x9e3779b1)+Math.imul(channel|0,0x85ebca6b))|0;
+        n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);
+        return ((n^(n>>>16))>>>0)/4294967296;
+      }
+      function villageBuildingSpec(index){
+        const roll=villageHouseRandom(index,13);
+        if(roll<.02)return{kind:'church'};
+        if(roll<.10)return{kind:'restaurant',variant:Math.floor(villageHouseRandom(index,14)*3)};
+        return{kind:'house'};
+      }
+      function villageHouseSpec(index){
+        const random=channel=>villageHouseRandom(index,channel);
+        const roofType=['thatch','gable','asymmetric'][Math.floor(random(1)*3)];
+        const chimney=random(4)<.8;
+        return {
+          index, roofType,
+          doorColor:VILLAGE_DOOR_COLORS[Math.floor(random(2)*VILLAGE_DOOR_COLORS.length)],
+          roofColor:roofType==='gable'?VILLAGE_TILE_COLORS[Math.floor(random(3)*VILLAGE_TILE_COLORS.length)]:roofType==='thatch'?'#79624f':'#8c6d59',
+          wallColor:roofType==='gable'?['#b95d4e','#ae5146','#c16b57'][Math.floor(random(8)*3)]:['#bd8267','#d09b79','#b87960','#d3a184','#a5aaa7','#8d9491','#c4c6bf'][Math.floor(random(8)*7)],
+          flowerColor:['#e39ba7','#e8bdd2','#f1d59a','#df93a3'][Math.floor(random(9)*4)],
+          chimney,chimneyRight:random(5)<.6,smoke:chimney&&random(6)<.1,
+          sx:.91+random(10)*.13,sy:.92+random(11)*.14,phase:random(12)
+        };
+      }
+      function drawVillageHouse(x,spec){
+        const base=191,top=112,w=154;
+        ctx.save();ctx.translate(x,base);ctx.scale(spec.sx,spec.sy);ctx.translate(0,-base);
+        ctx.lineJoin='round';ctx.lineCap='round';
+        // Backsteinmauer; only the roof and details differ between cottages.
+        ctx.fillStyle=spec.wallColor;ctx.strokeStyle='#694e41';ctx.lineWidth=1.6;
+        ctx.beginPath();ctx.roundRect(0,top,w,base-top,2);ctx.fill();ctx.stroke();
+        ctx.strokeStyle='rgba(104,67,51,.24)';ctx.lineWidth=.8;
+        for(let row=0;row<5;row++){
+          const y=top+13+row*14;ctx.beginPath();ctx.moveTo(2,y);ctx.lineTo(w-2,y);
+          for(let bx=(row%2)*13+8;bx<w;bx+=26){ctx.moveTo(bx,y);ctx.lineTo(bx,y+6);}ctx.stroke();
+        }
+        const chimneyX=spec.chimneyRight?117:28;
+        const chimneyTop=spec.roofType==='gable'?53:spec.roofType==='asymmetric'?58:65;
+        // Smoke is softly faded at each end of its slow, rising journey.
+        if(spec.smoke){
+          for(let i=0;i<3;i++){
+            const age=(frame*.004+spec.phase+i/3)%1,alpha=Math.sin(Math.PI*age)*.3;
+            ctx.save();ctx.globalAlpha*=alpha;ctx.fillStyle='#eee9e1';ctx.beginPath();
+            ctx.arc(chimneyX+5+Math.sin(age*3+spec.phase*6)*4,chimneyTop-3-age*25,2.4+age*3,0,Math.PI*2);ctx.fill();ctx.restore();
+          }
+        }
+        // Draw the chimney behind its roof, with the correct side kept for the life of the house.
+        if(spec.chimney){
+          ctx.fillStyle='#775547';ctx.strokeStyle='#5e4439';ctx.lineWidth=1;
+          ctx.beginPath();ctx.roundRect(chimneyX,chimneyTop,11,top-chimneyTop,1);ctx.fill();ctx.stroke();
+          ctx.fillStyle='#5d453a';ctx.fillRect(chimneyX-1,chimneyTop-2,13,3);
+        }
+        ctx.fillStyle=spec.roofColor;ctx.strokeStyle='#59463b';ctx.lineWidth=2;ctx.beginPath();
+        if(spec.roofType==='gable'){
+          // A true peaked tile roof on a red-clinker house.
+          ctx.moveTo(-9,top);ctx.lineTo(77,54);ctx.lineTo(163,top);ctx.closePath();
+        }else if(spec.roofType==='asymmetric'){
+          // A different, asymmetric pitched roof.
+          ctx.moveTo(-9,top+1);ctx.lineTo(53,66);ctx.lineTo(163,top+1);ctx.closePath();
+        }else{
+          // Low rounded thatch roof, as in the original coastal cottages.
+          ctx.moveTo(-10,top+2);ctx.quadraticCurveTo(1,top-6,9,top-20);ctx.lineTo(35,76);
+          ctx.quadraticCurveTo(77,66,119,76);ctx.lineTo(145,top-20);
+          ctx.quadraticCurveTo(154,top-5,164,top+2);ctx.quadraticCurveTo(75,top-1,-10,top+2);ctx.closePath();
+        }
+        ctx.fill();ctx.stroke();
+        if(spec.roofType==='gable'){
+          // Tile rows follow the slopes and stay inside the triangular roof.
+          ctx.strokeStyle='rgba(80,51,43,.4)';ctx.lineWidth=.75;
+          for(let row=0;row<5;row++){
+            const y=67+row*9,half=(y-54)*86/58,left=77-half,right=77+half;
+            ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);
+            for(let tx=left+8+(row%2)*6;tx<right-3;tx+=13){ctx.moveTo(tx,y);ctx.lineTo(tx,y+5);}ctx.stroke();
+          }
+        }else{
+          ctx.strokeStyle=spec.roofType==='thatch'?'rgba(223,195,156,.46)':'rgba(225,183,148,.43)';ctx.lineWidth=1.1;ctx.beginPath();
+          if(spec.roofType==='thatch')for(let k=0;k<8;k++){const tx=14+k*18;ctx.moveTo(tx,105);ctx.lineTo(tx+8,91);}
+          else{ctx.moveTo(17,108);ctx.lineTo(57,78);ctx.moveTo(58,78);ctx.lineTo(144,108);}
+          ctx.stroke();
+        }
+        function villageWindow(wx){
+          ctx.fillStyle='#f8eedc';ctx.strokeStyle='#765b4a';ctx.lineWidth=1.3;ctx.beginPath();ctx.roundRect(wx,127,28,30,1);ctx.fill();ctx.stroke();
+          ctx.fillStyle='#97cbd1';ctx.fillRect(wx+3,130,22,24);ctx.strokeStyle='#f6ead7';ctx.lineWidth=2;ctx.beginPath();
+          ctx.moveTo(wx+14,130);ctx.lineTo(wx+14,154);ctx.moveTo(wx+3,142);ctx.lineTo(wx+25,142);ctx.stroke();
+          ctx.fillStyle='#85604b';ctx.fillRect(wx-1,158,30,4);
+          ctx.fillStyle='#658e62';for(let j=0;j<5;j++){ctx.beginPath();ctx.arc(wx+3+j*5,157,3,0,Math.PI*2);ctx.fill();}
+          ctx.fillStyle=spec.flowerColor;for(let j=0;j<5;j++){ctx.beginPath();ctx.arc(wx+3+j*5,155-(j%2)*2,2,0,Math.PI*2);ctx.fill();}
+        }
+        villageWindow(15);villageWindow(109);
+        ctx.fillStyle=spec.doorColor;ctx.strokeStyle='#604b40';ctx.lineWidth=1.4;ctx.beginPath();ctx.roundRect(62,134,30,57,2);ctx.fill();ctx.stroke();
+        ctx.strokeStyle=spec.doorColor==='#f6f3e8'?'#c5b9a5':'rgba(241,232,210,.48)';ctx.lineWidth=1;ctx.beginPath();
+        ctx.moveTo(68,138);ctx.lineTo(68,186);ctx.moveTo(84,138);ctx.lineTo(84,186);ctx.stroke();
+        ctx.fillStyle='#f1d68b';ctx.beginPath();ctx.arc(86,163,1.3,0,Math.PI*2);ctx.fill();
+        if(spec.index%2===0){ctx.strokeStyle='#78624e';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(55,145,5.5,0,Math.PI*2);ctx.moveTo(49.5,145);ctx.lineTo(60.5,145);ctx.moveTo(55,139.5);ctx.lineTo(55,150.5);ctx.stroke();}
+        ctx.fillStyle='#769d69';ctx.beginPath();ctx.ellipse(4,189,12,6,0,0,Math.PI*2);ctx.ellipse(150,189,13,6,0,0,Math.PI*2);ctx.fill();
+        ctx.restore();
+      }
+
+      // The near footpath follows exactly the same fixed silhouette as the
+      // original riding path. Only the paving moves with the landscape.
+      function drawVillageFootpath(){
+        ctx.save();
+        ctx.beginPath();ctx.moveTo(0,ground-4);
+        ctx.bezierCurveTo(240,ground-8,620,ground-1,W,ground-5);
+        ctx.lineTo(W,ground+25);
+        ctx.bezierCurveTo(620,ground+31,250,ground+23,0,ground+28);
+        ctx.closePath();
+        ctx.fillStyle='#b8bdb9';ctx.fill();ctx.clip();
+
+        // Narrow joints in two staggered rows read as paving stones without
+        // turning the path into a moving obstacle or changing its outline.
+        const shift=((worldDistance%48)+48)%48;
+        ctx.strokeStyle='#9ca5a1';ctx.lineWidth=1;
+        ctx.beginPath();
+        for(const y of [ground+5,ground+15]){ctx.moveTo(0,y);ctx.lineTo(W,y);}
+        for(let row=0;row<3;row++){
+          const top=ground-5+row*10,bottom=top+10;
+          for(let x=-72-shift+(row%2)*24;x<W+48;x+=48){
+            ctx.moveTo(x,top);ctx.lineTo(x,bottom);
+          }
+        }
+        ctx.stroke();
+
+        // A little stone grain, repeated with the same world-space offset.
+        ctx.fillStyle='rgba(111,122,116,.22)';
+        for(let i=0;i<27;i++){
+          const span=W+86,x=(((i*43-worldDistance)%span)+span)%span-43;
+          const y=ground+1+(i%3)*9;
+          ctx.beginPath();ctx.ellipse(x,y,1.3,.7,0,0,Math.PI*2);ctx.fill();
+        }
+        // Subtle clean edges stay clipped inside the footpath.
+        ctx.strokeStyle='#d3d8d3';ctx.lineWidth=2;ctx.beginPath();
+        ctx.moveTo(0,ground-3);ctx.bezierCurveTo(240,ground-7,620,ground,W,ground-4);ctx.stroke();
+        ctx.strokeStyle='#959f99';ctx.lineWidth=1.5;ctx.beginPath();
+        ctx.moveTo(0,ground+25);ctx.bezierCurveTo(250,ground+20,620,ground+29,W,ground+23);ctx.stroke();
+        ctx.restore();
+      }
+
+      // Sidewalk opposite the rider, between the houses and the village road.
+      // Draw after the houses and the road so it sits above the street edge.
+      function drawVillageFarSidewalk(){
+        ctx.save();
+        ctx.fillStyle='#c2c7c1';ctx.fillRect(0,190,W,10);
+        ctx.strokeStyle='#9fa9a2';ctx.lineWidth=1;ctx.beginPath();
+        ctx.moveTo(0,190.5);ctx.lineTo(W,190.5);
+        ctx.moveTo(0,199.5);ctx.lineTo(W,199.5);
+        const shift=((worldDistance*.42%42)+42)%42;
+        for(let x=-42-shift;x<W+42;x+=42){ctx.moveTo(x,191);ctx.lineTo(x,199);}
+        ctx.stroke();ctx.restore();
+      }
+
+      // The village is made of fixed world-indexed houses, so their details
+      // stay the same as they travel across the screen.
+      // A distant sea sits behind the buildings, above the village street.
+      function drawVillageSea(){
+        ctx.save();
+        const water=ctx.createLinearGradient(0,82,0,191);
+        water.addColorStop(0,'#7ebbc5');water.addColorStop(1,'#5d9fae');
+        ctx.fillStyle=water;ctx.fillRect(0,82,W,109);
+        ctx.strokeStyle='#c9e8e4';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,82);ctx.lineTo(W,82);ctx.stroke();
+        ctx.lineCap='round';ctx.strokeStyle='rgba(231,251,246,.55)';ctx.lineWidth=1.4;
+        const shift=(worldDistance*.08)%90;
+        for(let row=0;row<5;row++){
+          const y=95+row*18;ctx.beginPath();
+          for(let x=-90-shift+(row%2)*37;x<W+90;x+=90){ctx.moveTo(x,y);ctx.quadraticCurveTo(x+10,y-2,x+20,y);}
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // The church uses one fixed design wherever it appears.
+      function drawVillageChurch(x){
+        ctx.save();ctx.translate(x,0);ctx.lineJoin='round';ctx.lineCap='round';
+        ctx.fillStyle='#d5c7b1';ctx.strokeStyle='#6e6258';ctx.lineWidth=1.6;
+        ctx.beginPath();ctx.roundRect(45,122,105,69,2);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#78685c';ctx.beginPath();ctx.moveTo(38,122);ctx.lineTo(101,86);ctx.lineTo(158,122);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.fillStyle='#c9b7a3';ctx.beginPath();ctx.roundRect(8,78,50,113,2);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#665950';ctx.beginPath();ctx.moveTo(4,79);ctx.lineTo(33,38);ctx.lineTo(62,79);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.strokeStyle='#554f49';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(33,38);ctx.lineTo(33,25);ctx.moveTo(27,30);ctx.lineTo(39,30);ctx.stroke();
+        function arch(wx,wy,ww,hh){
+          ctx.fillStyle='#83b8be';ctx.strokeStyle='#74675b';ctx.lineWidth=1;
+          ctx.beginPath();ctx.moveTo(wx,wy+hh);ctx.lineTo(wx,wy+ww/2);ctx.quadraticCurveTo(wx+ww/2,wy-ww/2,wx+ww,wy+ww/2);ctx.lineTo(wx+ww,wy+hh);ctx.closePath();ctx.fill();ctx.stroke();
+          ctx.strokeStyle='#eee4d3';ctx.beginPath();ctx.moveTo(wx+ww/2,wy+2);ctx.lineTo(wx+ww/2,wy+hh);ctx.stroke();
+        }
+        arch(24,92,18,24);arch(73,134,17,28);arch(117,134,17,28);
+        ctx.fillStyle='#648783';ctx.strokeStyle='#695b50';ctx.lineWidth=1.2;
+        ctx.beginPath();ctx.moveTo(21,191);ctx.lineTo(21,163);ctx.quadraticCurveTo(33,148,45,163);ctx.lineTo(45,191);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.strokeStyle='#a6c1b6';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(33,161);ctx.lineTo(33,190);ctx.stroke();
+        ctx.restore();
+      }
+      // Three fixed, recognisable village restaurants: brick, striped awning and timber.
+      function drawVillageRestaurant(x,variant){
+        const designs=[
+          {wall:'#b96856',roof:'#73564c',door:'#487d7b',accent:'#ead8b4'},
+          {wall:'#d7d2c4',roof:'#6f7a7a',door:'#315b63',accent:'#6796a1'},
+          {wall:'#c89570',roof:'#65584d',door:'#754b39',accent:'#ead1a7'}
+        ];
+        const v=((variant%3)+3)%3,st=designs[v];ctx.save();ctx.translate(x,0);ctx.lineJoin='round';ctx.lineCap='round';
+        ctx.fillStyle=st.wall;ctx.strokeStyle='#665449';ctx.lineWidth=1.6;ctx.beginPath();ctx.roundRect(0,116,154,75,2);ctx.fill();ctx.stroke();
+        ctx.fillStyle=st.roof;ctx.beginPath();
+        if(v===0){ctx.moveTo(-8,116);ctx.lineTo(77,69);ctx.lineTo(162,116);}
+        else if(v===1){ctx.moveTo(-8,116);ctx.lineTo(10,88);ctx.lineTo(144,88);ctx.lineTo(162,116);}
+        else{ctx.moveTo(-8,116);ctx.lineTo(24,79);ctx.quadraticCurveTo(77,68,130,79);ctx.lineTo(162,116);}
+        ctx.closePath();ctx.fill();ctx.stroke();
+        if(v===2){ctx.strokeStyle='#ad9071';ctx.lineWidth=1.2;ctx.beginPath();for(let i=0;i<8;i++){const xx=12+i*18;ctx.moveTo(xx,110);ctx.lineTo(xx+8,95);}ctx.stroke();}
+        function shopWindow(wx){
+          ctx.fillStyle='#9dcbd0';ctx.strokeStyle='#f6ead7';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(wx,139,36,30,1);ctx.fill();ctx.stroke();
+          ctx.beginPath();ctx.moveTo(wx+18,140);ctx.lineTo(wx+18,168);ctx.moveTo(wx+1,154);ctx.lineTo(wx+35,154);ctx.stroke();
+        }
+        shopWindow(10);shopWindow(108);
+        ctx.fillStyle=st.door;ctx.strokeStyle='#62544b';ctx.lineWidth=1.2;ctx.beginPath();ctx.roundRect(63,143,28,48,2);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#f4ddaa';ctx.beginPath();ctx.arc(85,167,1.3,0,Math.PI*2);ctx.fill();
+        if(v===1){
+          ctx.fillStyle='#f6f1e7';ctx.fillRect(4,134,146,7);
+          ctx.fillStyle=st.accent;for(let i=0;i<9;i++)ctx.fillRect(4+i*16,134,8,7);
+        }else{
+          ctx.fillStyle='#6f9873';ctx.beginPath();ctx.ellipse(6,188,11,4,0,0,Math.PI*2);ctx.ellipse(148,188,11,4,0,0,Math.PI*2);ctx.fill();
+        }
+        ctx.fillStyle=st.accent;ctx.strokeStyle='#6b5b4c';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(35,119,84,15,2);ctx.fill();ctx.stroke();
+        ctx.fillStyle='#384c4a';ctx.font='bold 8px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('RESTAURANT',77,127);
+        // A little fish-shaped hanging sign keeps the seaside theme visible.
+        ctx.strokeStyle='#66584c';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(143,124);ctx.lineTo(150,124);ctx.lineTo(150,137);ctx.stroke();
+        ctx.fillStyle='#7faeb6';ctx.strokeStyle='#54767b';ctx.beginPath();ctx.ellipse(149,139,6,3.3,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.beginPath();ctx.moveTo(143,139);ctx.lineTo(139,136);ctx.lineTo(139,142);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawFishingVillage(){
+        const sky=ctx.createLinearGradient(0,0,0,190);
+        sky.addColorStop(0,'#8dcfee');sky.addColorStop(1,'#e1f1ef');
+        ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);drawSunAndClouds();
+        drawVillageSea();
+        const spacing=196,travel=worldDistance*.42;
+        const first=Math.floor(travel/spacing)-2,last=Math.ceil((travel+W)/spacing)+1;
+        for(let index=first;index<=last;index++){
+          const x=index*spacing-travel;
+          if(x> -190&&x<W+190){
+            const building=villageBuildingSpec(index);
+            if(building.kind==='church')drawVillageChurch(x);
+            else if(building.kind==='restaurant')drawVillageRestaurant(x,building.variant);
+            else drawVillageHouse(x,villageHouseSpec(index));
+          }
+        }
+        // The far footpath sits in front of the houses, on the other side of the road.
+        drawVillageFarSidewalk();
+        ctx.fillStyle='#8c9694';ctx.fillRect(0,200,W,ground-200);
+        ctx.strokeStyle='#7d8886';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,200.5);ctx.lineTo(W,200.5);ctx.stroke();
+        // A quiet dashed road marking, scrolling with the street.
+        ctx.strokeStyle='rgba(244,242,225,.8)';ctx.lineWidth=2;ctx.lineCap='round';
+        const shift=(worldDistance*.75)%110;ctx.beginPath();
+        for(let x=-110-shift;x<W+110;x+=110){ctx.moveTo(x,229);ctx.lineTo(x+42,229);}ctx.stroke();
+        // The near footpath is drawn afterwards by drawVillageFootpath().
+        ctx.fillStyle='#91b581';ctx.fillRect(0,ground+26,W,H-ground-26);
+      }
+
+      function nightArtState(){
+        return {distance:worldDistance,frame,running,starting,startProgress,air:pony.air,vy:pony.vy,x:pony.x,y:pony.y,coat:chosenPony,skin:riderSkin,shirt:riderShirt,gender:riderGender,scenery,flowers,hedgehogs,deerPairs,mushrooms,forestOnly:FOREST_ONLY,night:NIGHT_MEADOW_ONLY,day:DAY_MEADOW_ONLY,score,speed};
+      }
+      function drawScene(){
+        if(DAY_MEADOW_ONLY&&window.DayMeadowArt){
+          DayMeadowArt.render(ctx,nightArtState());drawFullscreenSurround();return;
+        }
+        if(NIGHT_MEADOW_ONLY&&window.NightMeadowArt){
+          NightMeadowArt.render(ctx,nightArtState());drawFullscreenSurround();return;
+        }
+        if(activeForest()&&window.ForestArt){
+          gameStage.classList.add('is-night-pixel');ForestArt.render(ctx,nightArtState());drawFullscreenSurround();return;
+        }
+        gameStage.classList.toggle('is-night-pixel',NIGHT_MEADOW_ONLY);
+        const forestBlend=(NIGHT_MEADOW_ONLY||FISHING_VILLAGE_ONLY)?0:forestBlendAt(score),waterBlend=(NIGHT_MEADOW_ONLY||FISHING_VILLAGE_ONLY)?0:riverBlendAt(score),autumnBlend=(NIGHT_MEADOW_ONLY||FISHING_VILLAGE_ONLY)?0:autumnBlendAt(score),villageBlend=NIGHT_MEADOW_ONLY?0:FISHING_VILLAGE_ONLY?1:villageBlendAt(score),woodBlend=Math.max(forestBlend,autumnBlend);ctx.clearRect(0,0,W,H);
+        if(NIGHT_MEADOW_ONLY)drawMeadow(true);
+        else if(FISHING_VILLAGE_ONLY)drawFishingVillage();
+        else{
+          if(forestBlend>=1)drawForest();
+          else{drawMeadow();if(forestBlend>0&&!window.ForestArt){ctx.save();ctx.globalAlpha=forestBlend;drawForest();ctx.restore();}}
+          if(waterBlend>0){ctx.save();ctx.globalAlpha=waterBlend;drawRiver();ctx.restore();}
+          ctx.save();ctx.globalAlpha=waterBlend;lilyGroups.forEach(drawLilyGroup);ctx.restore();
+          if(sailboat&&waterBlend>0){ctx.save();ctx.globalAlpha=waterBlend;drawSailboat(sailboat);ctx.restore();}
+          ctx.save();ctx.globalAlpha=waterBlend;fishLeaps.forEach(drawFishLeaping);ctx.restore();
+          if(autumnBlend>0){ctx.save();ctx.globalAlpha=autumnBlend;drawAutumnForest();drawAutumnGround(worldDistance);ctx.restore();}
+          if(villageBlend>0){ctx.save();ctx.globalAlpha=villageBlend;drawFishingVillage();ctx.restore();}
+        }
+        if(!NIGHT_MEADOW_ONLY&&FISHING_VILLAGE_ONLY){drawVillageFootpath();}
+        else{
+        // A clear, side-on riding path that runs directly under the pony's hooves.
+        ctx.fillStyle='#d5bd98';ctx.beginPath();ctx.moveTo(0,ground-4);ctx.bezierCurveTo(240,ground-8,620,ground-1,W,ground-5);ctx.lineTo(W,ground+25);ctx.bezierCurveTo(620,ground+31,250,ground+23,0,ground+28);ctx.closePath();ctx.fill();
+        ctx.strokeStyle='#efdec0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,ground-3);ctx.bezierCurveTo(240,ground-7,620,ground,W,ground-4);ctx.stroke();
+        // Meadow grass fades with the landscape, while the riding path remains fixed.
+        ctx.save();ctx.globalAlpha=1-woodBlend;ctx.strokeStyle='rgba(255,255,255,.38)';ctx.lineWidth=2;for(let i=0;i<24;i++){let gx=(i*47-(cloudShift%47)+W)%W;ctx.beginPath();ctx.moveTo(gx,ground+46);ctx.lineTo(gx+5,ground+40);ctx.stroke();}ctx.restore();
+        ctx.fillStyle='rgba(125,99,66,.35)';for(let i=0;i<16;i++){const px=(i*71-(cloudShift*1.3%71)+W)%W,py=ground+5+(i%3)*5;if(px>80&&px<780){ctx.beginPath();ctx.ellipse(px,py,2.3,1.3,0,0,Math.PI*2);ctx.fill();}}
+        // Soft path edge beneath the hooves.
+        ctx.strokeStyle='rgba(117,91,61,.38)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,ground+25);ctx.bezierCurveTo(250,ground+20,620,ground+29,W,ground+23);ctx.stroke();
+        if(villageBlend>0){ctx.save();ctx.globalAlpha=villageBlend;drawVillageFootpath();ctx.restore();}
+        }
+        drawPony(NIGHT_MEADOW_ONLY);
+        // Forest trees use the forest's 70/20/10 mix and pass in front of the rider.
+        if(!window.ForestArt){ctx.save();ctx.globalAlpha=forestBlend;frontTrees.forEach(drawForestTree);ctx.restore();}
+        ctx.save();ctx.globalAlpha=autumnBlend;frontTrees.forEach(drawAutumnTree);ctx.restore();
+        // Foreground trees overlap the pony to create a clear behind-the-trees camera view.
+        ctx.save();ctx.globalAlpha=1-woodBlend;scenery.forEach(item=>{if(item.kind==='tree')drawTree(item);});ctx.restore();
+        ctx.save();ctx.globalAlpha=1-woodBlend;flowers.forEach(drawFlowerGroup);ctx.restore();
+        ctx.save();ctx.globalAlpha=woodBlend;mushrooms.forEach(drawMushroomGroup);ctx.restore();
+        ctx.save();ctx.globalAlpha=woodBlend;hedgehogs.forEach(drawHedgehog);ctx.restore();
+        ctx.save();ctx.globalAlpha=autumnBlend;autumnLeaves.forEach(drawAutumnLeaf);ctx.restore();
+        if(NIGHT_MEADOW_ONLY){ctx.save();ctx.fillStyle='rgba(12,27,61,.23)';ctx.fillRect(0,0,W,H);ctx.restore();flowers.forEach(drawNightFireflies);}
+        if(forestBlend>0&&window.ForestArt)ForestArt.render(ctx,nightArtState(),forestBlend);
+        drawFullscreenSurround();
+      }
+      function reset(resetForest=true){
+        pony={x:(!NIGHT_MEADOW_ONLY&&(FISHING_VILLAGE_ONLY||BIOM3_ONLY))?185:75,y:ground,vy:0,air:false};
+        starting=false;startProgress=0;scenery=[];birds=[];flowers=[];mushrooms=[];lilyGroups=[];hedgehogs=[];fishLeaps=[];sailboat=null;nextSailboat=0;deerPairs=[];frontTrees=[];autumnLeaves=[];nextAutumnLeaf=0;
+        nightMoonPhase=NIGHT_MEADOW_ONLY&&Math.random()<.5?'crescent':'full';
+        if(!NIGHT_MEADOW_ONLY&&!DAY_MEADOW_ONLY&&!FOREST_ONLY&&!FISHING_VILLAGE_ONLY){forestTrees=makeForest();if(!BIOM3_ONLY)prepareForestCanvas();}
+        if(resetForest)window.ForestArt?.reset(Math.floor(Math.random()*0x7fffffff));window.ForestAudio?.reset();
+        score=0;speed=5.2;frame=0;last=0;cloudShift=0;worldDistance=0;nextScenery=460;nextBird=375;nextFlower=250;nextMushroom=250;nextLily=700;
+        nextHedgehog=FOREST_ONLY?12:208;nextFish=700;nextDeerScore=FOREST_ONLY?18:212;nextFrontTreeScore=193;rideLabels();scoreLabel.textContent='0';fullscreenScore.textContent='0';
+      }
+      function showCharacterSelection(){welcomePanel.hidden=true;characterPanel.hidden=false;overlay.classList.add('character-mode');gameStage.classList.remove('is-welcome');gameStage.classList.add('is-customizing');fullscreenToggle.hidden=false;if(FOREST_ONLY||rideMode==='tour'){window.ForestArt?.reset(Math.floor(Math.random()*0x7fffffff));window.ForestArt?.prepare(FOREST_ONLY?0:8000,false);}syncStartButton();if(mobileGameScreen())enterGameFullscreen();if(!previewLoopActive){previewLoopActive=true;requestAnimationFrame(animateCharacterPreview);}drawCharacterPreview();}
+      function showWelcome(){characterPanel.hidden=true;welcomePanel.hidden=false;overlay.classList.remove('character-mode');gameStage.classList.remove('is-customizing');gameStage.classList.add('is-welcome');fullscreenToggle.hidden=true;}
+      function jump(){if(!running||starting)return;if(!pony.air){pony.vy=-13.2;pony.air=true;}}
+      function startGame(){
+        if(!syncStartButton())return;
+        if(mobileGameScreen())enterGameFullscreen();if(FOREST_ONLY||rideMode==='tour')window.ForestAudio?.unlock();
+        if(gameLoopRequest)cancelAnimationFrame(gameLoopRequest);window.PonySprite?.prepare(nightArtState(),true);reset(false);
+        if(FOREST_ONLY)window.ForestArt?.prepare(0,true,isGameFullscreen()||mobileGameScreen()?window.innerWidth:0,isGameFullscreen()||mobileGameScreen()?window.innerHeight:0);
+        else if(rideMode==='tour')window.ForestArt?.prepare(8000,false);
+        gameStage.classList.remove('is-customizing','is-welcome');overlay.classList.remove('character-mode');running=true;starting=NIGHT_MEADOW_ONLY||!(FISHING_VILLAGE_ONLY||BIOM3_ONLY);overlay.hidden=true;fullscreenToggle.hidden=false;changeRide.hidden=false;forestSoundToggle.hidden=!(FOREST_ONLY||rideMode==='tour');last=performance.now();gameLoopRequest=requestAnimationFrame(loop);
+      }
+      function loop(now){if(!running)return;if(gamesView.hidden||document.hidden){last=now;window.ForestAudio?.silence();gameLoopRequest=requestAnimationFrame(loop);return;}const dt=Math.min((now-last)/16.67,2);last=now;frame+=dt;
+        if(starting){startProgress=Math.min(1,startProgress+dt/90);const eased=startProgress*startProgress*(3-2*startProgress);pony.x=75+110*eased;pony.y=ground;pony.vy=0;if(startProgress>=1)starting=false;}
+        else{pony.vy+=.68*dt;pony.y+=pony.vy*dt;if(pony.y>=ground){pony.y=ground;pony.vy=0;pony.air=false;}cloudShift+=speed*.24*dt;
+        worldDistance+=speed*dt;addBiomeScenery();
+        scenery.forEach(item=>item.x-=speed*dt);scenery=scenery.filter(item=>item.x>-130);
+        birds.forEach(item=>item.x-=speed*.62*dt);birds=birds.filter(item=>item.x>-60);
+        flowers.forEach(item=>item.x-=speed*dt);flowers=flowers.filter(item=>item.x>-120);
+        mushrooms.forEach(item=>item.x-=speed*dt);mushrooms=mushrooms.filter(item=>item.x>-120);
+        autumnLeaves.forEach(leaf=>{leaf.y+=leaf.fallSpeed*dt;leaf.x+=(leaf.drift-speed*.025)*dt;leaf.phase+=leaf.wobbleSpeed*dt;});autumnLeaves=autumnLeaves.filter(leaf=>leaf.y<leaf.endY&&leaf.x>-20);
+        lilyGroups.forEach(group=>group.x-=speed*.42*dt);lilyGroups=lilyGroups.filter(group=>group.x>-120);
+        hedgehogs.forEach(item=>{if(!item.curled&&item.x<=pony.x+58){item.curled=true;item.curlFrame=0;}if(item.curled)item.curlFrame+=dt;item.x-=speed*(item.curled?0.72:1.05)*dt;});hedgehogs=hedgehogs.filter(item=>item.x>-55);
+        fishLeaps.forEach(item=>{item.progress+=dt/item.duration;item.x-=speed*.36*dt;});fishLeaps=fishLeaps.filter(item=>item.progress<1&&item.x>-40);
+        if(!NIGHT_MEADOW_ONLY&&!FISHING_VILLAGE_ONLY&&riverBlendAt(score)>0){
+          // A spawn opportunity now succeeds 35% of the time (65% less than before).
+          if(!sailboat&&worldDistance>=nextSailboat){
+            if(Math.random()<.35)sailboat={x:W+85,phase:Math.random()*Math.PI*2,spawnDistance:worldDistance};
+            else nextSailboat=worldDistance+1000;
+          }
+          if(sailboat){
+            sailboat.x-=(1.3+speed*.1)*dt;
+            if(sailboat.x< -75){
+              // Account for time spent on screen too, so completed trips are about 65% rarer.
+              const crossingDistance=worldDistance-sailboat.spawnDistance;
+              sailboat=null;nextSailboat=worldDistance+1000+crossingDistance*(1/.35-1);
+            }
+          }
+        }else if(sailboat){sailboat=null;nextSailboat=worldDistance+100;}
+        score+=dt*.13;const shown=Math.floor(score);if(scoreLabel.textContent!==String(shown)){scoreLabel.textContent=shown;fullscreenScore.textContent=shown;}
+        const shownBiome=biomeCyclePosition(shown);
+        const inForest=activeForest(),forestTitle=inForest?(window.ForestArt?.section(worldDistance).title||'Wald'):'';
+        const label=inForest?'BIOM 2 · '+forestTitle.toUpperCase():NIGHT_MEADOW_ONLY?'BIOM 6 · WIESE (NACHT)':DAY_MEADOW_ONLY?'BIOM 1 · WIESE (TAG)':FISHING_VILLAGE_ONLY?'FISCHERDORF':BIOM3_ONLY?'BIOM 3 · AM FLUSS':shownBiome<=200?'BIOM 1 · WIESE':shownBiome<=400?'BIOM 2 · DER WALD':shownBiome<=600?'BIOM 3 · AM FLUSS':shownBiome<=800?'BIOM 4 · HERBSTWALD':'BIOM 5 · FISCHERDORF';
+        if(biomeLabel.textContent!==label)biomeLabel.textContent=label;
+        // Continue moving and removing scenery even after its biome fades away.
+        deerPairs.forEach(pair=>pair.x-=speed*.42*dt);deerPairs=deerPairs.filter(pair=>pair.x>-100);frontTrees.forEach(tree=>tree.x-=speed*.62*dt);frontTrees=frontTrees.filter(tree=>tree.x>-150);
+        if(shown>best){best=shown;bestLabel.textContent=best;if(shown%10===0)saveBest();}}
+        if(activeForest())window.ForestAudio?.update(nightArtState(),window.ForestArt?.section(worldDistance)||{});else window.ForestAudio?.silence();
+        drawScene();gameLoopRequest=requestAnimationFrame(loop);
+      }
+      openCharacterButton.addEventListener('click',showCharacterSelection);
+      backButton.addEventListener('click',showWelcome);
+      startButton.addEventListener('click',startGame);
+      changeRide.addEventListener('click',()=>{running=false;if(gameLoopRequest)cancelAnimationFrame(gameLoopRequest);gameLoopRequest=0;saveBest();window.ForestAudio?.silence();changeRide.hidden=true;forestSoundToggle.hidden=true;overlay.hidden=false;showCharacterSelection();});
+      function saveBest(){try{localStorage.setItem('thea-pony-best',best);}catch(_){}}
+      window.addEventListener('pagehide',saveBest);
+      document.querySelectorAll('.pony-option').forEach(button=>button.addEventListener('click',()=>{
+        chosenPony=button.dataset.pony;
+        document.querySelectorAll('.pony-option').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
+        drawScene();drawCharacterPreview();
+      }));
+      document.querySelectorAll('[data-gender]').forEach(button=>button.addEventListener('click',()=>{
+        riderGender=button.dataset.gender;document.querySelectorAll('[data-gender]').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));drawCharacterPreview();
+      }));
+      document.querySelectorAll('[data-skin]').forEach(button=>button.addEventListener('click',()=>{
+        riderSkin=button.dataset.skin;document.querySelectorAll('[data-skin]').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));drawCharacterPreview();
+      }));
+      document.querySelectorAll('[data-shirt]').forEach(button=>button.addEventListener('click',()=>{
+        riderShirt=button.dataset.shirt;document.querySelectorAll('[data-shirt]').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));drawCharacterPreview();
+      }));
+      canvas.addEventListener('pointerdown',e=>{e.preventDefault();jump();});
+      gameStage.addEventListener('pointerdown',e=>{if(running&&isGameFullscreen()&&e.target!==canvas&&!gameStage.classList.contains('is-customizing')&&!gameStage.classList.contains('is-welcome')){e.preventDefault();jump();}});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(isGameFullscreen()||wantsFullscreen)){exitGameFullscreen();return;}if(!gamesView.hidden&&!e.target.closest('#ponyquiz')&&(e.code==='Space'||e.code==='ArrowUp')&&!e.target.closest('button')){e.preventDefault();if(e.repeat)return;jump();}});
+      document.addEventListener('pony-sprites-ready',()=>{syncStartButton();if(pony){drawScene();drawCharacterPreview();}});
+      document.addEventListener('forest-art-ready',()=>{syncStartButton();if(pony&&activeForest()){window.ForestArt.prepare(0,false);drawScene();if(gameStage.classList.contains('is-customizing'))drawCharacterPreview();}});
+      document.addEventListener('day-meadow-ready',()=>{syncStartButton();if(pony&&DAY_MEADOW_ONLY){drawScene();if(gameStage.classList.contains('is-customizing'))drawCharacterPreview();}});
+      showView(location.hash||'#start');reset();applyRideMode();drawScene();drawCharacterPreview();
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+

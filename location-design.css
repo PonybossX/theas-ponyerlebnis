@@ -1,0 +1,366 @@
+/* Only the location view gets the full-bleed natural layout. Other main
+   sections keep their original width, padding, typography and styling. */
+main:has(> #standort:not([hidden])) {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+#standort {
+  --loc-cream: #f7f4e9;
+  --loc-heading: #263f20;
+  --loc-green: #486d30;
+  --loc-button: #3d632c;
+  --loc-address: #eaeedc;
+  --loc-sage: #a7bc83;
+  --loc-text: #252b23;
+  --loc-line: #d8dccb;
+  --loc-edge: clamp(29px, 4.15vw, 72px);
+  color: var(--loc-text);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--loc-cream);
+  background-image: radial-gradient(ellipse at 12% 1%, rgba(233,220,192,.35),transparent 40%),
+                    radial-gradient(ellipse at 6% 100%,rgba(226,224,175,.22),transparent 38%);
+}
+#standort .location-clip-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+#standort .location-layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0,.39fr) minmax(0,.61fr);
+  grid-template-areas: "logo photo" "heading photo" "details map";
+  column-gap: clamp(30px, 4vw, 70px);
+  row-gap: 0;
+  margin: 0 auto;
+  max-width: 1920px;
+  min-height: calc(100vh - 82px);
+  padding: 0 var(--loc-edge) clamp(67px, 7vw, 116px);
+  align-content: start;
+}
+#standort .location-leaves,
+#standort .location-grasses,
+#standort .location-bottom-wave {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+#standort .location-leaves {
+  width: clamp(135px, 14.8vw, 252px);
+  left: -40px;
+  top: -40px;
+  z-index: 1;
+  opacity: .94;
+  transform: rotate(-6deg);
+}
+#standort .location-grasses {
+  width: clamp(150px, 16.4vw, 280px);
+  bottom: -11px;
+  left: -17px;
+  z-index: 1;
+  opacity: .89;
+}
+#standort .location-bottom-wave {
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(41px,5.5vw,88px);
+  z-index: 0;
+}
+#standort .location-logo {
+  grid-area: logo;
+  position: relative;
+  z-index: 3;
+  align-self: start;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  height: clamp(144px, 12.2vw, 207px);
+  margin-left: clamp(20px,4.2vw,72px);
+}
+#standort .location-logo img {
+  display: block;
+  width: clamp(220px,23vw,385px);
+  max-width: 94%;
+  height: auto;
+  margin-top: -1px;
+  filter: drop-shadow(2px 6px 6px rgba(80,54,30,.19));
+  transform: rotate(-1.6deg);
+  transform-origin: center top;
+}
+#standort .location-hero-photo {
+  grid-area: photo;
+  position: relative;
+  isolation: isolate;
+  align-self: stretch;
+  margin: 0 calc(-1 * var(--loc-edge)) 6px clamp(-203px,-11.6vw,-65px);
+  min-height: 225px;
+  z-index: 0;
+}
+#standort .location-hero-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #9eb66e;
+  clip-path: url(#location-photo-rim);
+}
+#standort .location-hero-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The original is 4:3 and the horses are in the lower half. Crop only
+     through CSS, preserving proportions, the original pixels and colors. */
+  object-position: 50% 77%;
+  clip-path: url(#location-photo-curve);
+}
+#standort .location-heading {
+  grid-area: heading;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: clamp(43px,4.75vw,80px) minmax(0,1fr);
+  gap: clamp(11px,1.3vw,21px);
+  align-items: start;
+  color: var(--loc-heading);
+  padding: 5px 0 clamp(22px,2.1vw,36px);
+  min-width: 0;
+}
+#standort .location-heading-icon {
+  width: 100%;
+  height: auto;
+  margin-top: 1px;
+  color: #568b28;
+}
+#standort .location-heading h1 {
+  font: 700 clamp(35px,3.63vw,65px)/1.07 Georgia,"Times New Roman",serif;
+  letter-spacing: -.025em;
+  color: var(--loc-heading);
+  margin: 0;
+  /* On wide screens the brief title may use a little more of the cream
+     area at the left edge of the curved photo, as in the design. */
+  white-space: nowrap;
+}
+#standort .location-title-underline {
+  display: block;
+  width: min(94%, 490px);
+  max-width: 100%;
+  height: clamp(7px,.9vw,13px);
+  color: #8ca64d;
+  margin: 2px 0 1px 5px;
+}
+#standort .location-heading p {
+  font: 400 clamp(18px,1.67vw,28px)/1.31 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color: #294927;
+  margin: 4px 0 0;
+  white-space: normal;
+}
+#standort .location-travel {
+  grid-area: details;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  padding-top: clamp(18px,2.3vw,39px);
+  padding-bottom: 19px;
+}
+#standort .location-address {
+  display: grid;
+  grid-template-columns: clamp(42px,4.2vw,72px) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(14px,1.65vw,27px);
+  background: var(--loc-address);
+  border-radius: clamp(17px,1.85vw,30px);
+  padding: clamp(15px,1.35vw,23px) clamp(16px,1.6vw,27px);
+  color: #23391d;
+  margin: 0 0 clamp(15px,1.4vw,24px);
+}
+#standort .location-address .location-icon {
+  width: 100%;
+  max-height: 62px;
+  color: var(--loc-green);
+}
+#standort .location-address p {
+  font-size: clamp(16px,1.42vw,24px);
+  font-weight: 600;
+  line-height: 1.29;
+  margin: 0;
+}
+#standort .location-address-place { white-space: nowrap; }
+#standort .location-journey {
+  display: grid;
+  grid-template-columns: clamp(45px,5.2vw,86px) minmax(0,1fr);
+  align-items: start;
+  gap: clamp(14px,1.65vw,29px);
+  padding: clamp(8px,.9vw,15px) clamp(5px,.7vw,12px) clamp(16px,1.8vw,30px);
+  color: var(--loc-text);
+}
+#standort .location-journey + .location-journey {
+  border-top: 1.5px solid var(--loc-line);
+  padding-top: clamp(17px,1.65vw,27px);
+}
+#standort .location-journey .location-icon {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 76px;
+  color: var(--loc-green);
+  margin-top: 4px;
+}
+#standort .location-journey h2 {
+  margin: 0 0 3px;
+  font: 700 clamp(19px,1.65vw,29px)/1.24 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color: #263f20;
+}
+#standort .location-journey p {
+  margin: 0;
+  font-size: clamp(17px,1.45vw,24px);
+  line-height: 1.38;
+}
+#standort .location-route-button {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: clamp(27px,2.4vw,40px) minmax(0,1fr) clamp(22px,2vw,34px);
+  gap: clamp(11px,1.14vw,19px);
+  align-items: center;
+  text-decoration: none;
+  color: #fffef6;
+  background: var(--loc-button);
+  border-radius: 100px;
+  border: 1px solid rgba(32,63,22,.15);
+  box-shadow: 0 4px 8px rgba(50,77,30,.12);
+  padding: clamp(13px,1vw,17px) clamp(17px,1.6vw,27px);
+  font: 500 clamp(17px,1.48vw,25px)/1.22 Georgia,"Times New Roman",serif;
+  min-height: 58px;
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+#standort .location-route-button:hover {
+  background-color: #315324;
+  box-shadow: 0 4px 10px rgba(50,77,30,.17);
+}
+#standort .location-route-button:focus-visible {
+  outline: 3px solid #90ab52;
+  outline-offset: 4px;
+}
+#standort .location-route-button svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: inherit;
+}
+#standort .location-route-label {
+  text-align: center;
+}
+@media (min-width: 1091px) {
+  #standort .location-route-label { white-space: nowrap; }
+}
+#standort .location-map-area {
+  grid-area: map;
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  margin-left: 0;
+  align-self: stretch;
+}
+#standort .location-map-frame {
+  min-height: 360px;
+  height: clamp(360px,31.7vw,550px);
+  padding: 7px;
+  background: #fffdf6;
+  border: 1px solid #f1eee3;
+  border-radius: clamp(17px,1.65vw,28px);
+  box-shadow: 0 6px 13px rgba(66,63,45,.13), 0 1px 3px rgba(66,63,45,.10);
+  overflow: hidden;
+}
+#standort .location-map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: clamp(12px,1.1vw,19px);
+  background: #e7eee0;
+  filter: none;
+}
+#standort .location-map-source {
+  margin: 10px 4px 0;
+  font: 400 12px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color: #687560;
+}
+@media (min-width: 1600px) {
+  #standort .location-heading { padding-top: 7px; }
+  #standort .location-journey { padding-bottom: 32px; }
+}
+@media (min-width: 801px) and (max-width: 1090px) {
+  #standort { --loc-edge: clamp(22px,3.8vw,40px); }
+  #standort .location-layout { grid-template-columns:minmax(0,.42fr) minmax(0,.58fr); column-gap: 27px; padding-bottom:72px; }
+  #standort .location-logo { height:134px; margin-left:25px; }
+  #standort .location-hero-photo { margin-left:-77px; min-height:221px; }
+  #standort .location-heading { grid-template-columns:43px minmax(0,1fr); gap:9px; }
+  #standort .location-heading h1 { font-size: clamp(32px,3.8vw,43px); }
+  #standort .location-heading p { font-size:18px; }
+  #standort .location-address { gap:13px; padding:16px; }
+  #standort .location-address p { font-size:17px; }
+  #standort .location-journey { grid-template-columns:44px minmax(0,1fr); gap:13px; }
+  #standort .location-route-button { gap:10px; padding:13px 15px; }
+  #standort .location-map-frame { height:400px; }
+}
+@media (max-width: 800px) {
+  #standort { --loc-edge: clamp(19px,5.2vw,38px); }
+  #standort .location-layout {
+    display:grid;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "logo" "photo" "heading" "details" "map";
+    min-height: 0;
+    padding-bottom: 75px;
+    row-gap: 0;
+  }
+  #standort .location-logo { height: clamp(96px,22vw,153px); margin-left: 20px; }
+  #standort .location-logo img { width: clamp(200px,49vw,320px); transform: rotate(-1deg); }
+  #standort .location-leaves { width: clamp(120px,24vw,180px); top:-38px;left:-42px; }
+  #standort .location-hero-photo {
+    margin: -1px calc(-1 * var(--loc-edge)) 14px;
+    height: clamp(183px,52vw,336px);
+    min-height: 0;
+  }
+  #standort .location-hero-photo::before { clip-path: url(#location-mobile-rim); }
+  #standort .location-hero-photo img { clip-path: url(#location-mobile-curve); object-position:50% 76%; }
+  #standort .location-heading {
+    grid-template-columns: clamp(35px,8.7vw,55px) minmax(0,1fr);
+    gap: 12px;
+    padding: 3px 0 15px;
+  }
+  #standort .location-heading h1 { font-size:clamp(32px,7vw,55px); white-space:normal; }
+  #standort .location-heading p { font-size:clamp(17px,3.8vw,23px); }
+  #standort .location-title-underline { width:min(93%,340px); height:9px; }
+  #standort .location-travel { padding-top:9px; padding-bottom:20px; }
+  #standort .location-address { border-radius:19px; gap:18px; padding:16px; margin-bottom:14px; }
+  #standort .location-address p { font-size:clamp(16px,3.85vw,21px); }
+  #standort .location-journey { grid-template-columns:47px minmax(0,1fr); gap:15px; padding:10px 5px 18px; }
+  #standort .location-journey + .location-journey { padding-top:18px; }
+  #standort .location-journey h2 { font-size:clamp(19px,4.7vw,24px); }
+  #standort .location-journey p { font-size:clamp(16px,4vw,21px); }
+  #standort .location-route-button { margin-top:13px; font-size:clamp(16px,4vw,22px); padding:14px 17px; gap:13px; }
+  #standort .location-map-area { margin-top:4px; }
+  #standort .location-map-frame { height:clamp(320px,74vw,450px); min-height:320px; border-radius:17px;padding:5px; }
+  #standort .location-map-frame iframe { border-radius:12px; }
+  #standort .location-grasses { width:143px;bottom:-4px;left:-12px; }
+}
+@media (max-width: 360px) {
+  #standort .location-heading {gap:9px;}
+  #standort .location-heading h1 {font-size:31px;}
+  #standort .location-route-button {padding-inline:13px;gap:9px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  #standort .location-route-button { transition: none; }
+}

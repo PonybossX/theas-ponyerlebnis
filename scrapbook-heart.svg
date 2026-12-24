@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <filter id="chalk" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".115" numOctaves="3" seed="7" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="3.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g fill="none" stroke="#ee5a99" stroke-linecap="round" stroke-linejoin="round" filter="url(#chalk)">
+    <path d="M50 88C37 77 12 54 8 29 4 6 28 5 40 20 47 28 49 36 49 36 54 22 71 8 85 15 101 23 90 43 80 56 69 70 58 79 50 88Z" stroke-width="7" opacity=".77"/>
+    <path d="M50 88C34 76 12 49 9 28 8 8 27 9 41 25L49 37C61 17 76 9 86 20 98 32 76 57 50 88" stroke-width="3" opacity=".72" stroke-dasharray="7 2 10 1"/>
+    <path d="M13 27C10 18 17 12 23 14M73 20C80 15 87 17 90 23M54 83L72 64" stroke="#f798bb" stroke-width="3.5" opacity=".66"/>
+  </g>
+</svg>

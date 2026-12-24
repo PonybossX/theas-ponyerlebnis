@@ -1,0 +1,133 @@
+/* Shared button colors use the original start page palette. */
+:root {
+  --site-button-color: #8C5662;
+  --site-button-hover: #754751;
+}
+
+/* Content titles, including headings implemented as interactive labels. */
+main :is(h1, h2, h3, h4, h5, h6),
+main :is(.eyebrow, .equus-kicker, .selection-kicker, .choice-title, .quiz-rank),
+main .creative-title,
+main .faq-toggle > span:nth-child(2),
+#unsere-ponys .pony-profile-greeting {
+  color: #000000 !important;
+}
+
+/* Maintain the title's readability on the ride preview photograph. */
+.welcome-panel h3 {
+  text-shadow: 0 0 3px #fff, 0 0 8px #fff, 0 0 13px #fff;
+}
+
+/* Primary actions share the same fill and hover color. */
+main :is(.button, .game-button, .equus-primary, .equus-icon-button,
+          .ride-menu-button, .fullscreen-toggle, .creative-download),
+#standort .location-route-button {
+  background-color: var(--site-button-color);
+  color: #FFFFFF;
+  border-color: var(--site-button-color);
+}
+
+main :is(.button, .game-button, .equus-primary, .equus-icon-button,
+          .ride-menu-button, .fullscreen-toggle, .creative-download):not(:disabled):hover,
+#standort .location-route-button:hover {
+  background-color: var(--site-button-hover);
+  border-color: var(--site-button-hover);
+}
+
+main :is(.equus-back, .back-button) {
+  color: var(--site-button-color);
+}
+
+main :is(.equus-back, .back-button):hover {
+  color: var(--site-button-hover);
+}
+
+main :is(button, .button, .creative-download):focus-visible,
+#standort .location-route-button:focus-visible,
+.creative-card :is(button, a, [tabindex]):focus-visible {
+  outline-color: var(--site-button-color);
+}
+
+/* Location pictograms and download glyphs use the identical accent. */
+#standort .location-heading-icon,
+#standort .location-address .location-icon,
+#standort .location-journey .location-icon {
+  color: var(--site-button-color);
+}
+
+/* A light backing keeps purple glyphs legible on a purple action. */
+#standort .location-route-button svg,
+.creative-download svg {
+  color: var(--site-button-color);
+  background-color: #FFFFFF;
+  border-radius: 4px;
+}
+
+/* Outline selection buttons have a clear, filled selected state. */
+main :is(.quiz-round, .pony-option, .gender-option) {
+  color: var(--site-button-color);
+  border-color: var(--site-button-color);
+}
+
+main :is(.quiz-round, .pony-option, .gender-option):not([aria-pressed="true"]):hover {
+  color: var(--site-button-hover);
+  border-color: var(--site-button-hover);
+  background-color: color-mix(in srgb, var(--site-button-color) 9%, white);
+}
+
+main :is(.quiz-round, .pony-option, .gender-option)[aria-pressed="true"] {
+  background-color: var(--site-button-color);
+  border-color: var(--site-button-color);
+  color: #FFFFFF;
+}
+
+/* Swatches show their actual selectable coat, clothing and skin colors. */
+.choice-swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--site-button-color);
+}
+
+.ride-settings select {
+  border-color: var(--site-button-color);
+}
+
+.ride-sound-row input:is([type="range"], [type="checkbox"]) {
+  accent-color: var(--site-button-color);
+}
+
+/* Recolor unanswered buttons while preserving correct/incorrect feedback. */
+.quiz-answer:not(.is-correct, .is-wrong) {
+  background-color: var(--site-button-color);
+  border-color: var(--site-button-color);
+  color: #FFFFFF;
+}
+
+.quiz-answer:not(:disabled, .is-correct, .is-wrong):hover {
+  background-color: var(--site-button-hover);
+  border-color: var(--site-button-hover);
+}
+
+.quiz-answer:not(.is-correct, .is-wrong) .quiz-answer-letter {
+  background-color: #FFFFFF;
+  color: var(--site-button-color);
+}
+
+/* Purple accordion frames and symbols retain the black question headings. */
+.faq-item,
+.faq-item:hover,
+.faq-item.is-open {
+  border-color: var(--site-button-color);
+}
+
+.faq-item:hover {
+  background-color: color-mix(in srgb, var(--site-button-color) 5%, var(--equus-card));
+}
+
+.faq-icon,
+.faq-plus,
+.creative-toggle-hint {
+  color: var(--site-button-color);
+}
+
+.faq-icon {
+  background-color: color-mix(in srgb, var(--site-button-color) 10%, white);
+}

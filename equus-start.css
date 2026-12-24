@@ -1,0 +1,362 @@
+/* The same neutral surface and the three silhouettes appear behind every view. */
+html,
+body,
+body:has(#haeufige-fragen:not([hidden])),
+body:has(#kreativecke:not([hidden])) {
+  background-color: #EAE8E5;
+}
+
+body {
+  isolation: isolate;
+}
+
+body::before {
+  /* The wide skyline is sized by its visible ink area to balance the taller horse. */
+  --watermark-horse-width: min(24vw, 45vh, 480px);
+  --watermark-germany-width: min(20vw, 35vh, 340px);
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("equus-assets/horse-watermark.png"), url("equus-assets/hooksiel-watermark.png"), url("equus-assets/deutschland-watermark.svg");
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position: left center, right bottom, right 12px top 98px;
+  background-size: var(--watermark-horse-width) auto, calc(var(--watermark-horse-width) * 2.9) auto, var(--watermark-germany-width) auto;
+}
+
+#standort {
+  background: transparent;
+}
+
+/* Six entries retain the existing order and responsive main navigation. */
+@media (min-width: 1081px) and (max-width: 1240px) {
+  .topbar nav {
+    gap: clamp(12px, 1.4vw, 22px);
+  }
+}
+
+@media (max-width: 1080px) {
+  body::before {
+    background-position: left center, right bottom, right 12px top 136px;
+  }
+}
+
+@media (max-width: 720px) {
+  body::before {
+    background-position: left center, right bottom, right 8px top 156px;
+  }
+}
+
+/* Start page composition. The original logo uses its native aspect ratio. */
+main:has(> #start:not([hidden])) {
+  width: min(1440px, calc(100% - 48px));
+  padding: clamp(38px, 6vw, 82px) 0 clamp(56px, 7vw, 94px);
+}
+
+#start {
+  --start-paper: #F7E9CA;
+  --start-roll-height: clamp(39px, 5vw, 59px);
+}
+
+.start-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, .76fr);
+  align-items: center;
+  gap: clamp(24px, 5.2vw, 76px);
+  min-height: clamp(420px, 62vh, 620px);
+  padding: clamp(20px, 3vw, 44px) clamp(12px, 3vw, 44px);
+}
+
+.start-hero-copy {
+  min-width: 0;
+  text-align: center;
+  container-type: inline-size;
+}
+
+#start-title {
+  margin: 0 0 clamp(23px, 5.1cqi, 44px);
+  color: #000000;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 10.2cqi, 80px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -.035em;
+  overflow-wrap: normal;
+}
+
+#start-title span {
+  display: block;
+  white-space: nowrap;
+}
+
+#start-title .start-title-place {
+  font-size: .73em;
+  margin-top: .13em;
+  letter-spacing: -.045em;
+}
+
+.start-welcome-motto {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(4px, 1.3cqi, 10px);
+  width: 100%;
+  margin: 0 auto clamp(29px, 5.7cqi, 48px);
+  color: #203D70;
+  font-family: var(--scrap-hand);
+  font-size: clamp(12px, 4.7cqi, 37px);
+  font-weight: 400;
+  line-height: 1.3;
+  white-space: nowrap;
+  transform: rotate(-5deg);
+}
+
+.start-motto-heart {
+  flex: none;
+  width: clamp(15px, 5.1cqi, 32px);
+  height: auto;
+  transform: rotate(-12deg);
+}
+
+.start-motto-heart:last-child {
+  width: clamp(14px, 4.6cqi, 28px);
+  transform: rotate(17deg);
+}
+
+.start-brand-art {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+
+.start-brand-art img {
+  display: block;
+  width: min(100%, 495px);
+  height: auto;
+  object-fit: contain;
+}
+
+/* The official logo grows gently without moving the surrounding layout. */
+:is(.start-brand-art img, .topbar .brand-official, #standort .location-logo img) {
+  transition: scale 240ms ease;
+}
+
+@media (hover: hover) {
+  :is(.start-brand-art img, .topbar .brand-official, #standort .location-logo img):hover {
+    scale: 1.06;
+  }
+}
+
+.start-about-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 54px;
+  max-width: 100%;
+  padding: 14px 26px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--site-button-color);
+  color: #FFFFFF;
+  font: 600 clamp(15px, 1.25vw, 18px)/1.4 Lora, Georgia, serif;
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 200ms ease;
+  touch-action: manipulation;
+}
+
+.start-about-button:hover {
+  background-color: var(--site-button-hover);
+  transform: translateY(-2px);
+}
+
+.start-about-button:focus-visible {
+  outline: 3px solid var(--site-button-color);
+  outline-offset: 4px;
+}
+
+.start-about-chevron {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 320ms ease;
+}
+
+.start-about-button[aria-expanded="true"] .start-about-chevron {
+  transform: translateY(2px) rotate(225deg);
+}
+
+/* Curled parchment edges and a paper panel that expands between the rolls. */
+.start-scroll-scene {
+  width: min(100%, 810px);
+  position: relative;
+  margin: clamp(5px, 1vw, 16px) auto 0;
+  padding: 0 clamp(9px, 3vw, 29px);
+  scroll-margin-top: 20px;
+}
+
+.start-scroll-scene[hidden] {
+  display: none;
+}
+
+.start-scroll-roll {
+  position: relative;
+  z-index: 2;
+  height: var(--start-roll-height);
+  width: 100%;
+  border-radius: 9% 7% 7% 9% / 49% 47% 47% 49%;
+  background:
+    linear-gradient(90deg, #9C7047 0%, #CBA477 4%, transparent 13%, transparent 87%, #A47B50 96%, #8A603A 100%),
+    linear-gradient(180deg, #B18860 0%, #E8D0A7 14%, #FFF0D2 31%, #F2DFB9 48%, #D7B98D 76%, #AE8050 96%, #A77749 100%);
+  box-shadow: 0 5px 13px rgb(75 48 27 / 17%);
+}
+
+.start-scroll-roll::before,
+.start-scroll-roll::after {
+  content: "";
+  position: absolute;
+  top: 2%;
+  bottom: 2%;
+  width: clamp(12px, 3.2vw, 35px);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 42% 48%, #5E402A 0% 9%, #CDA778 10% 29%, #E9CFA6 30% 43%, #A37348 44% 49%, #F1D9B3 50% 67%, #B38B5E 68% 75%, #D0A778 76% 88%, #9D744B 89% 100%);
+  box-shadow: inset 1px 0 3px rgb(76 49 24 / 25%);
+}
+
+.start-scroll-roll::before {
+  left: -1px;
+  transform: rotate(4deg);
+}
+
+.start-scroll-roll::after {
+  right: -1px;
+  transform: rotate(-4deg);
+}
+
+.start-scroll-roll-top {
+  margin-bottom: -7px;
+}
+
+.start-scroll-roll-bottom {
+  margin-top: -6px;
+  transform: rotate(.35deg);
+}
+
+.start-scroll-unroll {
+  display: grid;
+  grid-template-rows: 0fr;
+  width: calc(100% - clamp(23px, 5vw, 54px));
+  margin: 0 auto;
+  transition: grid-template-rows 850ms cubic-bezier(.28,.65,.25,1);
+}
+
+.start-scroll-scene.is-open .start-scroll-unroll {
+  grid-template-rows: 1fr;
+}
+
+.start-scroll-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.start-scroll-paper {
+  position: relative;
+  padding: clamp(36px, 5.8vw, 71px) clamp(24px, 6vw, 84px) clamp(35px, 5.5vw, 68px);
+  min-width: 0;
+  color: #503927;
+  background:
+    linear-gradient(90deg, #B88B5880, transparent 9%, #FFF9E260 39%, #FFF9E220 70%, transparent 91%, #B9915F80),
+    linear-gradient(180deg, #B98F5E65 0%, transparent 8%, transparent 92%, #B98F5E60 100%),
+    url("equus-assets/start-paper-texture.png"),
+    var(--start-paper);
+  background-blend-mode: multiply, multiply, luminosity, normal;
+  clip-path: polygon(0 0, 100% 0, 99.3% 13%, 100% 24%, 98.9% 36%, 99.7% 48%, 98.8% 62%, 99.7% 73%, 99.1% 88%, 100% 100%, 0 100%, .8% 89%, .2% 74%, 1.2% 60%, .2% 46%, 1% 33%, 0 19%);
+}
+
+.start-scroll-paper h2 {
+  margin: 0 0 18px;
+  font: 600 clamp(24px, 4vw, 34px)/1.3 Lora, Georgia, serif;
+  text-align: center;
+  color: #62432D;
+}
+
+.start-scroll-paper p {
+  margin: 0 0 17px;
+  font: 400 clamp(15px, 1.65vw, 18px)/1.8 Lora, Georgia, serif;
+  overflow-wrap: break-word;
+}
+
+.start-scroll-paper .start-scroll-signature {
+  margin: 25px 0 0;
+  text-align: center;
+  color: #74503A;
+  font-weight: 600;
+  font-style: italic;
+}
+
+@media (max-width: 850px) {
+  .start-hero {
+    gap: 28px;
+    padding-inline: 8px;
+  }
+
+}
+
+@media (max-width: 640px) {
+  body::before {
+    --watermark-horse-width: min(24vw, 40vh, 170px);
+    --watermark-germany-width: min(30vw, 24vh, 165px);
+    background-position: left center, right 85%, right 3px top 156px;
+  }
+
+  main:has(> #start:not([hidden])) {
+    width: calc(100% - 28px);
+    padding-top: 27px;
+  }
+
+  .start-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 22px;
+    padding: 15px 0 29px;
+  }
+
+  .start-brand-art {
+    order: -1;
+  }
+
+  .start-brand-art img {
+    width: min(72%, 280px);
+  }
+
+  #start-title {
+    font-size: clamp(31px, 10.2cqi, 62px);
+    line-height: 1.16;
+    margin-bottom: clamp(23px, 5cqi, 32px);
+  }
+
+  .start-welcome-motto {
+    margin-bottom: clamp(29px, 5.7cqi, 38px);
+  }
+
+  .start-scroll-scene {
+    padding-inline: 5px;
+  }
+
+  .start-scroll-paper {
+    padding-inline: clamp(19px, 6vw, 34px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-about-button,
+  .start-about-chevron,
+  .start-scroll-unroll,
+  :is(.start-brand-art img, .topbar .brand-official, #standort .location-logo img) {
+    transition: none;
+  }
+}

@@ -1,0 +1,98 @@
+/* Ponyquiz first, ride preview directly below it. */
+.games > .equus-quiz {
+  margin-top: 0;
+}
+
+.games > .game-card:not(.is-game-fullscreen) {
+  margin-top: 28px;
+}
+
+/* Bild A is a portrait photograph; keep its complete original framing. */
+#ponyquiz .quiz-preview .quiz-original-image,
+#ponyquiz .quiz-menu-image {
+  width: auto;
+  max-width: 100%;
+  max-height: 430px;
+  height: auto;
+  object-fit: contain;
+  justify-self: center;
+}
+
+#ponyquiz .quiz-menu-image {
+  max-height: min(45vh, 390px);
+}
+
+.ride-maintenance-banner {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 50%;
+  width: min(81%, 570px);
+  padding: clamp(11px, 1.8vw, 21px) 12px;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  background: #C18F98;
+  color: #FFFFFF;
+  text-align: center;
+  font: 700 clamp(23px, 4vw, 50px)/1.22 Lora, Georgia, serif;
+  text-shadow: 0 1px 2px rgb(65 32 41 / 65%);
+  pointer-events: none;
+}
+
+.ride-maintenance-banner[hidden] {
+  display: none;
+}
+
+.game-card.is-maintenance .game-stage canvas,
+.game-card.is-maintenance .game-overlay {
+  cursor: default;
+  pointer-events: none;
+}
+
+.game-card.is-maintenance .welcome-image {
+  filter: brightness(.83);
+}
+
+.game-card.is-maintenance button:disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+@media (max-width: 720px) {
+  .game-card.is-maintenance .game-stage.is-welcome {
+    min-height: clamp(270px, 54vw, 320px);
+  }
+
+  .game-card.is-maintenance .welcome-panel {
+    padding: 12px 15px;
+  }
+
+  .game-card.is-maintenance .welcome-panel h3 {
+    font-size: clamp(18px, 5vw, 26px);
+  }
+
+  .game-card.is-maintenance .welcome-panel p {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .game-card.is-maintenance .welcome-panel .game-button {
+    padding: 9px 13px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 650px) {
+  #ponyquiz .quiz-preview .quiz-original-image {
+    max-height: min(45vh, 330px);
+  }
+
+  #ponyquiz .quiz-menu-image {
+    max-height: min(34vh, 280px);
+  }
+}
+
+@media (max-width: 360px) {
+  .game-card.is-maintenance .game-stage.is-welcome {
+    min-height: 320px;
+  }
+}
